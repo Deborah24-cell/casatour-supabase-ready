@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { LogoutButton } from "@/components/logout-button";
 import { AdminApplications } from "@/components/admin-applications";
+import { AdminReservations } from "@/components/admin-reservations";
 
 export const metadata: Metadata = {
   title: "Administration",
@@ -111,6 +112,17 @@ export default async function AdminPage() {
               <p className="mt-1 text-[0.625rem] text-encre/40">{stat.note}</p>
             </div>
           ))}
+        </section>
+
+        <section className="rounded-2xl border border-encre/10 bg-white p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h2 className="font-display text-xl text-vert">Réservations enregistrées</h2>
+              <p className="mt-0.5 text-[0.6875rem] text-encre/45">Les demandes envoyées par les voyageurs depuis le formulaire CasaTour.</p>
+            </div>
+            <span className="rounded-full bg-sauge px-2.5 py-1 text-[0.5625rem] font-bold uppercase tracking-wider text-vert-600">Supabase</span>
+          </div>
+          <div className="mt-4"><AdminReservations /></div>
         </section>
 
         <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr] xl:items-start">
