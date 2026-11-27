@@ -38,4 +38,6 @@ do $$ begin create policy "Un candidat voit ses demandes" on public.professional
 do $$ begin create policy "Un utilisateur dépose sa candidature" on public.professional_applications for insert with check (auth.uid() = user_id); exception when duplicate_object then null; end $$;
 create or replace function public.is_admin() returns boolean language sql stable security definer set search_path = public as $$ select exists (select 1 from public.profiles where id = auth.uid() and role = 'administrateur'); $$;
 revoke all on function public.is_admin() from public; grant execute on function public.is_admin() to authenticated;
+do $$ begin create policy "Les administrateurs voient les candidatures" on public.professional_applications for select using (public.is_admin()); exception when duplicate_object then null; end $$;
+do $$ begin create policy "Les administrateurs traitent les candidatures" on public.professional_applications for update using (public.is_admin()) with check (public.is_admin()); exception when duplicate_object then null; end $$;
 -- update public.profiles set role = 'administrateur' where id = '<UUID_UTILISATEUR>';

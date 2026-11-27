@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { signalements, validations } from "@/lib/content";
+import { signalements } from "@/lib/content";
 import { fcfa } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { LogoutButton } from "@/components/logout-button";
+import { AdminApplications } from "@/components/admin-applications";
 
 export const metadata: Metadata = {
   title: "Administration",
@@ -122,59 +123,11 @@ export default async function AdminPage() {
                 </p>
               </div>
               <span className="rounded-full bg-ocre-100 px-2.5 py-1 text-[0.5625rem] font-bold uppercase tracking-wider text-ocre">
-                3 dossiers
+                Supabase
               </span>
             </div>
             <div className="mt-4 space-y-3">
-              {validations.map((dossier) => (
-                <div
-                  key={dossier.id}
-                  className="rounded-xl border border-encre/10 p-3.5"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="text-[0.8125rem] font-semibold text-vert">{dossier.nom}</p>
-                      <p className="mt-0.5 text-[0.6875rem] text-encre/45">
-                        {dossier.metier} · {dossier.ville}
-                      </p>
-                    </div>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[0.5625rem] font-semibold ${
-                        dossier.statut === "À examiner"
-                          ? "bg-sauge text-vert-600"
-                          : "bg-ocre-100 text-ocre"
-                      }`}
-                    >
-                      {dossier.statut}
-                    </span>
-                  </div>
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-encre/8 pt-2.5 text-[0.625rem] text-encre/40">
-                    <span>
-                      {dossier.id} · déposé {dossier.depot} · {dossier.pieces} pièces
-                    </span>
-                    <span className="flex gap-1.5">
-                      <button
-                        type="button"
-                        className="rounded-full bg-vert px-2.5 py-1 text-[0.625rem] font-semibold text-sable transition hover:bg-vert-600"
-                      >
-                        Valider
-                      </button>
-                      <button
-                        type="button"
-                        className="rounded-full border border-encre/15 px-2.5 py-1 text-[0.625rem] font-semibold text-encre/55 transition hover:border-ocre hover:text-ocre"
-                      >
-                        Complément
-                      </button>
-                      <button
-                        type="button"
-                        className="rounded-full border border-encre/15 px-2.5 py-1 text-[0.625rem] font-semibold text-encre/55 transition hover:border-red-300 hover:text-red-700"
-                      >
-                        Refuser
-                      </button>
-                    </span>
-                  </div>
-                </div>
-              ))}
+              <AdminApplications />
             </div>
           </section>
 
