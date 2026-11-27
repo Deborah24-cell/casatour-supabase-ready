@@ -1,0 +1,136 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useAssistant } from "@/lib/use-assistant";
+import { useLangue } from "@/lib/i18n";
+
+const suggestions = [
+  "Que voir à Carabane en deux jours ?",
+  "Comment réserver un guide ?",
+  "Quelle est la meilleure saison ?",
+  "Où acheter de la vannerie ?",
+];
+
+export function AssistantChat({ hauteur = "h-[30rem]" }: { hauteur?: string }) {
+  const { t } = useLangue();
+  const { messages, reflechit, envoyer } = useAssistant(
+    t(
+      "Bonjour ! Je suis l'assistant CasaTour. Je peux vous aider à préparer un séjour en Casamance : destinations, guides, hébergements, artisanat, réservation. Que cherchez-vous ?",
+    ),
+  );
+  const [saisie, setSaisie] = useState("");
+  const listeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const liste = listeRef.current;
+    if (!liste) return;
+    liste.scrollTop = liste.scrollHeight;
+  }, [messages, reflechit]);
+
+  return (
+    <div className={`flex ${hauteur} flex-col overflow-hidden rounded-2xl border border-encre/10 bg-white`}>
+      <div className="flex items-center justify-between gap-3 border-b border-encre/10 bg-vert px-4 py-3 text-sable">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sable/10">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v7a2.5 2.5 0 01-2.5 2.5H9l-4.2 3.2a.5.5 0 01-.8-.4V6.5z"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <circle cx="9" cy="10" r="1" fill="currentColor" />
+              <circle cx="12.5" cy="10" r="1" fill="currentColor" />
+              <circle cx="16" cy="10" r="1" fill="currentColor" />
+            </svg>
+          </span>
+          <div>
+            <p className="font-display text-base leading-none">{t("Assistant CasaTour")}</p>
+            <p className="mt-1 text-[0.625rem] text-sable/60">
+              {t("Réponses générées par intelligence artificielle")}
+            </p>
+          </div>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-sable/10 px-2 py-1 text-[0.5625rem] font-semibold uppercase tracking-wider text-sable/70">
+          <span className="h-1.5 w-1.5 rounded-full bg-ocre-400" />
+          {t("En ligne")}
+        </span>
+      </div>
+
+      <div ref={listeRef} className="flex-1 space-y-3 overflow-y-auto bg-sable/40 px-4 py-4">
+        {messages.map((message, index) => (
+          <div
+            key={index}
+            className={
+              message.role === "user"
+                ? "ml-8 whitespace-pre-wrap rounded-2xl rounded-br-sm bg-vert px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-sable"
+                : "mr-6 whitespace-pre-wrap rounded-2xl rounded-bl-sm bg-white px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-encre/80 ring-1 ring-encre/8"
+            }
+          >
+            {message.texte}
+          </div>
+        ))}
+        {reflechit && (
+          <div className="mr-6 inline-flex gap-1 rounded-2xl bg-white px-3.5 py-3 ring-1 ring-encre/8">
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                className="h-1.5 w-1.5 animate-bounce rounded-full bg-vert/40"
+                style={{ animationDelay: `${i * 120}ms` }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="border-t border-encre/10 bg-white px-3 pt-2.5">
+        <div className="flex flex-wrap gap-1.5 pb-2.5">
+          {suggestions.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => envoyer(t(s))}
+              className="rounded-full border border-encre/12 px-2.5 py-1 text-[0.6875rem] text-encre/60 transition hover:border-vert/40 hover:text-vert"
+            >
+              {t(s)}
+            </button>
+          ))}
+        </div>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            envoyer(saisie);
+            setSaisie("");
+          }}
+          className="flex items-center gap-2 pb-3"
+        >
+          <label htmlFor="question-assistant" className="sr-only">
+            {t("Votre question")}
+          </label>
+          <input
+            id="question-assistant"
+            value={saisie}
+            onChange={(e) => setSaisie(e.target.value)}
+            placeholder={t("Posez votre question…")}
+            className="field !rounded-full !py-2.5 !text-[0.8125rem]"
+          />
+          <button
+            type="submit"
+            disabled={!saisie.trim() || reflechit}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ocre text-white transition hover:bg-ocre/90 disabled:opacity-40"
+            aria-label={t("Envoyer")}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 12l16-8-6 16-2.5-6.5L4 12z"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}

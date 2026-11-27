@@ -1,0 +1,439 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { SearchBar } from "@/components/search-bar";
+import { DestinationCard } from "@/components/destination-card";
+import { ProductCard, ProfessionalCard } from "@/components/cards";
+import { Etoiles, SectionHead } from "@/components/ui";
+import { destinations, professionnels, produits, publications } from "@/lib/data";
+import { activites, temoignages } from "@/lib/content";
+import { useLangue } from "@/lib/i18n";
+
+const envies = [
+  { label: "Plages & lagunes", image: "/images/plage.jpg", cat: "Plages & lagunes" },
+  { label: "Nature & bolongs", image: "/images/bolong.jpg", cat: "Nature & bolongs" },
+  { label: "Culture & villages", image: "/images/village.jpg", cat: "Culture & villages" },
+  { label: "Patrimoine", image: "/images/impluvium.jpg", cat: "Patrimoine" },
+  { label: "Saveurs & artisanat", image: "/images/panier.jpg", cat: "Saveurs & artisanat" },
+];
+
+const chiffres = [
+  { valeur: "10", label: "destinations documentées" },
+  { valeur: "6", label: "professionnels vérifiés" },
+  { valeur: "250+", label: "expériences partagées" },
+  { valeur: "4", label: "langues disponibles" },
+];
+
+export default function Home() {
+  const { t } = useLangue();
+  const prosVedettes = [professionnels[0], professionnels[2], professionnels[4]];
+  const postsVedettes = publications.slice(0, 2);
+  const produitsVedettes = produits.slice(0, 3);
+
+  return (
+    <>
+      <section className="pt-6">
+        <div className="container-x">
+          <div className="relative overflow-hidden rounded-[1.75rem] bg-vert">
+            <Image
+              src="/images/hero.jpg"
+              alt="Le delta de la Casamance au lever du jour, entre mangroves et pirogue"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-vert-700/95 via-vert/75 to-vert/15" />
+            <div className="relative max-w-3xl px-6 py-14 sm:px-10 sm:py-20 lg:px-14 lg:py-24">
+              <p className="eyebrow eyebrow-light">Casamance · Sénégal</p>
+              <h1 className="rise mt-4 font-display text-[2.4rem] leading-[1.05] tracking-tight text-sable sm:text-5xl lg:text-[3.75rem]">
+                {t("La Casamance se découvre")}
+                <br />
+                <span className="italic text-ocre-400">{t("autrement")}</span>.
+              </h1>
+              <p className="rise rise-1 mt-5 max-w-xl text-sm leading-relaxed text-sable/80 sm:text-base">
+                {t(
+                  "Destinations, guides, hébergements et artisanat réunis sur une seule plateforme. Préparez votre séjour, réservez auprès des professionnels du territoire et partagez vos expériences.",
+                )}
+              </p>
+              <div className="rise rise-2 mt-7 flex flex-wrap gap-3">
+                <Link href="/destinations" className="btn btn-ocre">
+                  {t("Explorer les destinations")}
+                </Link>
+                <Link href="/guides" className="btn btn-light">
+                  {t("Trouver un guide")}
+                </Link>
+              </div>
+              <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.6875rem] text-sable/55">
+                <span className="inline-flex items-center gap-1.5">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12.5l4.2 4.2L19 6.8" stroke="#D18D4C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {t("Professionnels vérifiés")}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12.5l4.2 4.2L19 6.8" stroke="#D18D4C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {t("Paiement après acceptation")}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12.5l4.2 4.2L19 6.8" stroke="#D18D4C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {t("Artisanat local")}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 -mt-7 px-0 sm:px-8">
+            <SearchBar />
+          </div>
+
+          <dl className="mt-8 grid grid-cols-2 gap-4 border-y border-encre/8 py-6 sm:grid-cols-4">
+            {chiffres.map((chiffre) => (
+              <div key={chiffre.label} className="px-1 text-center sm:text-left">
+                <dt className="font-display text-2xl text-vert sm:text-[1.75rem]">{chiffre.valeur}</dt>
+                <dd className="mt-0.5 text-[0.6875rem] leading-relaxed text-encre/45">
+                  {t(chiffre.label)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="container-x mt-20">
+        <SectionHead
+          eyebrow={t("Explorer par envie")}
+          titre={t("Quel voyage vous ressemble ?")}
+          intro={t(
+            "Cinq façons d'entrer en Casamance, du sable de Cap Skirring aux cases à impluvium de Mlomp.",
+          )}
+        />
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {envies.map((envie) => (
+            <Link
+              key={envie.label}
+              href={`/destinations?cat=${encodeURIComponent(envie.cat)}`}
+              className="group relative aspect-[4/5] overflow-hidden rounded-2xl"
+            >
+              <Image
+                src={envie.image}
+                alt={envie.label}
+                fill
+                sizes="(max-width: 640px) 50vw, 20vw"
+                className="object-cover transition duration-700 group-hover:scale-105"
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-vert-700/85 via-vert/10 to-transparent" />
+              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3.5">
+                <span className="text-[0.8125rem] font-semibold leading-tight text-sable">
+                  {t(envie.label)}
+                </span>
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sable/20 text-sable backdrop-blur transition group-hover:bg-ocre group-hover:text-white">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="container-x mt-24">
+        <SectionHead
+          eyebrow={t("Destinations phares")}
+          titre={t("Les incontournables, sans les raccourcis")}
+          intro={t(
+            "Des fiches nourries par les habitants et les guides locaux : accès, saison, durées, temps forts.",
+          )}
+          action={{ href: "/destinations", label: t("Toutes les destinations") }}
+        />
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {destinations.slice(0, 3).map((destination) => (
+            <DestinationCard key={destination.slug} destination={destination} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-24 bg-vert py-20">
+        <div className="container-x">
+          <SectionHead
+            clair
+            eyebrow={t("Vivre la Casamance")}
+            titre={t("Trois façons de prendre le temps")}
+            intro={t(
+              "La région ne se visite pas au pas de course. Voici comment les habitants invitent à la découvrir.",
+            )}
+            action={{ href: "/guides?type=activite", label: t("Voir les activités") }}
+          />
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
+            {activites.slice(0, 3).map((activite, index) => (
+              <article key={activite.slug} className="group">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                  <Image
+                    src={activite.image}
+                    alt={activite.nom}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-vert/80 px-2.5 py-1 text-[0.625rem] font-semibold text-sable backdrop-blur">
+                    0{index + 1} · {activite.categorie}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-display text-xl text-sable">{activite.nom}</h3>
+                <p className="mt-2 text-[0.8125rem] leading-relaxed text-sable/60">
+                  {activite.description.split(". ")[0]}.
+                </p>
+                <div className="mt-3 flex items-center justify-between text-[0.6875rem]">
+                  <span className="text-sable/45">
+                    {activite.lieu} · {activite.duree}
+                  </span>
+                  <Link
+                    href={`/reservation?offre=${activite.slug}`}
+                    className="font-semibold text-ocre-400 hover:text-sable"
+                  >
+                    {t("Réserver")}
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="container-x mt-24">
+        <SectionHead
+          eyebrow={t("Guides & hébergements")}
+          titre={t("Des professionnels du territoire")}
+          intro={t(
+            "Chaque statut professionnel est vérifié par CasaTour. Les langues, les tarifs et les conditions sont affichés avant la demande.",
+          )}
+          action={{ href: "/guides", label: t("Tous les professionnels") }}
+        />
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {prosVedettes.map((pro) => (
+            <ProfessionalCard key={pro.slug} pro={pro} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-24 bg-sable-100 py-20">
+        <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div className="lg:sticky lg:top-28">
+            <p className="eyebrow">{t("La communauté")}</p>
+            <h2 className="mt-3 max-w-md font-display text-3xl leading-[1.1] tracking-tight text-vert sm:text-[2.6rem]">
+              {t("Un fil commun, des voix locales")}
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-encre/65">
+              {t(
+                "Récits de voyage, adresses, offres de saison, coulisses d'atelier : le fil rassemble voyageurs et professionnels, avec deux lectures — intelligente ou chronologique.",
+              )}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2 text-[0.6875rem] text-encre/50">
+              {["6 réactions", "Cercle restreint", "Carnets de voyage", "Albums souvenirs"].map(
+                (item) => (
+                  <span key={item} className="rounded-full border border-encre/12 px-2.5 py-1">
+                    {t(item)}
+                  </span>
+                ),
+              )}
+            </div>
+            <Link href="/communaute" className="btn btn-primary mt-7">
+              {t("Rejoindre le fil")}
+            </Link>
+          </div>
+
+          <div className="space-y-4">
+            {postsVedettes.map((post) => (
+              <article key={post.id} className="card overflow-hidden">
+                <div className="flex items-center gap-3 px-5 pt-4">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-vert/10 font-display text-xs font-semibold text-vert">
+                    {post.initiales}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[0.8125rem] font-bold text-vert">{post.auteur}</p>
+                    <p className="truncate text-[0.625rem] text-encre/45">{post.role}</p>
+                  </div>
+                  <span className="ml-auto text-[0.625rem] text-encre/35">{post.temps}</span>
+                </div>
+                <p className="line-clamp-3 px-5 py-3 text-[0.8125rem] leading-relaxed text-encre/70">
+                  {post.texte}
+                </p>
+                {post.image && (
+                  <div className="relative mx-3 overflow-hidden rounded-xl">
+                    <div className="relative aspect-[16/8]">
+                      <Image
+                        src={post.image}
+                        alt={`Publication de ${post.auteur}`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 620px"
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
+                )}
+                <div className="flex items-center justify-between px-5 py-3 text-[0.6875rem] text-encre/45">
+                  <span>{post.reactions.map((r) => r.emoji).join(" ")}</span>
+                  <span>
+                    {post.commentaires} {t("commentaires")}
+                  </span>
+                </div>
+              </article>
+            ))}
+            <Link
+              href="/communaute"
+              className="block rounded-xl border border-dashed border-vert/25 px-4 py-3 text-center text-[0.75rem] font-semibold text-vert transition hover:bg-white/60"
+            >
+              {t("Voir tout le fil et réagir aux publications →")}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-x mt-24">
+        <SectionHead
+          eyebrow={t("Boutique artisanale")}
+          titre={t("Des objets qui ont une main, un nom, un village")}
+          intro={t(
+            "Vannerie, sculpture, textile et instruments : les artisans fixent leurs prix et organisent la livraison.",
+          )}
+          action={{ href: "/boutique", label: t("Toute la boutique") }}
+        />
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {produitsVedettes.map((produit) => (
+            <ProductCard key={produit.slug} produit={produit} />
+          ))}
+        </div>
+      </section>
+
+      <section className="container-x mt-24 grid gap-5 md:grid-cols-2">
+        <Link
+          href="/carte"
+          className="group relative overflow-hidden rounded-3xl bg-vert p-7 text-sable transition hover:bg-vert-600"
+        >
+          <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-lagune/30 blur-2xl" />
+          <div className="relative">
+            <p className="eyebrow eyebrow-light">{t("Cartographie")}</p>
+            <h2 className="mt-3 max-w-sm font-display text-2xl leading-tight sm:text-3xl">
+              {t("Une carte pour situer chaque rencontre")}
+            </h2>
+            <p className="mt-3 max-w-sm text-[0.8125rem] leading-relaxed text-sable/65">
+              {t(
+                "Destinations, hébergements, guides et artisans : repérez-les sur une carte interactive, puis ouvrez la fiche.",
+              )}
+            </p>
+            <span className="mt-5 inline-flex items-center gap-2 text-[0.75rem] font-semibold text-ocre-400">
+              {t("Ouvrir la carte")}
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </div>
+          <svg viewBox="0 0 300 150" className="relative mt-6 h-28 w-full opacity-80" aria-hidden="true">
+            <path d="M0 20 C60 40 70 95 150 85 C220 76 240 30 300 45" fill="none" stroke="#7fb0ba" strokeWidth="16" strokeLinecap="round" opacity=".6" />
+            <path d="M40 130 C80 95 130 120 170 90 C210 60 240 80 300 95" fill="none" stroke="#3f7c61" strokeWidth="10" strokeLinecap="round" opacity=".7" />
+            {[
+              [60, 76],
+              [125, 88],
+              [182, 70],
+              [238, 58],
+            ].map(([x, y], i) => (
+              <g key={i}>
+                <circle cx={x} cy={y} r="10" fill="#0e3a2c" opacity=".85" />
+                <circle cx={x} cy={y} r="3.2" fill="#D18D4C" />
+              </g>
+            ))}
+          </svg>
+        </Link>
+
+        <div className="relative overflow-hidden rounded-3xl bg-ocre-100 p-7">
+          <div className="absolute -bottom-16 -right-16 h-56 w-56 rounded-full bg-ocre/15" />
+          <div className="relative">
+            <p className="eyebrow">{t("Assistant touristique")}</p>
+            <h2 className="mt-3 max-w-sm font-display text-2xl leading-tight text-vert sm:text-3xl">
+              {t("Une question avant de partir ?")}
+            </h2>
+            <p className="mt-3 max-w-sm text-[0.8125rem] leading-relaxed text-encre/65">
+              {t(
+                "L'assistant s'appuie sur les contenus publiés : destinations, offres, conditions de réservation. Il ne crée ni prix ni disponibilité.",
+              )}
+            </p>
+            <div className="mt-5 space-y-2">
+              <p className="ml-8 rounded-xl rounded-br-sm bg-white/70 px-3 py-2 text-[0.75rem] text-encre/70">
+                {t("Que voir à Carabane en deux jours ?")}
+              </p>
+              <p className="mr-4 rounded-xl rounded-bl-sm bg-vert px-3 py-2 text-[0.75rem] text-sable">
+                {t(
+                  "Deux jours suffisent pour l'île : traversée depuis Elinkine, rizières et comptoir colonial.",
+                )}
+              </p>
+            </div>
+            <Link href="/assistant" className="btn btn-primary mt-5">
+              {t("Poser une question")}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-x mt-24">
+        <div className="rounded-3xl bg-ocre px-6 py-12 text-white sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-12">
+          <div className="max-w-xl">
+            <p className="text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-white/70">
+              {t("Guides · hébergements · artisans")}
+            </p>
+            <h2 className="mt-3 font-display text-3xl leading-[1.1] sm:text-[2.5rem]">
+              {t("Faites-vous trouver par les voyageurs qui cherchent vraiment la Casamance.")}
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-white/80">
+              {t(
+                "Un profil professionnel vérifié, des demandes qualifiées, un tableau de bord pour vos réservations, vos produits et vos revenus.",
+              )}
+            </p>
+          </div>
+          <div className="mt-7 flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+            <Link href="/pro" className="btn btn-light">
+              {t("Demander un statut pro")}
+            </Link>
+            <Link
+              href="/tableau-de-bord"
+              className="btn border border-white/40 text-white hover:bg-white/10"
+            >
+              {t("Voir le tableau de bord")}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-x mt-24">
+        <SectionHead
+          eyebrow={t("Ils ont voyagé avec CasaTour")}
+          titre={t("Des séjours préparés, des rencontres tenues")}
+        />
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {temoignages.map((t) => (
+            <figure key={t.nom} className="card flex h-full flex-col p-6">
+              <Etoiles note={t.note} taille={13} />
+              <blockquote className="mt-4 flex-1 text-[0.875rem] leading-relaxed text-encre/70">
+                « {t.texte} »
+              </blockquote>
+              <figcaption className="mt-6 flex items-center gap-3 border-t border-encre/8 pt-4">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sauge font-display text-xs text-vert">
+                  {t.initiales}
+                </span>
+                <span>
+                  <span className="block text-[0.8125rem] font-bold text-vert">{t.nom}</span>
+                  <span className="block text-[0.6875rem] text-encre/45">{t.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}

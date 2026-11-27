@@ -1,0 +1,54 @@
+"use client";
+
+import Link from "next/link";
+import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/browser";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+
+export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
+  const router = useRouter();
+  const [envoye, setEnvoye] = useState(false);
+  const [afficherMdp, setAfficherMdp] = useState(false);
+  const [chargement, setChargement] = useState(false);
+  const [erreur, setErreur] = useState("");
+  const [message, setMessage] = useState("");
+
+  async function soumettre(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setErreur(""); setMessage("");
+    if (!isSupabaseConfigured()) {
+      setErreur("Supabase n’est pas encore configuré. Ajoutez les deux variables indiquées dans le fichier .env.example.");
+      return;
+    }
+    const donnees = new FormData(e.currentTarget);
+    const identifiant = String(donnees.get("identifiant") ?? "").trim();
+    const motDePasse = String(donnees.get("mdp") ?? "");
+    const supabase = createClient();
+    setChargement(true);
+    const resultat = mode === "connexion"
+      ? await supabase.auth.signInWithPassword(identifiant.includes("@") ? { email: identifiant, password: motDePasse } : { phone: identifiant, password: motDePasse })
+      : await supabase.auth.signUp({
+          ...(identifiant.includes("@") ? { email: identifiant } : { phone: identifiant }),
+          password: motDePasse,
+          options: { emailRedirectTo: `${window.location.origin}/auth/callback`, data: { prenom: String(donnees.get("prenom") ?? "").trim(), nom: String(donnees.get("nom") ?? "").trim(), telephone: identifiant.includes("@") ? "" : identifiant } },
+        });
+    setChargement(false);
+    if (resultat.error) { setErreur("Impossible de terminer l’opération. Vérifiez vos informations et réessayez."); return; }
+    if (mode === "inscription" && !resultat.data.session) { setMessage("Compte créé. Consultez votre e-mail ou terminez la vérification SMS avant de vous connecter."); setEnvoye(true); return; }
+    router.push("/tableau-de-bord"); router.refresh();
+  }
+
+  if (envoye) return <div className="rounded-2xl bg-sauge p-5"><p className="font-display text-lg text-vert">Vérification nécessaire</p><p className="mt-2 text-[0.8125rem] leading-relaxed text-vert-600">{message}</p><button type="button" onClick={() => setEnvoye(false)} className="mt-4 text-[0.75rem] font-semibold text-vert underline underline-offset-2">Revenir au formulaire</button></div>;
+
+  return <form onSubmit={soumettre} className="space-y-3.5">
+    {mode === "inscription" && <div className="grid grid-cols-2 gap-2"><div><label htmlFor="prenom" className="label">Prénom</label><input id="prenom" name="prenom" required className="field" placeholder="Awa" autoComplete="given-name" /></div><div><label htmlFor="nom" className="label">Nom</label><input id="nom" name="nom" required className="field" placeholder="Diatta" autoComplete="family-name" /></div></div>}
+    <div><label htmlFor="identifiant" className="label">E-mail ou numéro de téléphone</label><input id="identifiant" name="identifiant" required className="field" placeholder="vous@exemple.com ou +221 77 000 00 00" autoComplete={mode === "connexion" ? "username" : "email"} /></div>
+    <div><div className="flex items-baseline justify-between"><label htmlFor="mdp" className="label">Mot de passe</label>{mode === "connexion" && <Link href="/aide" className="mb-1 text-[0.6875rem] font-semibold text-ocre hover:text-vert">Mot de passe oublié ?</Link>}</div><div className="relative"><input id="mdp" name="mdp" type={afficherMdp ? "text" : "password"} required minLength={12} className="field pr-16" placeholder="12 caractères minimum" autoComplete={mode === "connexion" ? "current-password" : "new-password"} /><button type="button" onClick={() => setAfficherMdp((v) => !v)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-[0.625rem] font-semibold text-encre/50 hover:text-vert">{afficherMdp ? "Masquer" : "Afficher"}</button></div></div>
+    {mode === "inscription" && <label className="flex items-start gap-2 text-[0.6875rem] leading-relaxed text-encre/55"><input type="checkbox" required className="mt-0.5 accent-vert" /><span>J’accepte les <Link href="/legal" className="font-semibold text-vert underline underline-offset-2">conditions générales</Link> et la <Link href="/legal" className="font-semibold text-vert underline underline-offset-2">politique de confidentialité</Link>.</span></label>}
+    {erreur && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-[0.6875rem] leading-relaxed text-red-700">{erreur}</p>}
+    <button type="submit" disabled={chargement} className="btn btn-primary w-full disabled:cursor-wait disabled:opacity-60">{chargement ? "Patientez…" : mode === "connexion" ? "Se connecter" : "Créer mon compte"}</button>
+    <p className="text-center text-[0.75rem] text-encre/50">{mode === "connexion" ? <>Pas encore de compte ? <Link href="/inscription" className="font-semibold text-ocre hover:text-vert">S’inscrire</Link></> : <>Déjà inscrit ? <Link href="/connexion" className="font-semibold text-ocre hover:text-vert">Se connecter</Link></>}</p>
+    <p className="rounded-lg bg-sable-100 px-3 py-2 text-center text-[0.625rem] leading-relaxed text-encre/45">Les comptes et sessions sont gérés par Supabase. Les clés restent côté environnement et ne sont jamais affichées.</p>
+  </form>;
+}
