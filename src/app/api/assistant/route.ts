@@ -87,7 +87,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ erreur: "requete" }, { status: 400 });
   }
 
-  const base = (process.env.OPENAI_BASE_URL ?? "https://freebuff.com/api/v1/paid").replace(
+  const base = (
+    process.env.OPENAI_BASE_URL ??
+    process.env.OPENAI_API_BASE ??
+    "https://api.openai.com/v1"
+  ).replace(
     /\/+$/,
     "",
   );
@@ -106,6 +110,7 @@ export async function POST(request: Request) {
         max_tokens: 700,
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...propres],
       }),
+      signal: AbortSignal.timeout(30_000),
     });
 
     if (!reponse.ok) {
@@ -122,7 +127,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ erreur: "modele" }, { status: 502 });
     }
 
-    return NextResponse.json({ texte });
+    return NextResponse.json({ texte }, { headers: { "Cache-Control": "no-store" } });
   } catch (erreur) {
     console.error("Assistant CasaTour : erreur réseau", erreur instanceof Error ? erreur.message : "");
     return NextResponse.json({ erreur: "reseau" }, { status: 502 });

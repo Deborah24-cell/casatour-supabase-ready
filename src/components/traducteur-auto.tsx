@@ -28,6 +28,8 @@ const BALISES_IGNOREES = new Set([
 const cachesParLangue = new Map<string, Map<string, string>>();
 const enVol = new Set<string>();
 const echecs = new Map<string, number>();
+const noeudsTraduits = new WeakSet<Text>();
+const attributsTraduits = new WeakMap<Element, Set<string>>();
 const DELAI_AVANT_NOUVELLE_TENTATIVE = 60_000;
 
 function chargerCache(langue: string) {
@@ -91,6 +93,7 @@ function collecter(racine: Node, textes: Set<string>) {
     const cle = noeud.nodeValue?.trim();
     if (
       cle &&
+      !(noeud instanceof Text && noeudsTraduits.has(noeud)) &&
       cle.length > 1 &&
       !estTechnique(cle) &&
       !ignore(noeud.parentElement)
@@ -108,7 +111,8 @@ function collecter(racine: Node, textes: Set<string>) {
       if (ignore(element)) return;
       for (const attribut of ATTRIBUTS) {
         const valeur = element.getAttribute(attribut)?.trim();
-        if (valeur && valeur.length > 1 && !estTechnique(valeur)) textes.add(valeur);
+        const dejaTraduit = attributsTraduits.get(element)?.has(attribut);
+        if (valeur && !dejaTraduit && valeur.length > 1 && !estTechnique(valeur)) textes.add(valeur);
       }
     });
   }
@@ -185,6 +189,7 @@ function appliquer(racine: Node, cache: Map<string, string>) {
       const traduction = cache.get(cle);
       if (traduction && traduction !== cle) {
         noeud.nodeValue = `${debut}${traduction}${fin}`;
+        if (noeud instanceof Text) noeudsTraduits.add(noeud);
       }
     }
     noeud = walker.nextNode();
@@ -200,7 +205,12 @@ function appliquer(racine: Node, cache: Map<string, string>) {
         const valeur = element.getAttribute(attribut)?.trim();
         if (!valeur) continue;
         const traduction = cache.get(valeur);
-        if (traduction && traduction !== valeur) element.setAttribute(attribut, traduction);
+        if (traduction && traduction !== valeur) {
+          element.setAttribute(attribut, traduction);
+          const dejaTraduits = attributsTraduits.get(element) ?? new Set<string>();
+          dejaTraduits.add(attribut);
+          attributsTraduits.set(element, dejaTraduits);
+        }
       }
     });
   }
