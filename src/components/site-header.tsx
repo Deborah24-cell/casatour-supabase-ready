@@ -22,8 +22,8 @@ export function SiteHeader() {
   const { t } = useLangue();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-encre/10 bg-sable/90 backdrop-blur-md">
-      <div className="container-x flex h-[4.5rem] items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 border-b border-encre/10 bg-sable/95 shadow-[0_8px_30px_-25px_rgba(22,34,29,0.45)] backdrop-blur-xl">
+      <div className="container-x flex h-[4.75rem] items-center justify-between gap-3 sm:h-20 sm:gap-4">
         <Link
           href="/"
           className="group flex shrink-0 items-center"
@@ -35,20 +35,22 @@ export function SiteHeader() {
             alt="CasaTour — Casamance, âme de l'Afrique"
             width={900}
             height={728}
+            sizes="(min-width: 640px) 72px, 60px"
             priority
-            className="h-14 w-auto transition-transform duration-300 group-hover:-rotate-1"
+            className="h-12 w-auto transition-transform duration-300 group-hover:-rotate-1 sm:h-[3.65rem]"
           />
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:flex" aria-label={t("Navigation principale")}>
+        <nav className="hidden items-center gap-0.5 rounded-full border border-encre/8 bg-white/55 p-1 lg:flex" aria-label={t("Navigation principale")}>
           {liens.map((lien) => {
             const actif = pathname.startsWith(lien.href);
             return (
               <Link
                 key={lien.href}
                 href={lien.href}
-                className={`text-[0.8125rem] font-semibold transition-colors ${
-                  actif ? "text-ocre" : "text-encre/75 hover:text-vert"
+                aria-current={actif ? "page" : undefined}
+                className={`whitespace-nowrap rounded-full px-2 py-2 text-[0.68rem] font-semibold transition-colors xl:px-3 xl:text-[0.78rem] ${
+                  actif ? "bg-vert text-sable" : "text-encre/70 hover:bg-sauge hover:text-vert"
                 }`}
               >
                 {t(lien.label)}
@@ -71,7 +73,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOuvert((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-encre/15 text-vert xl:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-encre/15 text-vert lg:hidden"
             aria-expanded={ouvert}
             aria-controls="menu-mobile"
             aria-label={ouvert ? t("Fermer le menu") : t("Ouvrir le menu")}
@@ -98,14 +100,15 @@ export function SiteHeader() {
       </div>
 
       {ouvert && (
-        <div id="menu-mobile" className="border-t border-encre/10 bg-sable xl:hidden">
+        <div id="menu-mobile" className="border-t border-encre/10 bg-sable shadow-xl lg:hidden">
           <nav className="container-x flex flex-col gap-1 py-4" aria-label={t("Navigation mobile")}>
             {[...liens, { href: "/assistant", label: "Assistant touristique" }].map((lien) => (
               <Link
                 key={lien.href}
                 href={lien.href}
                 onClick={() => setOuvert(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-encre/80 hover:bg-sable-100"
+                aria-current={pathname.startsWith(lien.href) ? "page" : undefined}
+                className={`rounded-xl px-3 py-3 text-sm font-semibold transition-colors ${pathname.startsWith(lien.href) ? "bg-sauge text-vert" : "text-encre/80 hover:bg-sable-100"}`}
               >
                 {t(lien.label)}
               </Link>
