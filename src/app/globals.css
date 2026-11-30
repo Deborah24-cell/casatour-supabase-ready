@@ -95,12 +95,12 @@
   }
 
   .btn-ocre {
-    background-color: var(--color-ocre);
-    color: #fffaf2;
+    background-color: #a85a1b;
+    color: #fff;
   }
 
   .btn-ocre:hover {
-    background-color: #ab6422;
+    background-color: #8f4a17;
   }
 
   .btn-ghost {
@@ -278,4 +278,76 @@
   font-size: 0.7rem;
   font-weight: 700;
   color: var(--color-ocre);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-ocre);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+@layer components {
+  .home-hero-section > .container-x {
+    max-width: 84rem;
+  }
+
+  .home-hero-section .btn,
+  .home-section .btn {
+    min-height: 2.85rem;
+    box-shadow: 0 5px 16px -12px rgb(10 44 33 / 0.65);
+  }
+
+  .home-section .card {
+    box-shadow: 0 12px 35px -30px rgb(22 34 29 / 0.55);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .home-section .card:hover {
+    border-color: color-mix(in srgb, var(--color-vert) 20%, transparent);
+    box-shadow: 0 18px 42px -30px rgb(22 34 29 / 0.55);
+  }
+}
+
+.home-hero {
+  isolation: isolate;
+}
+
+.home-hero img {
+  transform: scale(1.015);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.scroll-reveal-ready [data-reveal] {
+    transition:
+      opacity 650ms ease,
+      transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body.scroll-reveal-ready [data-reveal]:not([data-revealed="true"]) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@media (max-width: 639px) {
+  .home-hero {
+    min-height: 570px;
+    border-radius: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

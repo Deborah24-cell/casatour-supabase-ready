@@ -6,106 +6,173 @@ import { SearchBar } from "@/components/search-bar";
 import { DestinationCard } from "@/components/destination-card";
 import { ProductCard, ProfessionalCard } from "@/components/cards";
 import { Etoiles, SectionHead } from "@/components/ui";
-import { destinations, professionnels, produits, publications } from "@/lib/data";
+import { AnimatedStats } from "@/components/animated-stats";
+import {
+  destinations,
+  professionnels,
+  produits,
+  publications,
+} from "@/lib/data";
 import { activites, temoignages } from "@/lib/content";
 import { useLangue } from "@/lib/i18n";
 
 const envies = [
-  { label: "Plages & lagunes", image: "/images/plage.jpg", cat: "Plages & lagunes" },
-  { label: "Nature & bolongs", image: "/images/bolong.jpg", cat: "Nature & bolongs" },
-  { label: "Culture & villages", image: "/images/village.jpg", cat: "Culture & villages" },
+  {
+    label: "Plages & lagunes",
+    image: "/images/plage.jpg",
+    cat: "Plages & lagunes",
+  },
+  {
+    label: "Nature & bolongs",
+    image: "/images/bolong.jpg",
+    cat: "Nature & bolongs",
+  },
+  {
+    label: "Culture & villages",
+    image: "/images/village.jpg",
+    cat: "Culture & villages",
+  },
   { label: "Patrimoine", image: "/images/impluvium.jpg", cat: "Patrimoine" },
-  { label: "Saveurs & artisanat", image: "/images/panier.jpg", cat: "Saveurs & artisanat" },
+  {
+    label: "Saveurs & artisanat",
+    image: "/images/panier.jpg",
+    cat: "Saveurs & artisanat",
+  },
 ];
 
 const chiffres = [
-  { valeur: "10", label: "destinations documentées" },
-  { valeur: "6", label: "professionnels vérifiés" },
-  { valeur: "250+", label: "expériences partagées" },
-  { valeur: "4", label: "langues disponibles" },
+  { value: 10, label: "destinations documentées", icon: "destination" as const },
+  { value: 6, label: "professionnels vérifiés", icon: "professional" as const },
+  { value: 250, suffix: "+", label: "expériences partagées", icon: "experience" as const },
+  { value: 4, label: "langues disponibles", icon: "language" as const },
 ];
 
 export default function Home() {
   const { t } = useLangue();
-  const prosVedettes = [professionnels[0], professionnels[2], professionnels[4]];
+  const prosVedettes = [
+    professionnels[0],
+    professionnels[2],
+    professionnels[4],
+  ];
   const postsVedettes = publications.slice(0, 2);
   const produitsVedettes = produits.slice(0, 3);
 
   return (
     <>
-      <section className="pt-6">
+      <section className="home-hero-section pt-4 sm:pt-6">
         <div className="container-x">
-          <div className="relative overflow-hidden rounded-[1.75rem] bg-vert">
+          <div className="home-hero group relative isolate min-h-[600px] overflow-hidden rounded-[1.5rem] bg-vert shadow-[0_30px_90px_-42px_rgba(10,44,33,0.75)] sm:rounded-[2rem] lg:min-h-[700px]">
             <Image
-              src="/images/hero.jpg"
-              alt="Le delta de la Casamance au lever du jour, entre mangroves et pirogue"
+              src="/images/hero-casamance.jpg"
+              alt="Paysage de Casamance, palmiers et pirogues au bord du fleuve"
               fill
               priority
-              sizes="100vw"
-              className="object-cover"
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover object-[58%_center] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035]"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-vert-700/95 via-vert/75 to-vert/15" />
-            <div className="relative max-w-3xl px-6 py-14 sm:px-10 sm:py-20 lg:px-14 lg:py-24">
-              <p className="eyebrow eyebrow-light">Casamance · Sénégal</p>
-              <h1 className="rise mt-4 font-display text-[2.4rem] leading-[1.05] tracking-tight text-sable sm:text-5xl lg:text-[3.75rem]">
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071f18]/95 via-[#0a2c21]/70 to-[#0a2c21]/15" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#071f18]/60 via-transparent to-black/10" />
+            <div className="relative flex min-h-[600px] max-w-4xl flex-col justify-center px-5 pb-16 pt-12 sm:min-h-[700px] sm:px-10 sm:pb-28 sm:pt-16 lg:px-16">
+              <p className="rise inline-flex w-fit items-center gap-2 rounded-full border border-sable/25 bg-vert/40 px-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-sable/95 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-ocre-400" />
+                Casamance · Sénégal
+              </p>
+              <h1 className="rise mt-5 max-w-3xl font-display text-[2.5rem] leading-[1.02] tracking-tight text-sable sm:mt-6 sm:text-6xl lg:text-[5rem]">
                 {t("La Casamance se découvre")}
                 <br />
                 <span className="italic text-ocre-400">{t("autrement")}</span>.
               </h1>
-              <p className="rise rise-1 mt-5 max-w-xl text-sm leading-relaxed text-sable/80 sm:text-base">
+              <p className="rise rise-1 mt-4 max-w-xl text-sm leading-6 text-sable/90 sm:mt-6 sm:text-base sm:leading-8">
                 {t(
                   "Destinations, guides, hébergements et artisanat réunis sur une seule plateforme. Préparez votre séjour, réservez auprès des professionnels du territoire et partagez vos expériences.",
                 )}
               </p>
-              <div className="rise rise-2 mt-7 flex flex-wrap gap-3">
+              <div className="rise rise-2 mt-6 flex flex-col gap-3 min-[420px]:flex-row sm:mt-8">
                 <Link href="/destinations" className="btn btn-ocre">
                   {t("Explorer les destinations")}
                 </Link>
-                <Link href="/guides" className="btn btn-light">
+                <Link href="/guides" className="btn border border-sable/45 bg-vert/25 text-sable backdrop-blur-sm transition-colors hover:bg-sable/15">
                   {t("Trouver un guide")}
                 </Link>
               </div>
-              <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.6875rem] text-sable/55">
+              <div className="rise rise-3 mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[0.6875rem] text-sable/85 sm:mt-10">
                 <span className="inline-flex items-center gap-1.5">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M5 12.5l4.2 4.2L19 6.8" stroke="#D18D4C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 12.5l4.2 4.2L19 6.8"
+                      stroke="#D18D4C"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                   {t("Professionnels vérifiés")}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M5 12.5l4.2 4.2L19 6.8" stroke="#D18D4C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 12.5l4.2 4.2L19 6.8"
+                      stroke="#D18D4C"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                   {t("Paiement après acceptation")}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M5 12.5l4.2 4.2L19 6.8" stroke="#D18D4C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 12.5l4.2 4.2L19 6.8"
+                      stroke="#D18D4C"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                   {t("Artisanat local")}
                 </span>
               </div>
             </div>
+            <div className="absolute bottom-5 right-5 hidden max-w-xs rounded-2xl border border-white/20 bg-vert/50 p-4 text-sable shadow-xl backdrop-blur-md sm:block lg:bottom-8 lg:right-8">
+              <p className="text-[0.625rem] font-bold uppercase tracking-[0.2em] text-ocre-400">
+                {t("Entre fleuve et océan")}
+              </p>
+              <p className="mt-1 font-display text-lg leading-snug">
+                {t("Bolongs, villages et Atlantique")}
+              </p>
+            </div>
           </div>
 
-          <div className="relative z-10 -mt-7 px-0 sm:px-8">
+          <div className="relative z-40 -mt-8 px-1 sm:-mt-10 sm:px-8">
             <SearchBar />
           </div>
 
-          <dl className="mt-8 grid grid-cols-2 gap-4 border-y border-encre/8 py-6 sm:grid-cols-4">
-            {chiffres.map((chiffre) => (
-              <div key={chiffre.label} className="px-1 text-center sm:text-left">
-                <dt className="font-display text-2xl text-vert sm:text-[1.75rem]">{chiffre.valeur}</dt>
-                <dd className="mt-0.5 text-[0.6875rem] leading-relaxed text-encre/45">
-                  {t(chiffre.label)}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <AnimatedStats
+            stats={chiffres.map((chiffre) => ({ ...chiffre, label: t(chiffre.label) }))}
+          />
         </div>
       </section>
 
-      <section className="container-x mt-20">
+      <section data-reveal className="home-section container-x mt-20 sm:mt-24">
         <SectionHead
           eyebrow={t("Explorer par envie")}
           titre={t("Quel voyage vous ressemble ?")}
@@ -118,7 +185,7 @@ export default function Home() {
             <Link
               key={envie.label}
               href={`/destinations?cat=${encodeURIComponent(envie.cat)}`}
-              className="group relative aspect-[4/5] overflow-hidden rounded-2xl"
+              className="group relative aspect-[4/5] overflow-hidden rounded-2xl shadow-sm ring-1 ring-encre/8 transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:rounded-3xl"
             >
               <Image
                 src={envie.image}
@@ -127,14 +194,26 @@ export default function Home() {
                 sizes="(max-width: 640px) 50vw, 20vw"
                 className="object-cover transition duration-700 group-hover:scale-105"
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-vert-700/85 via-vert/10 to-transparent" />
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3.5">
-                <span className="text-[0.8125rem] font-semibold leading-tight text-sable">
+              <span className="absolute inset-0 bg-gradient-to-t from-vert-700/90 via-vert/5 to-transparent transition-colors group-hover:from-vert-700/95" />
+              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3.5 sm:p-5">
+                <span className="text-[0.8125rem] font-semibold leading-tight text-sable sm:text-sm">
                   {t(envie.label)}
                 </span>
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sable/20 text-sable backdrop-blur transition group-hover:bg-ocre group-hover:text-white">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 12h14M13 6l6 6-6 6"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </span>
               </span>
@@ -143,23 +222,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container-x mt-24">
+      <section data-reveal className="home-section container-x mt-20 sm:mt-28">
         <SectionHead
           eyebrow={t("Destinations phares")}
           titre={t("Les incontournables, sans les raccourcis")}
           intro={t(
             "Des fiches nourries par les habitants et les guides locaux : accès, saison, durées, temps forts.",
           )}
-          action={{ href: "/destinations", label: t("Toutes les destinations") }}
+          action={{
+            href: "/destinations",
+            label: t("Toutes les destinations"),
+          }}
         />
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {destinations.slice(0, 3).map((destination) => (
-            <DestinationCard key={destination.slug} destination={destination} />
+            <DestinationCard key={destination.slug} destination={destination} featured />
           ))}
         </div>
       </section>
 
-      <section className="mt-24 bg-vert py-20">
+      <section data-reveal className="home-section mt-20 bg-vert py-16 sm:mt-28 sm:py-20">
         <div className="container-x">
           <SectionHead
             clair
@@ -168,7 +250,10 @@ export default function Home() {
             intro={t(
               "La région ne se visite pas au pas de course. Voici comment les habitants invitent à la découvrir.",
             )}
-            action={{ href: "/guides?type=activite", label: t("Voir les activités") }}
+            action={{
+              href: "/guides?type=activite",
+              label: t("Voir les activités"),
+            }}
           />
           <div className="mt-10 grid gap-8 md:grid-cols-3">
             {activites.slice(0, 3).map((activite, index) => (
@@ -185,7 +270,9 @@ export default function Home() {
                     0{index + 1} · {activite.categorie}
                   </span>
                 </div>
-                <h3 className="mt-4 font-display text-xl text-sable">{activite.nom}</h3>
+                <h3 className="mt-4 font-display text-xl text-sable">
+                  {activite.nom}
+                </h3>
                 <p className="mt-2 text-[0.8125rem] leading-relaxed text-sable/60">
                   {activite.description.split(". ")[0]}.
                 </p>
@@ -206,7 +293,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container-x mt-24">
+      <section data-reveal className="home-section container-x mt-20 sm:mt-28">
         <SectionHead
           eyebrow={t("Guides & hébergements")}
           titre={t("Des professionnels du territoire")}
@@ -217,12 +304,12 @@ export default function Home() {
         />
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {prosVedettes.map((pro) => (
-            <ProfessionalCard key={pro.slug} pro={pro} />
+            <ProfessionalCard key={pro.slug} pro={pro} featured />
           ))}
         </div>
       </section>
 
-      <section className="mt-24 bg-sable-100 py-20">
+      <section data-reveal className="home-section mt-20 bg-sable-100 py-16 sm:mt-28 sm:py-20">
         <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div className="lg:sticky lg:top-28">
             <p className="eyebrow">{t("La communauté")}</p>
@@ -235,13 +322,19 @@ export default function Home() {
               )}
             </p>
             <div className="mt-6 flex flex-wrap gap-2 text-[0.6875rem] text-encre/50">
-              {["6 réactions", "Cercle restreint", "Carnets de voyage", "Albums souvenirs"].map(
-                (item) => (
-                  <span key={item} className="rounded-full border border-encre/12 px-2.5 py-1">
-                    {t(item)}
-                  </span>
-                ),
-              )}
+              {[
+                "6 réactions",
+                "Cercle restreint",
+                "Carnets de voyage",
+                "Albums souvenirs",
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-encre/12 px-2.5 py-1"
+                >
+                  {t(item)}
+                </span>
+              ))}
             </div>
             <Link href="/communaute" className="btn btn-primary mt-7">
               {t("Rejoindre le fil")}
@@ -250,16 +343,25 @@ export default function Home() {
 
           <div className="space-y-4">
             {postsVedettes.map((post) => (
-              <article key={post.id} className="card overflow-hidden">
-                <div className="flex items-center gap-3 px-5 pt-4">
+              <article
+                key={post.id}
+                className="card overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <div className="flex items-center gap-3 px-5 pt-5">
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-vert/10 font-display text-xs font-semibold text-vert">
                     {post.initiales}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[0.8125rem] font-bold text-vert">{post.auteur}</p>
-                    <p className="truncate text-[0.625rem] text-encre/45">{post.role}</p>
+                    <p className="text-[0.8125rem] font-bold text-vert">
+                      {post.auteur}
+                    </p>
+                    <p className="truncate text-[0.625rem] text-encre/45">
+                      {post.role}
+                    </p>
                   </div>
-                  <span className="ml-auto text-[0.625rem] text-encre/35">{post.temps}</span>
+                  <span className="ml-auto text-[0.625rem] text-encre/35">
+                    {post.temps}
+                  </span>
                 </div>
                 <p className="line-clamp-3 px-5 py-3 text-[0.8125rem] leading-relaxed text-encre/70">
                   {post.texte}
@@ -272,7 +374,7 @@ export default function Home() {
                         alt={`Publication de ${post.auteur}`}
                         fill
                         sizes="(max-width: 1024px) 100vw, 620px"
-                        className="object-cover"
+                        className="object-cover transition-transform duration-700 hover:scale-[1.02]"
                       />
                     </div>
                   </div>
@@ -295,7 +397,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container-x mt-24">
+      <section data-reveal className="home-section container-x mt-20 sm:mt-28">
         <SectionHead
           eyebrow={t("Boutique artisanale")}
           titre={t("Des objets qui ont une main, un nom, un village")}
@@ -306,12 +408,12 @@ export default function Home() {
         />
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {produitsVedettes.map((produit) => (
-            <ProductCard key={produit.slug} produit={produit} />
+            <ProductCard key={produit.slug} produit={produit} featured />
           ))}
         </div>
       </section>
 
-      <section className="container-x mt-24 grid gap-5 md:grid-cols-2">
+      <section data-reveal className="home-section container-x mt-20 grid gap-5 sm:mt-28 md:grid-cols-2">
         <Link
           href="/carte"
           className="group relative overflow-hidden rounded-3xl bg-vert p-7 text-sable transition hover:bg-vert-600"
@@ -329,14 +431,44 @@ export default function Home() {
             </p>
             <span className="mt-5 inline-flex items-center gap-2 text-[0.75rem] font-semibold text-ocre-400">
               {t("Ouvrir la carte")}
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </span>
           </div>
-          <svg viewBox="0 0 300 150" className="relative mt-6 h-28 w-full opacity-80" aria-hidden="true">
-            <path d="M0 20 C60 40 70 95 150 85 C220 76 240 30 300 45" fill="none" stroke="#7fb0ba" strokeWidth="16" strokeLinecap="round" opacity=".6" />
-            <path d="M40 130 C80 95 130 120 170 90 C210 60 240 80 300 95" fill="none" stroke="#3f7c61" strokeWidth="10" strokeLinecap="round" opacity=".7" />
+          <svg
+            viewBox="0 0 300 150"
+            className="relative mt-6 h-28 w-full opacity-80"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 20 C60 40 70 95 150 85 C220 76 240 30 300 45"
+              fill="none"
+              stroke="#7fb0ba"
+              strokeWidth="16"
+              strokeLinecap="round"
+              opacity=".6"
+            />
+            <path
+              d="M40 130 C80 95 130 120 170 90 C210 60 240 80 300 95"
+              fill="none"
+              stroke="#3f7c61"
+              strokeWidth="10"
+              strokeLinecap="round"
+              opacity=".7"
+            />
             {[
               [60, 76],
               [125, 88],
@@ -380,14 +512,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container-x mt-24">
+      <section data-reveal className="home-section container-x mt-20 sm:mt-28">
         <div className="rounded-3xl bg-ocre px-6 py-12 text-white sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-12">
           <div className="max-w-xl">
             <p className="text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-white/70">
               {t("Guides · hébergements · artisans")}
             </p>
             <h2 className="mt-3 font-display text-3xl leading-[1.1] sm:text-[2.5rem]">
-              {t("Faites-vous trouver par les voyageurs qui cherchent vraiment la Casamance.")}
+              {t(
+                "Faites-vous trouver par les voyageurs qui cherchent vraiment la Casamance.",
+              )}
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-white/80">
               {t(
@@ -409,7 +543,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container-x mt-24">
+      <section data-reveal className="home-section container-x mt-20 sm:mt-28">
         <SectionHead
           eyebrow={t("Ils ont voyagé avec CasaTour")}
           titre={t("Des séjours préparés, des rencontres tenues")}
@@ -426,8 +560,12 @@ export default function Home() {
                   {t.initiales}
                 </span>
                 <span>
-                  <span className="block text-[0.8125rem] font-bold text-vert">{t.nom}</span>
-                  <span className="block text-[0.6875rem] text-encre/45">{t.role}</span>
+                  <span className="block text-[0.8125rem] font-bold text-vert">
+                    {t.nom}
+                  </span>
+                  <span className="block text-[0.6875rem] text-encre/45">
+                    {t.role}
+                  </span>
                 </span>
               </figcaption>
             </figure>

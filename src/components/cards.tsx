@@ -4,15 +4,21 @@ import { fcfa, type Professionnel } from "@/lib/data";
 import type { Activite } from "@/lib/content";
 import { Etoiles, Pastille, Verification } from "@/components/ui";
 
-export function ProfessionalCard({ pro }: { pro: Professionnel }) {
+export function ProfessionalCard({
+  pro,
+  featured = false,
+}: {
+  pro: Professionnel;
+  featured?: boolean;
+}) {
   const accents = {
     vert: "bg-vert text-sable",
     ocre: "bg-ocre text-white",
     lagune: "bg-lagune text-white",
   };
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10">
-      <div className="relative aspect-[16/9] overflow-hidden bg-sable-100">
+    <article className={`group flex flex-col overflow-hidden bg-white ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10 ${featured ? "rounded-3xl shadow-sm" : "rounded-2xl"}`}>
+      <div className={`relative overflow-hidden bg-sable-100 ${featured ? "aspect-[4/3]" : "aspect-[16/9]"}`}>
         {pro.image ? (
           <Image
             src={pro.image}
@@ -35,13 +41,17 @@ export function ProfessionalCard({ pro }: { pro: Professionnel }) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className={`flex flex-1 flex-col ${featured ? "p-5 sm:p-6" : "p-5"}`}>
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-display text-lg leading-tight text-vert">{pro.nom}</h3>
+          <h3 className={`font-display leading-tight text-vert ${featured ? "text-xl" : "text-lg"}`}>
+            {pro.nom}
+          </h3>
           {pro.verifie && <Verification />}
         </div>
-        <p className="mt-1 text-[0.75rem] font-medium text-encre/45">{pro.ville}</p>
-        <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-encre/65">{pro.description}</p>
+        <p className="mt-1 text-[0.75rem] font-medium text-encre/55">{pro.ville}</p>
+        <p className="mt-2.5 min-h-[3.75rem] line-clamp-3 text-[0.8125rem] leading-relaxed text-encre/65">
+          {pro.description}
+        </p>
 
         <div className="mt-3 flex flex-wrap gap-1">
           {pro.langues.slice(0, 3).map((langue) => (
@@ -54,9 +64,9 @@ export function ProfessionalCard({ pro }: { pro: Professionnel }) {
           ))}
         </div>
 
-        <div className="mt-4 flex items-end justify-between gap-3 border-t border-encre/8 pt-4">
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-encre/8 pt-4">
           <div>
-            <p className="text-[0.625rem] uppercase tracking-wider text-encre/40">
+            <p className="text-[0.6875rem] uppercase tracking-wider text-encre/55">
               À partir de
             </p>
             <p className="text-sm font-bold text-vert">
@@ -97,7 +107,7 @@ export function ActiviteCard({ activite }: { activite: Activite }) {
       </Link>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-lg leading-tight text-vert">{activite.nom}</h3>
-        <p className="mt-1 text-[0.75rem] font-medium text-encre/45">
+        <p className="mt-1 text-[0.75rem] font-medium text-encre/55">
           {activite.lieu} · avec {activite.guide}
         </p>
         <p className="mt-2.5 line-clamp-3 text-[0.8125rem] leading-relaxed text-encre/65">
@@ -142,6 +152,7 @@ export function ActiviteCard({ activite }: { activite: Activite }) {
 
 export function ProductCard({
   produit,
+  featured = false,
 }: {
   produit: {
     slug: string;
@@ -155,13 +166,14 @@ export function ProductCard({
     stock: number;
     delai: string;
   };
+  featured?: boolean;
 }) {
   return (
     <Link
       href={`/boutique/${produit.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10"
+      className={`group flex flex-col overflow-hidden bg-white ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10 ${featured ? "rounded-3xl shadow-sm" : "rounded-2xl"}`}
     >
-      <div className="relative aspect-square overflow-hidden">
+      <div className={`relative overflow-hidden ${featured ? "aspect-[5/4]" : "aspect-square"}`}>
         <Image
           src={produit.image}
           alt={produit.nom}
@@ -173,15 +185,15 @@ export function ProductCard({
           {produit.categorie}
         </span>
       </div>
-      <div className="flex flex-1 flex-col p-4">
+      <div className={`flex flex-1 flex-col ${featured ? "p-5" : "p-4"}`}>
         <p className="text-[0.625rem] uppercase tracking-wider text-ocre">
           {produit.artisan} · {produit.ville}
         </p>
         <h3 className="mt-1 font-display text-lg leading-tight text-vert">{produit.nom}</h3>
-        <p className="mt-1.5 line-clamp-2 text-[0.75rem] leading-relaxed text-encre/55">
+        <p className="mt-1.5 min-h-10 line-clamp-2 text-[0.75rem] leading-relaxed text-encre/60">
           {produit.description}
         </p>
-        <div className="mt-3.5 flex items-end justify-between border-t border-encre/8 pt-3">
+        <div className="mt-auto flex items-end justify-between border-t border-encre/8 pt-3">
           <p className="text-sm font-bold text-vert">{fcfa(produit.prix)}</p>
           <span className="text-[0.6875rem] text-encre/45">
             {produit.stock > 0 ? `${produit.stock} en stock` : "Sur commande"}
