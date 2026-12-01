@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default async function DestinationsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; cat?: string }>;
+  searchParams: Promise<{ q?: string; cat?: string; zone?: string }>;
 }) {
-  const { q = "", cat = "" } = await searchParams;
-  return <DestinationsList q={q} cat={cat} />;
+  const { q = "", cat = "", zone = "" } = await searchParams;
+  return <DestinationsList q={q} cat={cat} zone={zone} />;
 }
