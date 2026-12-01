@@ -351,3 +351,28 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  --color-sable: #0f1a14;
+  --color-sable-100: #162319;
+  --color-sable-200: #223326;
+  --color-sable-300: #304535;
+  --color-vert: #e6f0e4;
+  --color-vert-700: #cfe3cc;
+  --color-vert-600: #b8d6b4;
+  --color-vert-400: #7fb38a;
+  --color-sauge: #1a2a20;
+  --color-sauge-200: #223326;
+  --color-ocre: #e0a05c;
+  --color-ocre-400: #e8b87a;
+  --color-ocre-100: #3a2614;
+  --color-lagune: #7ab8c4;
+  --color-encre: #e6f0e4;
+}
+
+.dark body,
+.dark {
+  color-scheme: dark;
+}

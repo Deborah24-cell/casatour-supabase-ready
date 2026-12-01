@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useLangue } from "@/lib/i18n";
 import { LangueSelect } from "@/components/langue-select";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const liens = [
   { href: "/destinations", label: "Destinations" },
@@ -60,6 +61,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <ThemeToggle />
           <LangueSelect />
           <Link
             href="/connexion"
