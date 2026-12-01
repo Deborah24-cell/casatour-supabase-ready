@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLangue } from "@/lib/i18n";
 import { LangueSelect } from "@/components/langue-select";
+import { NewsletterForm } from "@/components/newsletter-form";
 
 const colonnes = [
   {
@@ -70,6 +71,13 @@ export function SiteFooter() {
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-ocre-400" />
             {t("Casamance, Sénégal · Version de démonstration")}
           </p>
+
+          <div className="mt-7 max-w-sm">
+            <p className="text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-ocre-400">
+              {t("Newsletter")}
+            </p>
+            <NewsletterForm />
+          </div>
         </div>
 
         {colonnes.map((colonne) => (

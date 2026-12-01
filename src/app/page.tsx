@@ -13,7 +13,7 @@ import {
   produits,
   publications,
 } from "@/lib/data";
-import { activites, temoignages } from "@/lib/content";
+import { activites, plats, temoignages, videos } from "@/lib/content";
 import { useLangue } from "@/lib/i18n";
 
 const envies = [
@@ -40,6 +40,45 @@ const envies = [
   },
 ];
 
+const territoires = [
+  {
+    zone: "basse" as const,
+    nom: "Basse-Casamance",
+    theme: "Océan & mangroves",
+    image: "/images/plage.jpg",
+    resume: "Cap Skirring, Carabane, Elinkine : le littoral, les bolongs et les pirogues.",
+  },
+  {
+    zone: "moyenne" as const,
+    nom: "Moyenne-Casamance",
+    theme: "Culture & forêts",
+    image: "/images/impluvium.jpg",
+    resume: "Oussouye, Mlomp, Sédhiou : cases à impluvium, rizières et forêts sacrées.",
+  },
+  {
+    zone: "haute" as const,
+    nom: "Haute-Casamance",
+    theme: "Savane & traditions",
+    image: "/images/kolda.jpg",
+    resume: "Kolda et le Fouladou : savane, élevage et marches du fleuve.",
+  },
+];
+
+const zonesLisibles: Record<"basse" | "moyenne" | "haute" | "toutes", string> = {
+  basse: "Basse-Casamance",
+  moyenne: "Moyenne-Casamance",
+  haute: "Haute-Casamance",
+  toutes: "Toute la Casamance",
+};
+
+const galerie = [
+  { src: "/images/plage.jpg", legende: "Cap Skirring" },
+  { src: "/images/bolong.jpg", legende: "Bolongs du fleuve" },
+  { src: "/images/impluvium.jpg", legende: "Case à impluvium" },
+  { src: "/images/artisanat.jpg", legende: "Atelier d'artisan" },
+  { src: "/images/village.jpg", legende: "Village de Casamance" },
+];
+
 const chiffres = [
   { value: 10, label: "destinations documentées", icon: "destination" as const },
   { value: 6, label: "professionnels vérifiés", icon: "professional" as const },
@@ -49,6 +88,8 @@ const chiffres = [
 
 export default function Home() {
   const { t } = useLangue();
+  const compteZone = (zone: "basse" | "moyenne" | "haute") =>
+    destinations.filter((destination) => destination.zone === zone).length;
   const prosVedettes = [
     professionnels[0],
     professionnels[2],
@@ -222,6 +263,49 @@ export default function Home() {
         </div>
       </section>
 
+      <section data-reveal className="home-section container-x mt-20 sm:mt-24">
+        <SectionHead
+          eyebrow={t("Trois territoires")}
+          titre={t("Basse, Moyenne, Haute-Casamance")}
+          intro={t(
+            "Trois identités fortes, du sable de Cap Skirring aux savanes du Fouladou. Chaque zone a ses villages, ses saisons et ses guides.",
+          )}
+          action={{ href: "/destinations", label: t("Toutes les destinations") }}
+        />
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {territoires.map((territoire) => (
+            <Link
+              key={territoire.zone}
+              href={`/destinations?zone=${territoire.zone}`}
+              className="group relative isolate flex min-h-[17rem] flex-col justify-end overflow-hidden rounded-2xl bg-vert p-5 text-sable shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+              <Image
+                src={territoire.image}
+                alt={territoire.nom}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-85"
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-vert-700/95 via-vert/45 to-transparent" />
+              <span className="relative">
+                <span className="block text-[0.625rem] font-bold uppercase tracking-[0.18em] text-ocre-400">
+                  {t(territoire.theme)}
+                </span>
+                <span className="mt-1 block font-display text-2xl leading-tight">
+                  {t(territoire.nom)}
+                </span>
+                <span className="mt-2 block text-[0.75rem] leading-relaxed text-sable/75">
+                  {t(territoire.resume)}
+                </span>
+                <span className="mt-3 inline-flex items-center gap-2 text-[0.6875rem] font-semibold text-sable/90">
+                  {compteZone(territoire.zone)} {t("destinations documentées")} →
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section data-reveal className="home-section container-x mt-20 sm:mt-28">
         <SectionHead
           eyebrow={t("Destinations phares")}
@@ -238,6 +322,52 @@ export default function Home() {
           {destinations.slice(0, 3).map((destination) => (
             <DestinationCard key={destination.slug} destination={destination} featured />
           ))}
+        </div>
+      </section>
+
+      <section data-reveal className="home-section mt-20 bg-sable-100 py-16 sm:mt-28 sm:py-20">
+        <div className="container-x">
+          <SectionHead
+            eyebrow={t("La Casamance en mouvement")}
+            titre={t("Des films tournés sur place")}
+            intro={t(
+              "Traversées, ateliers et cérémonies : les professionnels du territoire racontent en images, avec l'accord des familles.",
+            )}
+            action={{ href: "/videos", label: t("Explorer la vidéothèque") }}
+          />
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {videos.slice(0, 3).map((video) => (
+              <Link key={video.id} href="/videos" className="group block">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-vert">
+                  <Image
+                    src={video.image}
+                    alt={video.titre}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover opacity-85 transition duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute inset-0 bg-gradient-to-t from-vert-700/80 via-transparent to-transparent" />
+                  <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-sable/90 text-vert shadow-lg transition duration-300 group-hover:bg-ocre group-hover:text-white">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l11-6.5z" />
+                    </svg>
+                  </span>
+                  <span className="absolute bottom-3 right-3 rounded-full bg-vert/85 px-2 py-0.5 text-[0.625rem] font-semibold text-sable backdrop-blur">
+                    {video.duree}
+                  </span>
+                </div>
+                <p className="mt-3 text-[0.625rem] uppercase tracking-[0.14em] text-encre/45">
+                  {t(video.categorie)} · {video.date}
+                </p>
+                <h3 className="mt-1 font-display text-lg leading-snug text-vert">
+                  {video.titre}
+                </h3>
+                <p className="mt-1 text-[0.75rem] text-encre/50">
+                  {video.auteur} · {t(video.role)}
+                </p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -290,6 +420,47 @@ export default function Home() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section data-reveal className="home-section container-x mt-20 sm:mt-28">
+        <SectionHead
+          eyebrow={t("Goûts de Casamance")}
+          titre={t("La cuisine comme une invitation")}
+          intro={t(
+            "Caldou, soupou kandja, yassa : les plats racontent le fleuve, les jardins et les cérémonies.",
+          )}
+          action={{ href: "/gastronomie", label: t("Explorer la gastronomie") }}
+        />
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {plats.slice(0, 3).map((plat) => (
+            <article key={plat.slug} className="card flex h-full flex-col p-6">
+              <p className="text-[0.625rem] font-bold uppercase tracking-[0.16em] text-ocre">
+                {t(plat.categorie)} · {t(zonesLisibles[plat.zone])}
+              </p>
+              <h3 className="mt-2 font-display text-xl text-vert">{plat.nom}</h3>
+              <p className="mt-1 text-[0.8125rem] italic text-encre/55">{plat.sousTitre}</p>
+              <p className="mt-3 flex-1 text-[0.8125rem] leading-relaxed text-encre/65">
+                {plat.description.split(". ")[0]}.
+              </p>
+              <p className="mt-4 flex flex-wrap gap-1.5">
+                {plat.ingredients.slice(0, 4).map((ingredient) => (
+                  <span
+                    key={ingredient}
+                    className="rounded-full bg-sable-100 px-2.5 py-1 text-[0.625rem] text-encre/55"
+                  >
+                    {t(ingredient)}
+                  </span>
+                ))}
+              </p>
+              <Link
+                href="/gastronomie"
+                className="mt-4 text-[0.6875rem] font-semibold text-ocre hover:text-vert"
+              >
+                {t("Recette et adresses")} →
+              </Link>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -569,6 +740,42 @@ export default function Home() {
                 </span>
               </figcaption>
             </figure>
+          ))}
+        </div>
+      </section>
+
+      <section data-reveal className="home-section container-x mt-20 sm:mt-28">
+        <SectionHead
+          eyebrow={t("Instantanés")}
+          titre={t("La Casamance sous tous ses angles")}
+          intro={t(
+            "Photographies réelles du littoral, des bolongs, des villages et des ateliers, sans image générée.",
+          )}
+          action={{ href: "/galerie", label: t("Explorer la galerie") }}
+        />
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {galerie.map((photo, index) => (
+            <Link
+              key={photo.src}
+              href="/galerie"
+              className={`group relative overflow-hidden rounded-2xl bg-vert ${
+                index === 0
+                  ? "col-span-2 aspect-[16/10] sm:col-span-2 sm:row-span-2 sm:aspect-auto"
+                  : "aspect-square"
+              }`}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.legende}
+                fill
+                sizes={index === 0 ? "(max-width: 640px) 100vw, 50vw" : "(max-width: 640px) 50vw, 25vw"}
+                className="object-cover transition duration-700 group-hover:scale-105"
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-vert-700/70 via-transparent to-transparent" />
+              <span className="absolute bottom-2.5 left-3 text-[0.625rem] font-semibold text-sable/90">
+                {t(photo.legende)}
+              </span>
+            </Link>
           ))}
         </div>
       </section>
