@@ -432,3 +432,116 @@ export const signalements: Signalement[] = [
     etat: "En cours",
   },
 ];
+
+export type Plat = {
+  slug: string;
+  nom: string;
+  sousTitre: string;
+  categorie: "Plat" | "Boisson" | "Produit de la mer";
+  zone: "basse" | "moyenne" | "haute" | "toutes";
+  description: string;
+  ingredients: string[];
+  ou?: string;
+};
+
+export const plats: Plat[] = [
+  {
+    slug: "caldou",
+    nom: "Caldou",
+    sousTitre: "Soupe de poisson au citron vert",
+    categorie: "Plat",
+    zone: "basse",
+    description:
+      "Le plat des jours de pêche : un bouillon clair de poisson frais, relevé au citron vert et à l'oseille de Guinée, servi sur du riz blanc. Chaque famille a sa version, plus ou moins pimentée.",
+    ingredients: ["Poisson frais", "Citron vert", "Oseille de Guinée", "Riz blanc"],
+    ou: "cap-skirring",
+  },
+  {
+    slug: "soupou-kandja",
+    nom: "Soupou Kandja",
+    sousTitre: "Sauce gombo à l'huile de palme",
+    categorie: "Plat",
+    zone: "moyenne",
+    description:
+      "Une sauce onctueuse où le gombo est longuement mijoté avec du poisson fumé et de l'huile de palme rouge. On la sert avec le riz, souvent accompagnée de légumes du jardin.",
+    ingredients: ["Gombo", "Poisson fumé", "Huile de palme", "Riz"],
+    ou: "ziguinchor",
+  },
+  {
+    slug: "yassa",
+    nom: "Yassa",
+    sousTitre: "Oignons confits et citron",
+    categorie: "Plat",
+    zone: "basse",
+    description:
+      "Poulet ou poisson mariné puis cuit avec une montagne d'oignons fondus au citron et à la moutarde. Un plat de partage, préparé pour les grandes tablées et les cérémonies.",
+    ingredients: ["Poulet ou poisson", "Oignons", "Citron", "Moutarde"],
+    ou: "oussouye",
+  },
+  {
+    slug: "mafe",
+    nom: "Mafé",
+    sousTitre: "Sauce arachide",
+    categorie: "Plat",
+    zone: "haute",
+    description:
+      "La pâte d'arachide donne à ce plat sa couleur brune et son goût profond. Viande ou poisson, légumes de saison et riz : c'est le repas qui rassemble en Haute-Casamance.",
+    ingredients: ["Pâte d'arachide", "Viande ou poisson", "Légumes", "Riz"],
+    ou: "kolda",
+  },
+  {
+    slug: "riz-au-poisson",
+    nom: "Riz au poisson",
+    sousTitre: "Le plat du dimanche",
+    categorie: "Plat",
+    zone: "toutes",
+    description:
+      "Riz cuit dans un bouillon de tomate et de légumes, poisson farci au persil et au piment. On le prépare en grande quantité, pour la famille élargie et les visiteurs de passage.",
+    ingredients: ["Riz", "Poisson", "Tomate", "Légumes"],
+    ou: "sedhiou",
+  },
+  {
+    slug: "huitres-de-mangrove",
+    nom: "Huîtres de mangrove",
+    sousTitre: "Récoltées à la main dans les bolongs",
+    categorie: "Produit de la mer",
+    zone: "basse",
+    description:
+      "Les femmes des villages les décollent des racines de palétuviers à marée basse. Grillées ou consommées sur place, elles se dégustent surtout de décembre à avril.",
+    ingredients: ["Huîtres", "Citron", "Sel"],
+    ou: "ile-de-carabane",
+  },
+  {
+    slug: "jus-de-bissap",
+    nom: "Jus de bissap",
+    sousTitre: "Hibiscus, menthe et gingembre",
+    categorie: "Boisson",
+    zone: "toutes",
+    description:
+      "Infusion de fleurs d'hibiscus séchées, sucrée et parfumée à la menthe ou au gingembre. On le boit très frais, à l'ombre, dans les maquis et les marchés.",
+    ingredients: ["Hibiscus", "Menthe", "Gingembre", "Sucre"],
+    ou: "ziguinchor",
+  },
+  {
+    slug: "jus-de-ditakh",
+    nom: "Jus de ditakh",
+    sousTitre: "La pulpe du détarium",
+    categorie: "Boisson",
+    zone: "moyenne",
+    description:
+      "Un fruit d'arbre local, le détarium, donne un jus épais, brun et légèrement acidulé, très apprécié en saison sèche. Il se prépare à la main, en pressant la pulpe.",
+    ingredients: ["Fruit de détarium", "Sucre", "Eau"],
+    ou: "oussouye",
+  },
+  {
+    slug: "vin-de-palme",
+    nom: "Vin de palme",
+    sousTitre: "Le bunuk, récolté à l'aube",
+    categorie: "Boisson",
+    zone: "moyenne",
+    description:
+      "La sève du palmier à huile est récoltée tôt le matin puis bue fraîche, dans la journée. Une boisson de village, servie lors des travaux collectifs et des fêtes.",
+    ingredients: ["Sève de palmier"],
+    ou: "mlomp",
+  },
+];

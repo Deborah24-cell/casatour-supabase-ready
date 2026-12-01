@@ -12,6 +12,8 @@ const colonnes = [
       { href: "/destinations", label: "Destinations" },
       { href: "/guides", label: "Guides & hébergements" },
       { href: "/guides?type=activite", label: "Activités & circuits" },
+      { href: "/gastronomie", label: "Gastronomie" },
+      { href: "/galerie", label: "Galerie photos" },
       { href: "/carte", label: "Carte interactive" },
       { href: "/videos", label: "Vidéothèque" },
     ],
@@ -29,6 +31,8 @@ const colonnes = [
     titre: "CasaTour",
     liens: [
       { href: "/communaute", label: "Communauté" },
+      { href: "/temoignages", label: "Témoignages & avis" },
+      { href: "/contact", label: "Contact" },
       { href: "/assistant", label: "Assistant touristique" },
       { href: "/aide", label: "Centre d'aide" },
       { href: "/legal", label: "Informations légales" },
