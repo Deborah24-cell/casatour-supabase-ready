@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useAssistant } from "@/lib/use-assistant";
 import { useLangue } from "@/lib/i18n";
 
@@ -11,6 +12,7 @@ const suggestions = [
 ];
 
 export function AssistantWidget() {
+  const pathname = usePathname();
   const { t } = useLangue();
   const [ouvert, setOuvert] = useState(false);
   const [saisie, setSaisie] = useState("");
@@ -33,7 +35,9 @@ export function AssistantWidget() {
       <button
         type="button"
         onClick={() => setOuvert((v) => !v)}
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-vert px-4 py-3 text-sm font-semibold text-sable shadow-lg shadow-vert/25 transition hover:bg-vert-600"
+        className={`fixed bottom-5 right-5 flex items-center gap-2 rounded-full bg-vert px-4 py-3 text-sm font-semibold text-sable shadow-lg shadow-vert/25 transition hover:bg-vert-600 ${
+          pathname === "/" ? "z-30" : "z-50"
+        }`}
         aria-expanded={ouvert}
         aria-controls="assistant-panel"
       >
@@ -64,7 +68,13 @@ export function AssistantWidget() {
             <span className="mt-1 inline-block h-2 w-2 rounded-full bg-ocre-400" />
           </div>
 
-          <div ref={listeRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+          <div
+            ref={listeRef}
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions text"
+            className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
+          >
             {messages.map((message, index) => (
               <div
                 key={index}

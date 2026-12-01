@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { AssistantWidget } from "@/components/assistant-widget";
 import { LangueProvider } from "@/lib/i18n";
 import { TraducteurAuto } from "@/components/traducteur-auto";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -48,8 +49,17 @@ export default function RootLayout({
         className={`${manrope.variable} ${fraunces.variable} font-sans min-h-screen flex flex-col`}
       >
         <LangueProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-sable focus:px-4 focus:py-3 focus:font-semibold focus:text-vert focus:shadow-xl"
+          >
+            Accéder au contenu principal
+          </a>
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1">
+            {children}
+          </main>
+          <ScrollReveal />
           <SiteFooter />
           <AssistantWidget />
           <TraducteurAuto />

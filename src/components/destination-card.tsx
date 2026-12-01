@@ -5,14 +5,22 @@ import Link from "next/link";
 import { fcfa, type Destination } from "@/lib/data";
 import { useLangue } from "@/lib/i18n";
 
-export function DestinationCard({ destination }: { destination: Destination }) {
+export function DestinationCard({
+  destination,
+  featured = false,
+}: {
+  destination: Destination;
+  featured?: boolean;
+}) {
   const { t } = useLangue();
   return (
     <Link
       href={`/destinations/${destination.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-encre/8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-vert/10"
+      className={`group flex flex-col overflow-hidden bg-white ring-1 ring-encre/8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-vert/10 ${
+        featured ? "rounded-3xl shadow-sm" : "rounded-2xl"
+      }`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className={`relative overflow-hidden ${featured ? "aspect-[5/4]" : "aspect-[4/3]"}`}>
         <Image
           src={destination.image}
           alt={`${destination.nom}, Casamance`}
@@ -32,14 +40,18 @@ export function DestinationCard({ destination }: { destination: Destination }) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className={`flex flex-1 flex-col ${featured ? "p-5 sm:p-6" : "p-5"}`}>
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-xl leading-tight text-vert">{destination.nom}</h3>
+          <h3 className={`font-display leading-tight text-vert ${featured ? "text-2xl" : "text-xl"}`}>
+            {destination.nom}
+          </h3>
         </div>
-        <p className="mt-1.5 text-sm leading-relaxed text-encre/60">{destination.sousTitre}</p>
+        <p className="mt-1.5 min-h-10 line-clamp-2 text-sm leading-relaxed text-encre/65">
+          {destination.sousTitre}
+        </p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
           <div>
-            <p className="text-[0.625rem] uppercase tracking-wider text-encre/45">{t("À partir de")}</p>
+            <p className="text-[0.6875rem] uppercase tracking-wider text-encre/55">{t("À partir de")}</p>
             <p className="text-sm font-bold text-vert">{fcfa(destination.aPartirDe)}</p>
           </div>
           <span className="inline-flex items-center gap-1 text-[0.75rem] font-semibold text-ocre">
