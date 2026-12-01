@@ -105,7 +105,13 @@ export default async function ProduitPage({
             </div>
 
             <div className="mt-6 rounded-2xl border border-encre/10 bg-surface p-5">
-              <OrderForm produit={produit.nom} prix={produit.prix} stock={produit.stock} />
+              <OrderForm
+                produit={produit.nom}
+                prix={produit.prix}
+                stock={produit.stock}
+                produitSlug={produit.slug}
+                prestataireSlug={artisan?.slug}
+              />
             </div>
 
             <div className="mt-4 grid gap-2 text-[0.6875rem] leading-relaxed text-encre/50 sm:grid-cols-2">

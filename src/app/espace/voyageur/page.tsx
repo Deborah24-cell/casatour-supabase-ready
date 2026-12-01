@@ -11,6 +11,7 @@ import {
   EspacePanel,
   EspaceStats,
 } from "@/components/espace-console";
+import { MessagesFil } from "@/components/messages-fil";
 import { NotificationsList } from "@/components/notifications-list";
 
 export const metadata: Metadata = {
@@ -48,6 +49,27 @@ const statuts: Record<StatutReservation, { label: string; classe: string }> = {
   payee: { label: "Payée", classe: "bg-vert text-sable" },
 };
 
+type StatutCommande = "en_attente" | "confirmee" | "refusee" | "annulee" | "livree";
+
+type Commande = {
+  id: string;
+  produit_nom: string;
+  quantite: number;
+  prix_unitaire: number;
+  livraison: string;
+  mode: "immediate" | "demande";
+  statut: StatutCommande;
+  created_at: string;
+};
+
+const statutsCommande: Record<StatutCommande, { label: string; classe: string }> = {
+  en_attente: { label: "En attente", classe: "bg-ocre-100 text-ocre" },
+  confirmee: { label: "Confirmée", classe: "bg-sauge text-vert-600" },
+  refusee: { label: "Refusée", classe: "bg-encre/8 text-encre/50" },
+  annulee: { label: "Annulée", classe: "bg-red-50 text-red-700" },
+  livree: { label: "Livrée", classe: "bg-vert text-sable" },
+};
+
 function dateLisible(valeur: string | null | undefined) {
   if (!valeur) return "—";
   const date = new Date(valeur.length === 10 ? `${valeur}T12:00:00` : valeur);
@@ -67,8 +89,11 @@ export default async function EspaceVoyageurPage() {
 
   if (!user) redirect("/connexion?redirect=/espace/voyageur");
 
-  const [{ data: profil, error: erreurProfil }, { data: reservations, error: erreurReservations }] =
-    await Promise.all([
+  const [
+    { data: profil, error: erreurProfil },
+    { data: reservations, error: erreurReservations },
+    { data: commandes, error: erreurCommandes },
+  ] = await Promise.all([
       supabase
         .from("profiles")
         .select("prenom, nom, telephone, role, created_at")
@@ -81,10 +106,16 @@ export default async function EspaceVoyageurPage() {
         )
         .eq("user_id", user.id)
         .order("created_at", { ascending: false }),
+      supabase
+        .from("product_orders")
+        .select("id, produit_nom, quantite, prix_unitaire, livraison, mode, statut, created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false }),
     ]);
 
   const monProfil = profil as Profil | null;
   const lignes = (reservations ?? []) as Reservation[];
+  const commandesListe = (commandes ?? []) as Commande[];
   const role = normaliserRole(monProfil?.role);
   if (role !== "voyageur") redirect(espacePourRole(role));
   const roleLisible = roles[role].label;
@@ -116,6 +147,7 @@ export default async function EspaceVoyageurPage() {
       fil="Espace voyageur"
       sections={[
         { href: "#reservations", label: "Mes réservations" },
+        { href: "#commandes", label: "Mes commandes" },
         { href: "#notifications", label: "Notifications" },
         { href: "#compte", label: "Mon compte" },
       ]}
@@ -137,7 +169,7 @@ export default async function EspaceVoyageurPage() {
         </>
       }
     >
-      {(erreurProfil || erreurReservations) && (
+      {(erreurProfil || erreurReservations || erreurCommandes) && (
         <p
           role="alert"
           className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-[0.75rem] leading-relaxed text-red-700"
@@ -208,6 +240,7 @@ export default async function EspaceVoyageurPage() {
                   <th className="px-3 py-2.5 font-semibold">Voyageurs</th>
                   <th className="px-3 py-2.5 text-right font-semibold">Montant</th>
                   <th className="px-4 py-2.5 font-semibold">Statut</th>
+                  <th className="px-4 py-2.5 font-semibold">Échange</th>
                 </tr>
               </thead>
               <tbody>
@@ -239,6 +272,9 @@ export default async function EspaceVoyageurPage() {
                       <td className="px-4 py-3 align-top">
                         <EspaceBadge label={statut.label} classe={statut.classe} />
                       </td>
+                      <td className="px-4 py-3 align-top">
+                        <MessagesFil demandeId={ligne.id} titre={ligne.offre_nom} />
+                      </td>
                     </tr>
                   );
                 })}
@@ -249,6 +285,84 @@ export default async function EspaceVoyageurPage() {
         <p className="border-t border-encre/10 px-4 py-3 text-[0.625rem] leading-relaxed text-encre/40">
           Une demande acceptée doit être payée sous 24 h. Aucun paiement n’est traité par cette
           version de démonstration.
+        </p>
+      </EspacePanel>
+
+      <EspacePanel
+        id="commandes"
+        titre="Mes commandes artisanales"
+        sousTitre="Suivez la confirmation de l’artisan et échangez sur la livraison."
+        aside={
+          <Link
+            href="/boutique"
+            className="text-[0.6875rem] font-semibold text-ocre hover:text-vert"
+          >
+            Voir la boutique
+          </Link>
+        }
+      >
+        {commandesListe.length === 0 ? (
+          <div className="px-4 py-8 text-center">
+            <p className="text-[0.8125rem] font-semibold text-vert">
+              Aucune commande artisanale pour le moment.
+            </p>
+            <p className="mt-1 text-[0.75rem] text-encre/50">
+              Les pièces commandées depuis la boutique apparaissent ici.
+            </p>
+            <Link href="/boutique" className="btn btn-primary mt-4 !py-2.5 !text-[0.75rem]">
+              Découvrir l’artisanat
+            </Link>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[48rem] border-collapse text-left text-[0.75rem]">
+              <thead>
+                <tr className="border-b border-encre/10 text-[0.5625rem] uppercase tracking-[0.12em] text-encre/40">
+                  <th className="px-4 py-2.5 font-semibold">Produit</th>
+                  <th className="px-3 py-2.5 font-semibold">Quantité</th>
+                  <th className="px-3 py-2.5 text-right font-semibold">Montant</th>
+                  <th className="px-3 py-2.5 font-semibold">Statut</th>
+                  <th className="px-4 py-2.5 font-semibold">Échange</th>
+                </tr>
+              </thead>
+              <tbody>
+                {commandesListe.map((commande) => {
+                  const statut = statutsCommande[commande.statut] ?? {
+                    label: commande.statut,
+                    classe: "bg-sable-100 text-encre/50",
+                  };
+                  return (
+                    <tr key={commande.id} className="border-b border-encre/8 last:border-0">
+                      <td className="px-4 py-3 align-top">
+                        <p className="font-semibold text-vert">{commande.produit_nom}</p>
+                        <p className="mt-0.5 text-[0.5625rem] uppercase tracking-[0.08em] text-encre/35">
+                          Réf. {commande.id.slice(0, 8)} ·{" "}
+                          {commande.mode === "immediate" ? "Commande" : "Sur demande"}
+                        </p>
+                        <p className="mt-0.5 text-[0.625rem] text-encre/45">
+                          Livraison : {commande.livraison}
+                        </p>
+                      </td>
+                      <td className="px-3 py-3 align-top text-encre/55">{commande.quantite}</td>
+                      <td className="whitespace-nowrap px-3 py-3 text-right align-top font-semibold text-vert">
+                        {fcfa(commande.prix_unitaire * commande.quantite)}
+                      </td>
+                      <td className="px-3 py-3 align-top">
+                        <EspaceBadge label={statut.label} classe={statut.classe} />
+                      </td>
+                      <td className="px-4 py-3 align-top">
+                        <MessagesFil commandeId={commande.id} titre={commande.produit_nom} />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className="border-t border-encre/10 px-4 py-3 text-[0.625rem] leading-relaxed text-encre/40">
+          Aucun paiement n’est débité dans cette version. L’artisan confirme la commande, puis
+          l’échange direct reste ouvert pour organiser la livraison.
         </p>
       </EspacePanel>
 

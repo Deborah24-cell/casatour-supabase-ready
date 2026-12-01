@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { fcfa } from "@/lib/data";
 import { createClient } from "@/lib/supabase/browser";
+import { MessagesFil } from "@/components/messages-fil";
 
 type Statut = "en_attente" | "acceptee" | "refusee" | "annulee" | "payee";
 
@@ -199,6 +200,7 @@ export function PrestataireDemandes() {
                           « {demande.message} »
                         </p>
                       )}
+                      <MessagesFil demandeId={demande.id} titre={demande.offre_nom} />
                       {demande.reponse_prestataire && (
                         <p className="mt-1 max-w-xs text-[0.6875rem] leading-relaxed text-vert-600">
                           Votre réponse : {demande.reponse_prestataire}

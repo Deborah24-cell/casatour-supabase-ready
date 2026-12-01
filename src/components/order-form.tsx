@@ -1,22 +1,82 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { fcfa } from "@/lib/data";
+import { createClient } from "@/lib/supabase/browser";
 
 export function OrderForm({
   produit,
   prix,
   stock,
+  produitSlug,
+  prestataireSlug,
 }: {
   produit: string;
   prix: number;
   stock: number;
+  produitSlug?: string;
+  prestataireSlug?: string;
 }) {
+  const router = useRouter();
   const [mode, setMode] = useState<"immediate" | "demande">(stock > 0 ? "immediate" : "demande");
   const [quantite, setQuantite] = useState(1);
   const [livraison, setLivraison] = useState("Dakar");
   const [envoye, setEnvoye] = useState(false);
+  const [chargement, setChargement] = useState(false);
+  const [erreur, setErreur] = useState("");
   const frais = livraison === "Dakar" ? 2500 : livraison === "Régions" ? 4500 : 0;
+
+  async function soumettre(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setErreur("");
+    const supabase = createClient();
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      router.push(
+        `/connexion?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`,
+      );
+      return;
+    }
+
+    // La commande est rattachée à l'artisan propriétaire du produit, s'il existe.
+    let prestataireId: string | null = null;
+    if (prestataireSlug) {
+      const { data } = await supabase
+        .from("prestataires")
+        .select("id")
+        .eq("slug", prestataireSlug)
+        .maybeSingle();
+      prestataireId = (data as { id: string } | null)?.id ?? null;
+    }
+
+    const payload: Record<string, unknown> = {
+      user_id: user.id,
+      produit_slug: produitSlug ?? produit,
+      produit_nom: produit,
+      quantite,
+      prix_unitaire: prix,
+      livraison,
+      mode,
+    };
+    if (prestataireId) payload.prestataire_id = prestataireId;
+
+    setChargement(true);
+    const { error } = await supabase.from("product_orders").insert(payload);
+    setChargement(false);
+
+    if (error) {
+      setErreur(
+        "La commande n’a pas pu être enregistrée. Vérifiez que la migration 0003 a bien été exécutée dans Supabase.",
+      );
+      return;
+    }
+
+    setEnvoye(true);
+  }
 
   if (envoye) {
     return (
@@ -25,12 +85,12 @@ export function OrderForm({
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M5 12.5l4.2 4.2L19 6.8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          {mode === "immediate" ? "Commande simulée" : "Demande simulée"}
+          {mode === "immediate" ? "Commande enregistrée" : "Demande enregistrée"}
         </p>
         <p className="mt-2 text-[0.8125rem] leading-relaxed text-vert-600">
           {mode === "immediate"
-            ? "Dans la version connectée, la commande serait confirmée après vérification du paiement par le serveur, puis transmise à l'artisan."
-            : "Dans la version connectée, l'artisan aurait confirmé la faisabilité ; vous auriez ensuite 24 h pour payer."}
+            ? "L’artisan reçoit la commande dans son espace et peut la confirmer. Aucun paiement n’est débité à cette étape."
+            : "L’artisan examine la faisabilité de la pièce personnalisée. Sa réponse arrive dans votre espace voyageur, rubrique Commandes."}
         </p>
         <button
           type="button"
@@ -44,13 +104,7 @@ export function OrderForm({
   }
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        setEnvoye(true);
-      }}
-      className="space-y-3"
-    >
+    <form onSubmit={soumettre} className="space-y-3">
       <div className="grid grid-cols-2 gap-2">
         <button
           type="button"
@@ -135,12 +189,22 @@ export function OrderForm({
         </p>
       </div>
 
-      <button type="submit" className="btn btn-ocre w-full">
-        {mode === "immediate" ? "Passer la commande" : "Envoyer la demande"}
+      {erreur && (
+        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-[0.6875rem] text-red-700">
+          {erreur}
+        </p>
+      )}
+
+      <button type="submit" disabled={chargement} className="btn btn-ocre w-full disabled:opacity-60">
+        {chargement
+          ? "Enregistrement…"
+          : mode === "immediate"
+            ? "Passer la commande"
+            : "Envoyer la demande"}
       </button>
       <p className="text-center text-[0.625rem] leading-relaxed text-encre/40">
-        Démonstration — paiement non connecté. Les pièces internationales sont remises à un
-        transitaire, avec preuve de remise.
+        Aucun paiement n’est débité à cette étape. L’artisan confirme la commande, puis vous réglez
+        directement avec lui.
       </p>
     </form>
   );

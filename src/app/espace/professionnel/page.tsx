@@ -11,6 +11,7 @@ import {
   EspaceStats,
 } from "@/components/espace-console";
 import { PrestataireDemandes } from "@/components/prestataire-demandes";
+import { PrestataireCommandes } from "@/components/prestataire-commandes";
 
 export const metadata: Metadata = {
   title: "Espace professionnel",
@@ -106,6 +107,7 @@ export default async function EspaceProfessionnelPage() {
       fil="Espace professionnel"
       sections={[
         { href: "#demandes", label: "Demandes reçues" },
+        { href: "#commandes", label: "Commandes reçues" },
         { href: "#candidature", label: "Ma candidature" },
         { href: "#compte", label: "Mon compte" },
       ]}
@@ -178,6 +180,14 @@ export default async function EspaceProfessionnelPage() {
         sousTitre="Les demandes envoyées depuis vos fiches arrivent ici. Vous les acceptez ou les refusez."
       >
         <PrestataireDemandes />
+      </EspacePanel>
+
+      <EspacePanel
+        id="commandes"
+        titre="Commandes artisanales reçues"
+        sousTitre="Les commandes passées depuis vos produits arrivent ici : confirmez-les, refusez-les ou marquez-les livrées."
+      >
+        <PrestataireCommandes />
       </EspacePanel>
 
       <EspacePanel
