@@ -131,6 +131,23 @@ export default async function DestinationPage({
             </p>
           </section>
 
+          {destination.lieuxADecouvrir && destination.lieuxADecouvrir.length > 0 && (
+            <section>
+              <h2 className="font-display text-2xl text-vert">Lieux à découvrir</h2>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {destination.lieuxADecouvrir.map((lieu) => (
+                  <li
+                    key={lieu}
+                    className="flex items-start gap-2.5 rounded-xl bg-white p-3.5 text-[0.8125rem] leading-relaxed text-encre/70 ring-1 ring-encre/8"
+                  >
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ocre" />
+                    {lieu}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section>
             <h2 className="font-display text-2xl text-vert">Les temps forts</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -171,7 +188,7 @@ export default async function DestinationPage({
                 ["Budget indicatif", `À partir de ${fcfa(destination.aPartirDe)}`],
               ].map(([label, valeur]) => (
                 <div key={label} className="border-t border-encre/8 pt-3">
-                  <dt className="text-[0.625rem] uppercase tracking-[0.14em] text-encre/40">
+                  <dt className="text-[0.625rem] uppercase tracking-wider text-encre/40">
                     {label}
                   </dt>
                   <dd className="mt-1 text-[0.8125rem] font-medium text-vert">{valeur}</dd>

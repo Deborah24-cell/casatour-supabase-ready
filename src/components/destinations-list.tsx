@@ -6,19 +6,34 @@ import { DestinationCard } from "@/components/destination-card";
 import { categories, destinations } from "@/lib/data";
 import { useLangue } from "@/lib/i18n";
 
-export function DestinationsList({ q = "", cat = "" }: { q?: string; cat?: string }) {
+const zones: { code: string; nom: string }[] = [
+  { code: "basse", nom: "Basse-Casamance" },
+  { code: "moyenne", nom: "Moyenne-Casamance" },
+  { code: "haute", nom: "Haute-Casamance" },
+];
+
+export function DestinationsList({
+  q = "",
+  cat = "",
+  zone = "",
+}: {
+  q?: string;
+  cat?: string;
+  zone?: string;
+}) {
   const { t } = useLangue();
   const recherche = q.trim().toLowerCase();
 
   const resultats = destinations.filter((destination) => {
     const correspondCat = !cat || destination.categorie === cat;
+    const correspondZone = !zone || destination.zone === zone;
     const correspondTexte =
       !recherche ||
       [destination.nom, destination.sousTitre, destination.description, destination.categorie]
         .join(" ")
         .toLowerCase()
         .includes(recherche);
-    return correspondCat && correspondTexte;
+    return correspondCat && correspondZone && correspondTexte;
   });
 
   return (
@@ -72,6 +87,35 @@ export function DestinationsList({ q = "", cat = "" }: { q?: string; cat?: strin
               }`}
             >
               {t(categorie)}
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-encre/40">
+            Zone :
+          </span>
+          <Link
+            href="/destinations"
+            className={`rounded-full border px-3 py-1 text-[0.7rem] font-semibold transition ${
+              !zone
+                ? "border-vert bg-vert text-sable"
+                : "border-encre/12 text-encre/60 hover:border-vert/40 hover:text-vert"
+            }`}
+          >
+            Toutes les zones
+          </Link>
+          {zones.map((z) => (
+            <Link
+              key={z.code}
+              href={`/destinations?zone=${z.code}`}
+              className={`rounded-full border px-3 py-1 text-[0.7rem] font-semibold transition ${
+                zone === z.code
+                  ? "border-vert bg-vert text-sable"
+                  : "border-encre/12 text-encre/60 hover:border-vert/40 hover:text-vert"
+              }`}
+            >
+              {z.nom}
             </Link>
           ))}
         </div>

@@ -15,6 +15,7 @@ export const categories: Categorie[] = [
 
 export type Destination = {
   slug: string;
+  zone: "basse" | "moyenne" | "haute";
   nom: string;
   sousTitre: string;
   categorie: Categorie;
@@ -30,11 +31,13 @@ export type Destination = {
   aPartirDe: number;
   coordonnees: { lat: number; lng: number };
   activites: string[];
+  lieuxADecouvrir?: string[];
 };
 
 export const destinations: Destination[] = [
   {
     slug: "cap-skirring",
+    zone: "basse",
     nom: "Cap Skirring",
     sousTitre: "La plage qui a fait la réputation de la Casamance",
     categorie: "Plages & lagunes",
@@ -62,6 +65,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "ile-de-carabane",
+    zone: "basse",
     nom: "Île de Carabane",
     sousTitre: "Une île sans voiture, entre rizières et mangrove",
     categorie: "Nature & bolongs",
@@ -89,6 +93,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "oussouye",
+    zone: "moyenne",
     nom: "Oussouye",
     sousTitre: "Le royaume diola et ses forêts sacrées",
     categorie: "Culture & villages",
@@ -116,6 +121,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "mlomp",
+    zone: "moyenne",
     nom: "Mlomp",
     sousTitre: "Les cases à impluvium, architecture du XVIIIe siècle",
     categorie: "Patrimoine",
@@ -143,6 +149,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "ziguinchor",
+    zone: "basse",
     nom: "Ziguinchor",
     sousTitre: "La capitale tranquille de la Basse-Casamance",
     categorie: "Culture & villages",
@@ -170,6 +177,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "kafountine",
+    zone: "basse",
     nom: "Kafountine",
     sousTitre: "Villages de pêcheurs et plages sans fin",
     categorie: "Plages & lagunes",
@@ -197,6 +205,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "elinkine",
+    zone: "basse",
     nom: "Elinkine",
     sousTitre: "Le point de départ des bolongs",
     categorie: "Nature & bolongs",
@@ -224,6 +233,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "enampor",
+    zone: "moyenne",
     nom: "Enampor",
     sousTitre: "Un village fortifié en bord de mangrove",
     categorie: "Patrimoine",
@@ -251,17 +261,19 @@ export const destinations: Destination[] = [
   },
   {
     slug: "sedhiou",
+    zone: "moyenne",
     nom: "Sédhiou",
     sousTitre: "La verdoyante, entre rizières et fleuve",
     categorie: "Nature & bolongs",
     image: "/images/sedhiou.jpg",
     description:
-      "Au cœur de la moyenne Casamance, Sédhiou s'étire le long du fleuve, reliée par un pont aux villages de la rive nord. Capitale régionale discrète, elle vit des rizières, de la pêche et du commerce fluvial. On y vient pour les bolongs, les forêts de fromagers et une ambiance de ville étape, loin des circuits balisés.",
+      "Entre histoire coloniale, spiritualité et paysages fluviaux, la région de Sédhiou offre une immersion authentique loin des circuits touristiques classiques. Dans le centre historique de la ville, ne manquez pas les vestiges du Fort Pinet-Laprade, construit en 1836 comme premier comptoir commercial français en Casamance, ainsi que les anciens bâtiments coloniaux de la Préfecture. Le patrimoine religieux de la région se révèle à travers des édifices classés comme la Grande Mosquée de Doumassou à Sédhiou, la mosquée de Baghère ou encore celle de Karantaba dans l'arrondissement de Tanaf, ancien foyer majeur de l'islam dans le royaume du Pakao. Berceau de la culture mandingue et de la kora, Sédhiou est également une étape idéale pour aller à la rencontre des familles de griots et découvrir l'artisanat local lors de veillées culturelles. Enfin, les amateurs de nature pourront explorer le fleuve Casamance et son affluent le Soungrougrou en pirogue, afin d'observer les oiseaux, les rizières et les villages riverains tout en contournant la mystérieuse Île du Diable, un îlot boisé entouré de légendes locales.",
     tempsForts: [
-      "Traversée du fleuve et pont de Sédhiou",
-      "Rizières et bolongs de la vallée",
-      "Marché et artisanat local",
-      "Forêts de fromagers et oiseaux d'eau",
+      "Vestiges du Fort Pinet-Laprade (1836)",
+      "Grande Mosquée de Doumassou, mosquées de Baghère et Karantaba",
+      "Rencontre avec les familles de griots et artisanat mandingue",
+      "Pirogue sur le fleuve Casamance et le Soungrougrou",
+      "Île du Diable et villages riverains",
     ],
     duree: "1 à 2 jours",
     saison: "Novembre à juin",
@@ -275,9 +287,20 @@ export const destinations: Destination[] = [
       "Visite des rizières avec un habitant",
       "Marché de Sédhiou",
     ],
+    lieuxADecouvrir: [
+      "Vestiges du Fort Pinet-Laprade (1836) et anciens bâtiments coloniaux de la Préfecture",
+      "Grande Mosquée de Doumassou",
+      "Mosquée de Baghère",
+      "Mosquée de Karantaba (arrondissement de Tanaf)",
+      "Familles de griots et artisanat mandingue (veillées culturelles)",
+      "Fleuve Casamance et affluent Soungrougrou en pirogue",
+      "Île du Diable (îlot boisé légendaire)",
+      "Rizières et villages riverains",
+    ],
   },
   {
     slug: "kolda",
+    zone: "haute",
     nom: "Kolda",
     sousTitre: "Le Fouladou, entre savane et fleuve",
     categorie: "Culture & villages",
@@ -490,7 +513,7 @@ export const produits: Produit[] = [
     delai: "3 à 5 jours",
   },
   {
-    slug: "djembé-sculpte",
+    slug: "djembe-sculpte",
     nom: "Djembé sculpté",
     categorie: "Instrument",
     artisan: "Bokk Artisanat",
@@ -578,7 +601,7 @@ export const publications: Publication[] = [
     image: "/images/artisanat.jpg",
     lieu: "Mlomp",
     reactions: [
-      { emoji: "👏", nom: "Impressionné", count: 45 },
+      { emoji: "👏", nom: "Impressionné", count: 12 },
       { emoji: "🙏", nom: "Merci", count: 18 },
     ],
     commentaires: 3,
