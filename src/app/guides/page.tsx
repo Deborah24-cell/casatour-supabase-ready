@@ -155,7 +155,7 @@ export default async function GuidesPage({
                 "Après acceptation, vous avez 24 h pour payer. Sinon la demande expire sans frais.",
             },
           ].map((etape, index) => (
-            <div key={etape.titre} className="rounded-2xl border border-encre/10 bg-white p-5">
+            <div key={etape.titre} className="rounded-2xl border border-encre/10 bg-surface p-5">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ocre-100 font-display text-xs font-semibold text-ocre">
                 {index + 1}
               </span>

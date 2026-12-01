@@ -103,7 +103,7 @@ export default async function TableauDeBordPage() {
 
       <div className="container-x mt-8 grid gap-8 lg:grid-cols-[15rem_1fr] lg:items-start">
         <aside className="min-w-0 lg:sticky lg:top-24">
-          <div className="rounded-2xl border border-encre/10 bg-white p-3">
+          <div className="rounded-2xl border border-encre/10 bg-surface p-3">
             <nav aria-label="Sections du tableau de bord" className="flex gap-1 overflow-x-auto lg:flex-col">
               {liens.map((lien, index) => (
                 <Link
@@ -131,13 +131,13 @@ export default async function TableauDeBordPage() {
         </aside>
 
         <div className="min-w-0 space-y-8">
-          <p className="rounded-xl border border-dashed border-encre/15 bg-white/60 px-4 py-2.5 text-[0.6875rem] text-encre/45">
+          <p className="rounded-xl border border-dashed border-encre/15 bg-surface/60 px-4 py-2.5 text-[0.6875rem] text-encre/45">
             Démonstration : les données sont fictives et les actions sur cette page restent locales.
           </p>
 
           <section aria-label="Indicateurs clés" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {stats.map((stat) => (
-              <div key={stat.label} className="rounded-2xl border border-encre/10 bg-white p-4">
+              <div key={stat.label} className="rounded-2xl border border-encre/10 bg-surface p-4">
                 <p className="text-[0.625rem] uppercase tracking-[0.15em] text-encre/40">
                   {stat.label}
                 </p>
@@ -152,7 +152,7 @@ export default async function TableauDeBordPage() {
             ))}
           </section>
 
-          <section id="demandes" className="min-w-0 rounded-2xl border border-encre/10 bg-white p-5">
+          <section id="demandes" className="min-w-0 rounded-2xl border border-encre/10 bg-surface p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <h2 className="font-display text-xl text-vert">Demandes de réservation</h2>
@@ -175,7 +175,7 @@ export default async function TableauDeBordPage() {
           </section>
 
           <div className="grid gap-5 xl:grid-cols-[1.3fr_1fr]">
-            <section id="revenus" className="rounded-2xl border border-encre/10 bg-white p-5">
+            <section id="revenus" className="rounded-2xl border border-encre/10 bg-surface p-5">
               <div className="flex items-baseline justify-between">
                 <h2 className="font-display text-xl text-vert">Revenus</h2>
                 <span className="text-[0.625rem] text-encre/35">5 derniers mois</span>
@@ -202,7 +202,7 @@ export default async function TableauDeBordPage() {
               </p>
             </section>
 
-            <section className="rounded-2xl border border-encre/10 bg-white p-5">
+            <section className="rounded-2xl border border-encre/10 bg-surface p-5">
               <h2 className="font-display text-xl text-vert">Répartition d&apos;une prestation</h2>
               <p className="mt-0.5 text-[0.625rem] text-encre/40">
                 Exemple pour une réservation de 50 000 FCFA
@@ -231,7 +231,7 @@ export default async function TableauDeBordPage() {
             </section>
           </div>
 
-          <section id="offres" className="rounded-2xl border border-encre/10 bg-white p-5">
+          <section id="offres" className="rounded-2xl border border-encre/10 bg-surface p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <h2 className="font-display text-xl text-vert">Mes offres publiées</h2>
@@ -270,7 +270,7 @@ export default async function TableauDeBordPage() {
           </section>
 
           <div className="grid gap-5 xl:grid-cols-2">
-            <section id="messages" className="rounded-2xl border border-encre/10 bg-white p-5">
+            <section id="messages" className="rounded-2xl border border-encre/10 bg-surface p-5">
               <div className="flex items-baseline justify-between">
                 <h2 className="font-display text-xl text-vert">Messages</h2>
                 <span className="rounded-full bg-ocre-100 px-2 py-0.5 text-[0.5625rem] font-bold text-ocre">
@@ -309,7 +309,7 @@ export default async function TableauDeBordPage() {
               </p>
             </section>
 
-            <section id="avis" className="rounded-2xl border border-encre/10 bg-white p-5">
+            <section id="avis" className="rounded-2xl border border-encre/10 bg-surface p-5">
               <div className="flex items-baseline justify-between">
                 <h2 className="font-display text-xl text-vert">Derniers avis</h2>
                 <span className="text-[0.6875rem] font-semibold text-vert">4,9 / 5</span>

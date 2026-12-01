@@ -127,7 +127,7 @@ export function AnimatedStats({ stats }: { stats: AnimatedStat[] }) {
         <div
           key={stat.label}
           data-reveal
-          className="group flex items-center gap-3 rounded-2xl border border-encre/8 bg-white/75 px-3 py-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-vert/20 hover:shadow-md sm:px-4"
+          className="group flex items-center gap-3 rounded-2xl border border-encre/8 bg-surface/75 px-3 py-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-vert/20 hover:shadow-md sm:px-4"
         >
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sauge text-vert transition-transform duration-300 group-hover:scale-105">
             <StatIconGraphic name={stat.icon} />

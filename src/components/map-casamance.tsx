@@ -130,21 +130,21 @@ export function MapCasamance({ destinations }: { destinations: Destination[] }) 
 
   return (
     <div className="grid gap-5 lg:grid-cols-[1.65fr_1fr]">
-      <div className="relative overflow-hidden rounded-3xl border border-encre/10 bg-[#eaf0e4] shadow-sm">
+      <div className="relative overflow-hidden rounded-3xl border border-encre/10 bg-sauge shadow-sm">
         <div
           ref={conteneur}
           className="h-[26rem] w-full sm:h-[30rem] lg:h-full lg:min-h-[32rem]"
           role="application"
           aria-label={t("Sur la carte")}
         />
-        <span className="pointer-events-none absolute bottom-3 left-3 z-[400] max-w-[calc(100%-1.5rem)] rounded-full bg-white/90 px-3 py-1 text-[0.625rem] text-encre/60 backdrop-blur">
+        <span className="pointer-events-none absolute bottom-3 left-3 z-[400] max-w-[calc(100%-1.5rem)] rounded-full bg-surface/90 px-3 py-1 text-[0.625rem] text-encre/60 backdrop-blur">
           {t("Carte interactive · positions réelles · cliquez sur un point")}
         </span>
       </div>
 
       <div className="flex flex-col gap-4">
         {selection && (
-          <div className="overflow-hidden rounded-2xl border border-encre/10 bg-white">
+          <div className="overflow-hidden rounded-2xl border border-encre/10 bg-surface">
             <div className="flex items-center justify-between gap-2 border-b border-encre/8 px-4 py-3">
               <div>
                 <p className="text-[0.625rem] uppercase tracking-[0.16em] text-ocre">
@@ -184,7 +184,7 @@ export function MapCasamance({ destinations }: { destinations: Destination[] }) 
           </div>
         )}
 
-        <div className="rounded-2xl border border-encre/10 bg-white p-4">
+        <div className="rounded-2xl border border-encre/10 bg-surface p-4">
           <p className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-encre/40">
             {t("Sur la carte")}
           </p>

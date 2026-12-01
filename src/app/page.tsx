@@ -345,7 +345,7 @@ export default function Home() {
             {postsVedettes.map((post) => (
               <article
                 key={post.id}
-                className="card overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                className="card overflow-hidden rounded-2xl bg-surface shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <div className="flex items-center gap-3 px-5 pt-5">
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-vert/10 font-display text-xs font-semibold text-vert">
@@ -389,7 +389,7 @@ export default function Home() {
             ))}
             <Link
               href="/communaute"
-              className="block rounded-xl border border-dashed border-vert/25 px-4 py-3 text-center text-[0.75rem] font-semibold text-vert transition hover:bg-white/60"
+              className="block rounded-xl border border-dashed border-vert/25 px-4 py-3 text-center text-[0.75rem] font-semibold text-vert transition hover:bg-surface/60"
             >
               {t("Voir tout le fil et réagir aux publications →")}
             </Link>
@@ -496,7 +496,7 @@ export default function Home() {
               )}
             </p>
             <div className="mt-5 space-y-2">
-              <p className="ml-8 rounded-xl rounded-br-sm bg-white/70 px-3 py-2 text-[0.75rem] text-encre/70">
+              <p className="ml-8 rounded-xl rounded-br-sm bg-surface/70 px-3 py-2 text-[0.75rem] text-encre/70">
                 {t("Que voir à Carabane en deux jours ?")}
               </p>
               <p className="mr-4 rounded-xl rounded-bl-sm bg-vert px-3 py-2 text-[0.75rem] text-sable">

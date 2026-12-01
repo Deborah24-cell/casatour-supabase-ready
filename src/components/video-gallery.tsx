@@ -15,7 +15,7 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
             key={video.id}
             type="button"
             onClick={() => setOuvert(video)}
-            className="group overflow-hidden rounded-2xl bg-white text-left ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10"
+            className="group overflow-hidden rounded-2xl bg-surface text-left ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10"
           >
             <div className="relative aspect-video overflow-hidden">
               <Image

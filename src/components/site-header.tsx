@@ -42,7 +42,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-0.5 rounded-full border border-encre/8 bg-white/55 p-1 lg:flex" aria-label={t("Navigation principale")}>
+        <nav className="hidden items-center gap-0.5 rounded-full border border-encre/8 bg-surface/55 p-1 lg:flex" aria-label={t("Navigation principale")}>
           {liens.map((lien) => {
             const actif = pathname.startsWith(lien.href);
             return (

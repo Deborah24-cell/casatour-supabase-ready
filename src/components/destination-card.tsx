@@ -16,7 +16,7 @@ export function DestinationCard({
   return (
     <Link
       href={`/destinations/${destination.slug}`}
-      className={`group flex flex-col overflow-hidden bg-white ring-1 ring-encre/8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-vert/10 ${
+      className={`group flex flex-col overflow-hidden bg-surface ring-1 ring-encre/8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-vert/10 ${
         featured ? "rounded-3xl shadow-sm" : "rounded-2xl"
       }`}
     >

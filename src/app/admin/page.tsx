@@ -136,9 +136,9 @@ export default async function AdminPage() {
   }).format(new Date());
 
   return (
-    <div className="min-h-screen bg-[#f3f3f0] text-encre">
+    <div className="min-h-screen bg-sable text-encre">
       <div className="flex min-h-screen">
-        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-encre/10 bg-white lg:flex">
+        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-encre/10 bg-surface lg:flex">
           <div className="flex items-center justify-between border-b border-encre/10 px-4 py-4">
             <div>
               <p className="text-[0.9375rem] font-semibold leading-none tracking-tight text-encre">
@@ -164,7 +164,7 @@ export default async function AdminPage() {
                 className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[0.75rem] transition-colors ${
                   index === 0
                     ? "bg-vert/5 font-semibold text-vert"
-                    : "font-medium text-encre/55 hover:bg-[#f6f6f3] hover:text-encre"
+                    : "font-medium text-encre/55 hover:bg-sable-100 hover:text-encre"
                 }`}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
@@ -178,14 +178,14 @@ export default async function AdminPage() {
           <div className="border-t border-encre/10 p-2.5">
             <Link
               href="/"
-              className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[0.75rem] font-medium text-encre/55 transition-colors hover:bg-[#f6f6f3] hover:text-encre"
+              className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[0.75rem] font-medium text-encre/55 transition-colors hover:bg-sable-100 hover:text-encre"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M4 10l8-6 8 6v9a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1v-9z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               Retour au site
             </Link>
-            <div className="mt-1 flex items-center gap-2 rounded-md bg-[#f7f7f4] px-2 py-2">
+            <div className="mt-1 flex items-center gap-2 rounded-md bg-sable-100 px-2 py-2">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-vert text-[0.625rem] font-semibold text-sable">
                 {initiales || "A"}
               </span>
@@ -194,12 +194,12 @@ export default async function AdminPage() {
                 <p className="truncate text-[0.625rem] text-encre/40">{user.email}</p>
               </div>
             </div>
-            <LogoutButton className="mt-1 w-full cursor-pointer rounded-md px-2.5 py-1.5 text-left text-[0.6875rem] font-medium text-encre/50 transition-colors hover:bg-[#f6f6f3] hover:text-encre" />
+            <LogoutButton className="mt-1 w-full cursor-pointer rounded-md px-2.5 py-1.5 text-left text-[0.6875rem] font-medium text-encre/50 transition-colors hover:bg-sable-100 hover:text-encre" />
           </div>
         </aside>
 
         <div className="min-w-0 flex-1">
-          <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-encre/10 bg-white/95 px-4 backdrop-blur sm:px-6">
+          <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-encre/10 bg-surface/95 px-4 backdrop-blur sm:px-6">
             <div className="flex min-w-0 items-center gap-2 text-[0.75rem]">
               <span className="truncate font-medium text-encre/40">Administration</span>
               <span className="text-encre/20">/</span>
@@ -211,7 +211,7 @@ export default async function AdminPage() {
               </span>
               <Link
                 href="/"
-                className="rounded-md border border-encre/15 px-2.5 py-1.5 text-[0.6875rem] font-semibold text-encre/70 transition-colors hover:bg-[#f6f6f3]"
+                className="rounded-md border border-encre/15 px-2.5 py-1.5 text-[0.6875rem] font-semibold text-encre/70 transition-colors hover:bg-sable-100"
               >
                 Voir le site
               </Link>
@@ -226,7 +226,7 @@ export default async function AdminPage() {
             </div>
           </header>
 
-          <nav aria-label="Navigation mobile d’administration" className="flex gap-1 overflow-x-auto border-b border-encre/10 bg-white px-3 py-2 lg:hidden">
+          <nav aria-label="Navigation mobile d’administration" className="flex gap-1 overflow-x-auto border-b border-encre/10 bg-surface px-3 py-2 lg:hidden">
             {navigation.map((item, index) => (
               <a
                 key={item.href}
@@ -234,7 +234,7 @@ export default async function AdminPage() {
                 className={`shrink-0 rounded-md px-2.5 py-1.5 text-[0.6875rem] ${
                   index === 0
                     ? "bg-vert/5 font-semibold text-vert"
-                    : "font-medium text-encre/55 hover:bg-[#f6f6f3]"
+                    : "font-medium text-encre/55 hover:bg-sable-100"
                 }`}
               >
                 {item.label}
@@ -253,7 +253,7 @@ export default async function AdminPage() {
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded border border-encre/10 bg-white px-2.5 py-1.5 text-[0.6875rem] font-medium text-encre/55">
+                <span className="inline-flex items-center gap-1.5 rounded border border-encre/10 bg-surface px-2.5 py-1.5 text-[0.6875rem] font-medium text-encre/55">
                   <span className="h-1.5 w-1.5 rounded-full bg-vert-400" aria-hidden="true" />
                   Accès administrateur
                 </span>
@@ -262,7 +262,7 @@ export default async function AdminPage() {
 
             <section id="vue" aria-label="Indicateurs clés" className="grid grid-cols-2 gap-3 scroll-mt-24 xl:grid-cols-4">
               {stats.map((stat) => (
-                <div key={stat.label} className="rounded-lg border border-encre/10 bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+                <div key={stat.label} className="rounded-lg border border-encre/10 bg-surface p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-[0.625rem] font-semibold uppercase leading-snug tracking-[0.1em] text-encre/40">
                       {stat.label}
@@ -277,7 +277,7 @@ export default async function AdminPage() {
               ))}
             </section>
 
-            <section id="reservations" className="scroll-mt-24 rounded-lg border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <section id="reservations" className="scroll-mt-24 rounded-lg border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-encre/10 px-4 py-3">
                 <div>
                   <h2 className="text-[0.8125rem] font-semibold text-encre">Réservations enregistrées</h2>
@@ -285,7 +285,7 @@ export default async function AdminPage() {
                     Demandes envoyées par les voyageurs depuis le formulaire CasaTour.
                   </p>
                 </div>
-                <span className="rounded border border-encre/10 bg-[#f7f7f4] px-2 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-encre/45">
+                <span className="rounded border border-encre/10 bg-sable-100 px-2 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-encre/45">
                   Supabase
                 </span>
               </div>
@@ -294,7 +294,7 @@ export default async function AdminPage() {
               </div>
             </section>
 
-            <section id="candidatures" className="scroll-mt-24 rounded-lg border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <section id="candidatures" className="scroll-mt-24 rounded-lg border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-encre/10 px-4 py-3">
                 <div>
                   <h2 className="text-[0.8125rem] font-semibold text-encre">Candidatures professionnelles</h2>
@@ -302,7 +302,7 @@ export default async function AdminPage() {
                     Accepter un dossier fait passer un voyageur en professionnel.
                   </p>
                 </div>
-                <span className="rounded border border-encre/10 bg-[#f7f7f4] px-2 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-encre/45">
+                <span className="rounded border border-encre/10 bg-sable-100 px-2 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-encre/45">
                   Supabase
                 </span>
               </div>
@@ -312,10 +312,10 @@ export default async function AdminPage() {
             </section>
 
             <div className="grid gap-4 2xl:grid-cols-2 2xl:items-start">
-              <section id="moderation" className="min-w-0 scroll-mt-24 rounded-lg border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+              <section id="moderation" className="min-w-0 scroll-mt-24 rounded-lg border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
                 <div className="flex items-center justify-between gap-2 border-b border-encre/10 px-4 py-3">
                   <h2 className="text-[0.8125rem] font-semibold text-encre">Modération</h2>
-                  <span className="rounded bg-[#f7f7f4] px-2 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-encre/40">
+                  <span className="rounded bg-sable-100 px-2 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-encre/40">
                     Démonstration
                   </span>
                 </div>
@@ -342,10 +342,10 @@ export default async function AdminPage() {
                 </ul>
               </section>
 
-              <section id="journal" className="min-w-0 scroll-mt-24 rounded-lg border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+              <section id="journal" className="min-w-0 scroll-mt-24 rounded-lg border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
                 <div className="flex items-center justify-between gap-2 border-b border-encre/10 px-4 py-3">
                   <h2 className="text-[0.8125rem] font-semibold text-encre">Journal d’activité</h2>
-                  <span className="rounded bg-[#f7f7f4] px-2 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-encre/40">
+                  <span className="rounded bg-sable-100 px-2 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-encre/40">
                     Démonstration
                   </span>
                 </div>
@@ -357,7 +357,7 @@ export default async function AdminPage() {
                         <p className="font-medium text-encre/75">{entree.action}</p>
                         <p className="mt-0.5 truncate text-encre/50">{entree.detail}</p>
                       </div>
-                      <span className="shrink-0 rounded bg-[#f7f7f4] px-1.5 py-0.5 text-[0.5625rem] text-encre/45">
+                      <span className="shrink-0 rounded bg-sable-100 px-1.5 py-0.5 text-[0.5625rem] text-encre/45">
                         {entree.acteur}
                       </span>
                     </li>
@@ -369,7 +369,7 @@ export default async function AdminPage() {
               </section>
             </div>
 
-            <section id="commissions" className="scroll-mt-24 rounded-lg border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <section id="commissions" className="scroll-mt-24 rounded-lg border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-encre/10 px-4 py-3">
                 <div>
                   <h2 className="text-[0.8125rem] font-semibold text-encre">Commissions par catégorie</h2>
@@ -377,7 +377,7 @@ export default async function AdminPage() {
                     Taux indicatifs de démonstration, non contractuels.
                   </p>
                 </div>
-                <span className="rounded bg-[#f7f7f4] px-2 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-encre/40">
+                <span className="rounded bg-sable-100 px-2 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-encre/40">
                   Démonstration
                 </span>
               </div>
@@ -411,7 +411,7 @@ export default async function AdminPage() {
               </div>
             </section>
 
-            <p className="rounded border border-dashed border-encre/15 bg-white/60 px-4 py-3 text-[0.625rem] leading-relaxed text-encre/45">
+            <p className="rounded border border-dashed border-encre/15 bg-surface/60 px-4 py-3 text-[0.625rem] leading-relaxed text-encre/45">
               Réservations et candidatures sont lues et modifiées dans Supabase. Modération,
               commissions et journal restent des données de démonstration jusqu’à leur connexion.
             </p>

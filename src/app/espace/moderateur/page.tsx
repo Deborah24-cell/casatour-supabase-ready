@@ -231,7 +231,7 @@ export default async function EspaceModerateurPage() {
             ["Rôle", roles[role].label],
             ["Compte créé le", dateLisible(monProfil?.created_at ?? user.created_at)],
           ].map(([label, valeur]) => (
-            <div key={label} className="bg-white px-4 py-3">
+            <div key={label} className="bg-surface px-4 py-3">
               <dt className="text-[0.5625rem] font-semibold uppercase tracking-[0.1em] text-encre/40">
                 {label}
               </dt>

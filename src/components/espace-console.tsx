@@ -41,7 +41,7 @@ export function EspaceConsole({
       <div className="container-x pt-6 lg:pt-8">
         <div className="grid gap-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-7">
           <aside className="min-w-0 space-y-3 lg:sticky lg:top-24">
-            <div className="rounded-2xl border border-encre/10 bg-white p-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <div className="rounded-2xl border border-encre/10 bg-surface p-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               <p className="px-2 pb-1.5 pt-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-encre/35">
                 Mon espace
               </p>
@@ -68,7 +68,7 @@ export function EspaceConsole({
               </nav>
             </div>
 
-            <div className="rounded-2xl border border-encre/10 bg-white p-3.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <div className="rounded-2xl border border-encre/10 bg-surface p-3.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-vert text-[0.6875rem] font-semibold text-sable">
                   {initiales || "C"}
@@ -119,7 +119,7 @@ export function EspaceStats({ stats }: { stats: EspaceStat[] }) {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="rounded-lg border border-encre/10 bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
+          className="rounded-lg border border-encre/10 bg-surface p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
         >
           <div className="flex items-start justify-between gap-2">
             <p className="text-[0.5625rem] font-semibold uppercase leading-snug tracking-[0.1em] text-encre/40">
@@ -155,7 +155,7 @@ export function EspacePanel({
   return (
     <section
       id={id}
-      className={`min-w-0 scroll-mt-24 overflow-hidden rounded-2xl border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] ${className}`}
+      className={`min-w-0 scroll-mt-24 overflow-hidden rounded-2xl border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)] ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-encre/10 px-4 py-3">
         <div>

@@ -107,7 +107,7 @@ export default function LegalPage() {
       <div className="container-x mt-8 grid gap-8 lg:grid-cols-[15rem_1fr] lg:items-start">
         <nav
           aria-label="Sommaire"
-          className="rounded-2xl border border-encre/10 bg-white p-4 lg:sticky lg:top-24"
+          className="rounded-2xl border border-encre/10 bg-surface p-4 lg:sticky lg:top-24"
         >
           <p className="text-[0.625rem] font-bold uppercase tracking-[0.16em] text-encre/40">
             Sommaire
@@ -154,7 +154,7 @@ export default function LegalPage() {
               luminosité a parfois été ajustée et elles ont été compressées pour l&apos;affichage. Les visuels de produits sont illustratifs : les
               pièces réellement proposées par les artisans peuvent différer.
             </p>
-            <ul className="mt-4 divide-y divide-encre/8 rounded-2xl border border-encre/10 bg-white px-4">
+            <ul className="mt-4 divide-y divide-encre/8 rounded-2xl border border-encre/10 bg-surface px-4">
               {creditsPhotos.map((photo) => (
                 <li
                   key={photo.fichier}

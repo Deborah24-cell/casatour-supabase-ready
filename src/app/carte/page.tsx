@@ -72,7 +72,7 @@ export default function CartePage() {
               "Le calcul d'itinéraires routiers et la planification automatique de circuits font partie des évolutions prévues après la première version.",
           },
         ].map((item) => (
-          <div key={item.titre} className="rounded-2xl border border-encre/10 bg-white p-5">
+          <div key={item.titre} className="rounded-2xl border border-encre/10 bg-surface p-5">
             <h2 className="font-display text-lg text-vert">{item.titre}</h2>
             <p className="mt-2 text-[0.8125rem] leading-relaxed text-encre/60">{item.texte}</p>
           </div>

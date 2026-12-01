@@ -56,7 +56,7 @@ export default async function ReservationPage({
 
       <div className="container-x mt-8 grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-start">
         <div className="order-2 space-y-4 lg:order-1">
-          <div className="rounded-2xl border border-encre/10 bg-white p-5">
+          <div className="rounded-2xl border border-encre/10 bg-surface p-5">
             <p className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-encre/40">
               Choisir une offre
             </p>
@@ -126,7 +126,7 @@ export default async function ReservationPage({
           </div>
         </div>
 
-        <div className="order-1 rounded-3xl border border-encre/10 bg-white p-5 shadow-sm sm:p-7 lg:order-2 lg:sticky lg:top-24">
+        <div className="order-1 rounded-3xl border border-encre/10 bg-surface p-5 shadow-sm sm:p-7 lg:order-2 lg:sticky lg:top-24">
           <p className="text-[0.625rem] uppercase tracking-[0.16em] text-encre/40">
             Demande pour
           </p>

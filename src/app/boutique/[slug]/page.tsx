@@ -104,7 +104,7 @@ export default async function ProduitPage({
               ))}
             </div>
 
-            <div className="mt-6 rounded-2xl border border-encre/10 bg-white p-5">
+            <div className="mt-6 rounded-2xl border border-encre/10 bg-surface p-5">
               <OrderForm produit={produit.nom} prix={produit.prix} stock={produit.stock} />
             </div>
 
@@ -131,7 +131,7 @@ export default async function ProduitPage({
       </div>
 
       <div className="container-x mt-14 grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-start">
-        <section className="rounded-2xl border border-encre/10 bg-white p-6">
+        <section className="rounded-2xl border border-encre/10 bg-surface p-6">
           <h2 className="font-display text-xl text-vert">La pièce et son artisan</h2>
           <p className="mt-3 text-[0.875rem] leading-relaxed text-encre/65">
             {produit.description} Cette pièce provient de l&apos;atelier de {produit.artisan}, à{" "}

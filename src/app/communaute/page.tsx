@@ -110,7 +110,7 @@ export default async function CommunautePage({
         <div className="grid gap-5 lg:grid-cols-[15.5rem_minmax(0,40rem)] lg:justify-center xl:grid-cols-[15.5rem_minmax(0,1fr)_19rem] xl:justify-start xl:gap-6">
           {/* Rail de navigation */}
           <aside className="hidden min-w-0 space-y-3 lg:sticky lg:top-24 lg:block lg:self-start">
-            <div className="overflow-hidden rounded-xl border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <div className="overflow-hidden rounded-xl border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               <div className="h-16 bg-vert">
                 <div className="h-full w-full bg-[radial-gradient(circle_at_20%_20%,rgba(201,162,77,0.35),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(246,241,231,0.16),transparent_50%)]" />
               </div>
@@ -141,7 +141,7 @@ export default async function CommunautePage({
 
             <nav
               aria-label="Navigation de la communauté"
-              className="rounded-xl border border-encre/10 bg-white p-1.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
+              className="rounded-xl border border-encre/10 bg-surface p-1.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
             >
               <ul>
                 {navigation.map((item) => (
@@ -198,7 +198,7 @@ export default async function CommunautePage({
                   className={`whitespace-nowrap rounded-md border px-2.5 py-1.5 text-[0.6875rem] font-semibold transition ${
                     item.actif
                       ? "border-vert bg-vert text-sable"
-                      : "border-encre/12 bg-white text-encre/55 hover:border-vert/30 hover:text-vert"
+                      : "border-encre/12 bg-surface text-encre/55 hover:border-vert/30 hover:text-vert"
                   }`}
                 >
                   {item.label}
@@ -211,7 +211,7 @@ export default async function CommunautePage({
                 href="#composer"
                 className="flex w-20 shrink-0 flex-col items-center gap-1.5"
               >
-                <span className="relative flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-ocre/50 bg-white text-2xl font-light text-ocre">
+                <span className="relative flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-ocre/50 bg-surface text-2xl font-light text-ocre">
                   +
                   <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-vert text-[0.5rem] font-bold text-sable ring-2 ring-sable-50">
                     VS
@@ -224,7 +224,7 @@ export default async function CommunautePage({
               <StoriesRail stories={moments} />
             </div>
 
-            <div className="mt-4 flex items-center gap-1 rounded-xl border border-encre/10 bg-white p-1 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <div className="mt-4 flex items-center gap-1 rounded-xl border border-encre/10 bg-surface p-1 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               {onglets.map((onglet) => {
                 const actif = tri === onglet.valeur;
                 return (
@@ -248,7 +248,7 @@ export default async function CommunautePage({
 
           {/* Colonne de droite */}
           <aside className="hidden min-w-0 space-y-3 xl:sticky xl:top-24 xl:block xl:self-start">
-            <div className="overflow-hidden rounded-xl border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <div className="overflow-hidden rounded-xl border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               <div className="flex items-center justify-between border-b border-encre/10 px-4 py-2.5">
                 <h2 className="text-[0.75rem] font-semibold text-vert">Suggestions pour vous</h2>
                 <Link href="/guides" className="text-[0.5625rem] font-semibold text-ocre hover:text-vert">
@@ -282,7 +282,7 @@ export default async function CommunautePage({
               </ul>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <div className="overflow-hidden rounded-xl border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               <div className="flex items-center justify-between border-b border-encre/10 px-4 py-2.5">
                 <h2 className="text-[0.75rem] font-semibold text-vert">Tendances en Casamance</h2>
                 <span className="text-[0.5rem] uppercase tracking-wider text-encre/35">7 jours</span>

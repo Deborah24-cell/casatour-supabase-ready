@@ -89,7 +89,7 @@ export default async function DestinationPage({
               {destination.sousTitre}
             </p>
           </div>
-          <div className="flex items-center gap-4 rounded-2xl border border-encre/10 bg-white px-4 py-3">
+          <div className="flex items-center gap-4 rounded-2xl border border-encre/10 bg-surface px-4 py-3">
             <div>
               <p className="flex items-center gap-1 text-sm font-bold text-vert">
                 <Etoiles note={destination.note} taille={13} />
@@ -138,7 +138,7 @@ export default async function DestinationPage({
                 {destination.lieuxADecouvrir.map((lieu) => (
                   <li
                     key={lieu}
-                    className="flex items-start gap-2.5 rounded-xl bg-white p-3.5 text-[0.8125rem] leading-relaxed text-encre/70 ring-1 ring-encre/8"
+                    className="flex items-start gap-2.5 rounded-xl bg-surface p-3.5 text-[0.8125rem] leading-relaxed text-encre/70 ring-1 ring-encre/8"
                   >
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ocre" />
                     {lieu}
@@ -154,7 +154,7 @@ export default async function DestinationPage({
               {destination.tempsForts.map((tempsFort) => (
                 <li
                   key={tempsFort}
-                  className="flex items-start gap-2.5 rounded-xl bg-white p-3.5 text-[0.8125rem] leading-relaxed text-encre/70 ring-1 ring-encre/8"
+                  className="flex items-start gap-2.5 rounded-xl bg-surface p-3.5 text-[0.8125rem] leading-relaxed text-encre/70 ring-1 ring-encre/8"
                 >
                   <svg
                     width="15"
@@ -178,7 +178,7 @@ export default async function DestinationPage({
             </ul>
           </section>
 
-          <section className="rounded-2xl border border-encre/10 bg-white p-6">
+          <section className="rounded-2xl border border-encre/10 bg-surface p-6">
             <h2 className="font-display text-2xl text-vert">Informations pratiques</h2>
             <dl className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2">
               {[

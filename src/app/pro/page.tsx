@@ -59,7 +59,7 @@ export default function ProPage() {
         <div>
           <div className="grid gap-4 sm:grid-cols-3">
             {metiers.map((metier) => (
-              <article key={metier.titre} className="rounded-2xl border border-encre/10 bg-white p-5">
+              <article key={metier.titre} className="rounded-2xl border border-encre/10 bg-surface p-5">
                 <h2 className="font-display text-lg leading-tight text-vert">{metier.titre}</h2>
                 <p className="mt-2 text-[0.75rem] leading-relaxed text-encre/55">{metier.texte}</p>
                 <ul className="mt-3 space-y-1.5 text-[0.6875rem] text-encre/50">
@@ -129,7 +129,7 @@ export default function ProPage() {
           </section>
         </div>
 
-        <aside className="rounded-3xl border border-encre/10 bg-white p-5 shadow-sm sm:p-7 lg:sticky lg:top-24">
+        <aside className="rounded-3xl border border-encre/10 bg-surface p-5 shadow-sm sm:p-7 lg:sticky lg:top-24">
           <p className="eyebrow">Demande de statut</p>
           <h2 className="mt-2 font-display text-2xl leading-tight text-vert">
             Rejoindre CasaTour

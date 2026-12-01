@@ -16,6 +16,7 @@
   --color-ocre-100: #f6e7d3;
   --color-lagune: #1b5c68;
   --color-encre: #16221d;
+  --color-surface: #ffffff;
 }
 
 @theme inline {
@@ -110,7 +111,7 @@
 
   .btn-ghost:hover {
     border-color: color-mix(in srgb, var(--color-encre) 40%, transparent);
-    background-color: #fff;
+    background-color: var(--color-surface);
   }
 
   .btn-light {
@@ -119,7 +120,7 @@
   }
 
   .btn-light:hover {
-    background-color: #fff;
+    background-color: var(--color-surface);
   }
 
   .eyebrow {
@@ -147,14 +148,14 @@
   .card {
     border-radius: 1.25rem;
     border: 1px solid color-mix(in srgb, var(--color-encre) 9%, transparent);
-    background-color: #fffdf8;
+    background-color: var(--color-surface);
   }
 
   .field {
     width: 100%;
     border-radius: 0.75rem;
     border: 1px solid color-mix(in srgb, var(--color-encre) 16%, transparent);
-    background-color: #fffdf8;
+    background-color: var(--color-surface);
     padding: 0.7rem 0.9rem;
     font-size: 0.875rem;
     color: var(--color-encre);
@@ -355,6 +356,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 .dark {
+  --color-surface: #16231a;
   --color-sable: #0f1a14;
   --color-sable-100: #162319;
   --color-sable-200: #223326;
@@ -375,4 +377,12 @@
 .dark body,
 .dark {
   color-scheme: dark;
+}
+
+.dark .leaflet-container {
+  background: #16231a;
+}
+
+.dark .field::placeholder {
+  color: color-mix(in srgb, var(--color-encre) 45%, transparent);
 }

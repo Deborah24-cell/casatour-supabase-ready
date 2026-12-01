@@ -109,7 +109,7 @@ function Commentaires({
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-vert/10 text-[0.5625rem] font-semibold text-vert">
                 {commentaire.initiales}
               </span>
-              <div className="min-w-0 flex-1 rounded-lg border border-encre/8 bg-white px-3 py-2">
+              <div className="min-w-0 flex-1 rounded-lg border border-encre/8 bg-surface px-3 py-2">
                 <p className="flex flex-wrap items-baseline gap-x-2 text-[0.6875rem]">
                   <span className="font-semibold text-vert">{commentaire.auteur}</span>
                   <span className="text-[0.5625rem] text-encre/35">{commentaire.temps}</span>
@@ -140,7 +140,7 @@ function Commentaires({
           onChange={(e) => setTexte(e.target.value)}
           maxLength={300}
           placeholder="Écrire un commentaire…"
-          className="min-w-0 flex-1 rounded-lg border border-encre/10 bg-white px-3 py-2 text-[0.75rem] outline-none transition placeholder:text-encre/35 focus:border-vert-400 focus:ring-2 focus:ring-vert-400/15"
+          className="min-w-0 flex-1 rounded-lg border border-encre/10 bg-surface px-3 py-2 text-[0.75rem] outline-none transition placeholder:text-encre/35 focus:border-vert-400 focus:ring-2 focus:ring-vert-400/15"
         />
         <button
           type="submit"
@@ -198,7 +198,7 @@ function PostCard({ post, onChange }: { post: PostLocal; onChange: (p: PostLocal
   return (
     <article
       id={`post-${post.id}`}
-      className="scroll-mt-24 overflow-hidden rounded-xl border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
+      className="scroll-mt-24 overflow-hidden rounded-xl border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
     >
       <div className="flex items-start gap-3 px-5 pt-5">
         {profilAuteur ? (
@@ -373,7 +373,7 @@ function PostCard({ post, onChange }: { post: PostLocal; onChange: (p: PostLocal
         </button>
 
         {palette && (
-          <div className="absolute -top-14 left-2 z-20 flex items-center gap-1 rounded-full border border-encre/10 bg-white px-2 py-1.5 shadow-xl">
+          <div className="absolute -top-14 left-2 z-20 flex items-center gap-1 rounded-full border border-encre/10 bg-surface px-2 py-1.5 shadow-xl">
             {reactionsDisponibles.map((r) => (
               <button
                 key={r.nom}
@@ -666,7 +666,7 @@ export function Feed({ publications }: { publications: Publication[] }) {
       <form
         id="composer"
         onSubmit={publier}
-        className="scroll-mt-24 rounded-xl border border-encre/10 bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
+        className="scroll-mt-24 rounded-xl border border-encre/10 bg-surface p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
       >
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ocre-100 text-[0.75rem] font-semibold text-ocre">

@@ -20,7 +20,7 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
         if (cat) params.set("cat", cat);
         router.push(`/destinations${params.size ? `?${params.toString()}` : ""}`);
       }}
-      className={`grid gap-2 rounded-2xl border border-white/80 bg-white p-2.5 shadow-[0_20px_60px_-32px_rgba(10,44,33,0.55)] ring-1 ring-encre/8 sm:rounded-3xl sm:p-3 ${
+      className={`grid gap-2 rounded-2xl border border-encre/10 bg-surface p-2.5 shadow-[0_20px_60px_-32px_rgba(10,44,33,0.55)] ring-1 ring-encre/8 sm:rounded-3xl sm:p-3 ${
         compact ? "sm:grid-cols-[1.5fr_1fr_auto]" : "sm:grid-cols-[1.5fr_1fr_1fr_auto]"
       }`}
       role="search"

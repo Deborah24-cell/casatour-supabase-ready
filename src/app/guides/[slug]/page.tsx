@@ -109,7 +109,7 @@ export default async function ProfilPro({
               {pro.langues.map((langue) => (
                 <span
                   key={langue}
-                  className="rounded-full border border-encre/12 bg-white px-2.5 py-1 text-[0.6875rem] text-encre/60"
+                  className="rounded-full border border-encre/12 bg-surface px-2.5 py-1 text-[0.6875rem] text-encre/60"
                 >
                   {langue}
                 </span>
@@ -133,7 +133,7 @@ export default async function ProfilPro({
 
       <div className="container-x mt-12 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start">
         <div className="space-y-10">
-          <section className="rounded-2xl border border-encre/10 bg-white p-6">
+          <section className="rounded-2xl border border-encre/10 bg-surface p-6">
             <h2 className="font-display text-xl text-vert">Le profil</h2>
             <dl className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2">
               {[
@@ -165,7 +165,7 @@ export default async function ProfilPro({
                 {sesActivites.map((activite) => (
                   <div
                     key={activite.slug}
-                    className="flex flex-col gap-3 rounded-2xl border border-encre/10 bg-white p-4 sm:flex-row sm:items-center"
+                    className="flex flex-col gap-3 rounded-2xl border border-encre/10 bg-surface p-4 sm:flex-row sm:items-center"
                   >
                     <div className="relative h-20 w-full shrink-0 overflow-hidden rounded-xl sm:h-16 sm:w-24">
                       <Image
@@ -232,7 +232,7 @@ export default async function ProfilPro({
                   note: 5,
                 },
               ].map((a) => (
-                <article key={a.nom} className="rounded-xl border border-encre/10 bg-white p-4">
+                <article key={a.nom} className="rounded-xl border border-encre/10 bg-surface p-4">
                   <div className="flex items-center justify-between">
                     <p className="text-[0.8125rem] font-bold text-vert">
                       {a.nom} <span className="font-normal text-encre/35">· {a.date}</span>

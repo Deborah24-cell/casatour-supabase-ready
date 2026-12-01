@@ -54,7 +54,7 @@ export default async function ProfilSocialPage({
 
         <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-6">
           <div className="min-w-0">
-            <header className="overflow-hidden rounded-2xl border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <header className="overflow-hidden rounded-2xl border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               <div className="relative h-36 sm:h-52">
                 <Image
                   src={profil.image}
@@ -130,7 +130,7 @@ export default async function ProfilSocialPage({
               </div>
 
               {posts.length === 0 ? (
-                <div className="mt-3 rounded-xl border border-dashed border-encre/15 bg-white px-4 py-8 text-center">
+                <div className="mt-3 rounded-xl border border-dashed border-encre/15 bg-surface px-4 py-8 text-center">
                   <p className="text-[0.8125rem] font-semibold text-vert">
                     Aucune publication pour le moment.
                   </p>
@@ -171,7 +171,7 @@ export default async function ProfilSocialPage({
           </div>
 
           <aside className="min-w-0 space-y-3">
-            <div className="overflow-hidden rounded-xl border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <div className="overflow-hidden rounded-xl border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               <div className="border-b border-encre/10 px-4 py-2.5">
                 <h2 className="text-[0.75rem] font-semibold text-vert">À propos</h2>
               </div>
@@ -203,7 +203,7 @@ export default async function ProfilSocialPage({
               )}
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-encre/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <div className="overflow-hidden rounded-xl border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               <div className="flex items-center justify-between border-b border-encre/10 px-4 py-2.5">
                 <h2 className="text-[0.75rem] font-semibold text-vert">Découvrir aussi</h2>
                 <Link href="/communaute" className="text-[0.5625rem] font-semibold text-ocre hover:text-vert">

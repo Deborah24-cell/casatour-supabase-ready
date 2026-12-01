@@ -70,7 +70,7 @@ export default async function BoutiquePage({
                 ["3–5 j", "expédition Sénégal"],
                 ["Suivi", "remise transitaire"],
               ].map(([valeur, label]) => (
-                <div key={label} className="rounded-xl bg-white/70 px-2 py-3">
+                <div key={label} className="rounded-xl bg-surface/70 px-2 py-3">
                   <p className="font-display text-lg text-vert">{valeur}</p>
                   <p className="mt-0.5 text-[0.5625rem] uppercase tracking-wider text-encre/45">
                     {label}

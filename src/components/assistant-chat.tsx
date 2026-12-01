@@ -28,7 +28,7 @@ export function AssistantChat({ hauteur = "h-[30rem]" }: { hauteur?: string }) {
   }, [messages, reflechit]);
 
   return (
-    <div className={`flex ${hauteur} flex-col overflow-hidden rounded-2xl border border-encre/10 bg-white`}>
+    <div className={`flex ${hauteur} flex-col overflow-hidden rounded-2xl border border-encre/10 bg-surface`}>
       <div className="flex items-center justify-between gap-3 border-b border-encre/10 bg-vert px-4 py-3 text-sable">
         <div className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sable/10">
@@ -64,14 +64,14 @@ export function AssistantChat({ hauteur = "h-[30rem]" }: { hauteur?: string }) {
             className={
               message.role === "user"
                 ? "ml-8 whitespace-pre-wrap rounded-2xl rounded-br-sm bg-vert px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-sable"
-                : "mr-6 whitespace-pre-wrap rounded-2xl rounded-bl-sm bg-white px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-encre/80 ring-1 ring-encre/8"
+                : "mr-6 whitespace-pre-wrap rounded-2xl rounded-bl-sm bg-surface px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-encre/80 ring-1 ring-encre/8"
             }
           >
             {message.texte}
           </div>
         ))}
         {reflechit && (
-          <div className="mr-6 inline-flex gap-1 rounded-2xl bg-white px-3.5 py-3 ring-1 ring-encre/8">
+          <div className="mr-6 inline-flex gap-1 rounded-2xl bg-surface px-3.5 py-3 ring-1 ring-encre/8">
             {[0, 1, 2].map((i) => (
               <span
                 key={i}
@@ -83,7 +83,7 @@ export function AssistantChat({ hauteur = "h-[30rem]" }: { hauteur?: string }) {
         )}
       </div>
 
-      <div className="border-t border-encre/10 bg-white px-3 pt-2.5">
+      <div className="border-t border-encre/10 bg-surface px-3 pt-2.5">
         <div className="flex flex-wrap gap-1.5 pb-2.5">
           {suggestions.map((s) => (
             <button

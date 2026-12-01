@@ -114,7 +114,7 @@ export function LangueSelect({ sombre = false }: { sombre?: boolean }) {
                   className={`flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left transition-colors ${
                     actif
                       ? "bg-vert text-sable"
-                      : "text-encre/70 hover:bg-white hover:text-vert"
+                      : "text-encre/70 hover:bg-surface hover:text-vert"
                   }`}
                 >
                   <span className="text-[0.75rem] font-semibold">{l.nom}</span>

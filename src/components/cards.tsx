@@ -17,7 +17,7 @@ export function ProfessionalCard({
     lagune: "bg-lagune text-white",
   };
   return (
-    <article className={`group flex flex-col overflow-hidden bg-white ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10 ${featured ? "rounded-3xl shadow-sm" : "rounded-2xl"}`}>
+    <article className={`group flex flex-col overflow-hidden bg-surface ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10 ${featured ? "rounded-3xl shadow-sm" : "rounded-2xl"}`}>
       <div className={`relative overflow-hidden bg-sable-100 ${featured ? "aspect-[4/3]" : "aspect-[16/9]"}`}>
         {pro.image ? (
           <Image
@@ -89,7 +89,7 @@ export function ProfessionalCard({
 
 export function ActiviteCard({ activite }: { activite: Activite }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10">
+    <article className="group flex flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10">
       <Link href={`/guides?type=activite#${activite.slug}`} className="relative block aspect-[4/3] overflow-hidden">
         <Image
           src={activite.image}
@@ -171,7 +171,7 @@ export function ProductCard({
   return (
     <Link
       href={`/boutique/${produit.slug}`}
-      className={`group flex flex-col overflow-hidden bg-white ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10 ${featured ? "rounded-3xl shadow-sm" : "rounded-2xl"}`}
+      className={`group flex flex-col overflow-hidden bg-surface ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10 ${featured ? "rounded-3xl shadow-sm" : "rounded-2xl"}`}
     >
       <div className={`relative overflow-hidden ${featured ? "aspect-[5/4]" : "aspect-square"}`}>
         <Image

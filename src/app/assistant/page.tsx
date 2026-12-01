@@ -70,7 +70,7 @@ export default function AssistantPage() {
               remplace pas un guide sur le terrain, ni le service client, ni les juridictions
               compétentes en cas de litige.
             </p>
-            <p className="mt-3 rounded-lg bg-white/60 px-3 py-2 text-[0.6875rem] leading-relaxed text-encre/50">
+            <p className="mt-3 rounded-lg bg-surface/60 px-3 py-2 text-[0.6875rem] leading-relaxed text-encre/50">
               Les réponses sont générées par un modèle d&apos;IA. Vérifiez les informations
               pratiques importantes auprès du professionnel ou du centre d&apos;aide.
             </p>
@@ -110,7 +110,7 @@ export default function AssistantPage() {
       </div>
 
       <section className="container-x mt-14">
-        <div className="rounded-3xl border border-encre/10 bg-white p-6 sm:p-8">
+        <div className="rounded-3xl border border-encre/10 bg-surface p-6 sm:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <p className="eyebrow">Langues</p>

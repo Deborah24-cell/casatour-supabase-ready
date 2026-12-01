@@ -36,7 +36,7 @@ export default function VideosPage() {
               {["Destinations", "Culture", "Artisanat", "Expériences", "Reportage"].map((cat) => (
                 <span
                   key={cat}
-                  className="rounded-full border border-encre/12 bg-white px-3 py-1.5 text-encre/55"
+                  className="rounded-full border border-encre/12 bg-surface px-3 py-1.5 text-encre/55"
                 >
                   {cat}
                 </span>

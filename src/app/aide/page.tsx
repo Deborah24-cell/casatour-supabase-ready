@@ -105,7 +105,7 @@ export default async function AidePage({
               {sections.map((section) => (
                 <section key={section.categorie}>
                   <h2 className="font-display text-xl text-vert">{section.categorie}</h2>
-                  <div className="mt-3 divide-y divide-encre/8 overflow-hidden rounded-2xl border border-encre/10 bg-white">
+                  <div className="mt-3 divide-y divide-encre/8 overflow-hidden rounded-2xl border border-encre/10 bg-surface">
                     {section.questions.map((item) => (
                       <details key={item.q} className="group px-5">
                         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[0.875rem] font-semibold text-vert marker:hidden">
@@ -138,7 +138,7 @@ export default async function AidePage({
             </div>
           )}
 
-          <section className="mt-10 rounded-2xl border border-encre/10 bg-white p-5">
+          <section className="mt-10 rounded-2xl border border-encre/10 bg-surface p-5">
             <h2 className="font-display text-xl text-vert">Écrire à l&apos;équipe</h2>
             <p className="mt-1 text-[0.8125rem] leading-relaxed text-encre/55">
               Dans la version connectée, chaque demande reçoit un numéro de suivi et une réponse
@@ -188,7 +188,7 @@ export default async function AidePage({
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-encre/10 bg-white p-5 text-[0.6875rem] leading-relaxed text-encre/45">
+          <div className="rounded-2xl border border-encre/10 bg-surface p-5 text-[0.6875rem] leading-relaxed text-encre/45">
             <p className="font-bold text-vert">Urgence ou fraude présumée</p>
             <p className="mt-1.5">
               Signalez immédiatement un paiement hors plateforme ou un compte suspect. Une

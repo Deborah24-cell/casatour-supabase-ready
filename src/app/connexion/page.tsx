@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ConnexionPage() {
   return (
     <section className="container-x py-8 sm:py-12">
-      <div className="grid overflow-hidden rounded-3xl border border-encre/10 bg-white shadow-sm lg:grid-cols-[1fr_1.05fr]">
+      <div className="grid overflow-hidden rounded-3xl border border-encre/10 bg-surface shadow-sm lg:grid-cols-[1fr_1.05fr]">
         <div className="relative hidden min-h-[34rem] lg:block">
           <Image
             src="/images/mangrove.jpg"

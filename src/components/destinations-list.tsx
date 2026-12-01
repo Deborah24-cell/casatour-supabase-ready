@@ -144,7 +144,7 @@ export function DestinationsList({
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-2xl border border-dashed border-encre/15 bg-white/50 px-6 py-16 text-center">
+          <div className="mt-10 rounded-2xl border border-dashed border-encre/15 bg-surface/50 px-6 py-16 text-center">
             <p className="font-display text-2xl text-vert">{t("Aucune destination ne correspond")}</p>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-encre/55">
               {t(

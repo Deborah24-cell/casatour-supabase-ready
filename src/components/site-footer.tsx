@@ -45,7 +45,7 @@ export function SiteFooter() {
         <div>
           <Link
             href="/"
-            className="inline-flex rounded-2xl bg-white p-3"
+            className="inline-flex rounded-2xl bg-surface p-3"
             aria-label="CasaTour, accueil"
           >
             <Image
