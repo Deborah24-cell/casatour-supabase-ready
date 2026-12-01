@@ -1,25 +1,43 @@
 # CasaTour — suivi Supabase
 
+Les cases non cochées indiquent le travail restant. Les vérifications en conditions réelles demandent un compte de test Supabase ; aucun compte n’a été créé pour ne pas polluer la base.
+
 ## Authentification Supabase
-- [ ] Quand `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` sont configurées, un visiteur peut créer un compte avec son e-mail ou son téléphone et un mot de passe d’au moins 12 caractères.
-- [ ] Quand un compte existe, un visiteur peut se connecter avec son e-mail ou son téléphone et son mot de passe.
-- [ ] Après inscription, l’interface indique si une confirmation e-mail est nécessaire et ne prétend pas que la session est déjà active.
-- [ ] Une erreur d’authentification est affichée sans révéler de détail sensible.
-- [ ] La déconnexion Supabase est réellement exécutée depuis les espaces privés.
-- [ ] Quand Supabase n’est pas configuré, l’interface affiche une explication exploitable au lieu d’échouer silencieusement.
+- [x] Inscription par e-mail avec mot de passe d’au moins 12 caractères à l’inscription. Le téléphone n’est plus proposé tant que le fournisseur Phone n’est pas activé.
+- [x] Connexion par e-mail avec mot de passe.
+- [x] Après inscription, message explicite si une confirmation e-mail est nécessaire ; aucune session n’est annoncée à tort.
+- [x] Erreur d’authentification générique, sans détail sensible.
+- [x] Déconnexion Supabase depuis les espaces privés et depuis l’en-tête.
+- [x] Message visible quand Supabase n’est pas configuré.
+- [x] Destination de retour conservée après connexion, avec validation d’un chemin interne.
+- [x] La destination est aussi conservée dans le lien de confirmation e-mail.
+- [ ] Vérification en conditions réelles : inscription, confirmation, connexion puis déconnexion avec un compte test.
 
-## Protection des espaces privés
-- [ ] Un visiteur non connecté qui ouvre `/tableau-de-bord` ou `/admin` est redirigé vers `/connexion` avec une destination de retour.
-- [ ] Un utilisateur connecté sans rôle administrateur ne peut pas afficher `/admin` et reçoit une réponse d’accès refusé.
-- [ ] Le contrôle d’accès est effectué côté serveur et ne repose pas uniquement sur le masquage d’un lien côté client.
-- [ ] Le middleware rafraîchit correctement les cookies de session Supabase.
+## Protection et espaces par rôle
+- [x] Visiteur non connecté sur `/tableau-de-bord`, `/admin`, `/reservation` ou `/espace/*` → redirection vers `/connexion` avec destination de retour (vérifié en HTTP : 307).
+- [x] `/tableau-de-bord` redirige vers l’espace correspondant au rôle.
+- [x] `/espace/voyageur` : profil et réservations réelles du voyageur.
+- [x] `/espace/professionnel` : candidature et statut du dossier professionnel.
+- [x] `/espace/moderateur` : candidatures en lecture seule, sans coordonnées personnelles (RPC `candidatures_moderation`).
+- [x] `/admin` : administration réservée au rôle `administrateur`.
+- [x] Middleware de rafraîchissement des cookies Supabase dans `src/middleware.ts`.
+- [x] Compte connecté non administrateur → écran « Accès refusé » sur `/admin`.
+- [ ] Vérification en conditions réelles avec un compte de chaque rôle.
 
-## Base de données
-- [ ] `supabase/schema.sql` crée le profil lié à `auth.users`, les rôles et les politiques RLS de base.
-- [ ] Le schéma ne contient aucune clé ou donnée d’environnement sensible.
-- [ ] Les variables requises sont documentées dans `.env.example` et le README.
+## Données et rôles
+- [x] `supabase/schema.sql` crée le profil lié à `auth.users`, les rôles et les politiques RLS.
+- [x] Un utilisateur ne peut pas s’attribuer un rôle supérieur (trigger + privilèges de colonnes).
+- [x] Privilèges API `SELECT` / `INSERT` / `UPDATE` accordés à `authenticated` et `service_role`.
+- [x] Le tableau de bord et les espaces lisent les données réelles de l’utilisateur.
+- [x] L’administration lit et modifie les réservations et candidatures réelles.
+- [x] Une candidature acceptée promeut automatiquement un `voyageur` en `professionnel`.
+- [x] Les modérateurs n’ont aucun accès direct à `professional_applications` : la fonction `public.candidatures_moderation()` ne projette ni e-mail ni téléphone.
+- [x] Appliquer le schéma mis à jour au projet Supabase distant (migration `casatour_role_spaces`, projet `adtxphclkuyidzuppimp`).
+- [ ] Connecter les commandes, les offres, les messages, les avis et les paiements.
 
 ## Qualité et livraison
-- [ ] `npm run lint` passe.
-- [ ] `npm run build` passe après une installation propre avec `npm ci`.
-- [ ] L’archive de livraison exclut `node_modules`, `.next` et les fichiers temporaires.
+- [x] `npm run lint` passe.
+- [x] `npx tsc --noEmit` passe.
+- [x] `npm run build` passe.
+- [x] `.env.local` ignoré ; `.env.example` ne contient pas de valeurs réelles.
+- [x] Redirection ouverte de `/auth/callback` corrigée.

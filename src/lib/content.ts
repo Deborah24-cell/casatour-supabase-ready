@@ -49,7 +49,7 @@ export const activites: Activite[] = [
     duree: "1 journée",
     prix: 30000,
     unite: "personne",
-    image: "/images/village.jpg",
+    image: "/images/roi-oussouye.jpg",
     note: 4.8,
     avis: 41,
     description:

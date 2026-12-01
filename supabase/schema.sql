@@ -38,8 +38,179 @@ do $$ begin create policy "Un candidat voit ses demandes" on public.professional
 do $$ begin create policy "Un utilisateur dépose sa candidature" on public.professional_applications for insert with check (auth.uid() = user_id); exception when duplicate_object then null; end $$;
 create or replace function public.is_admin() returns boolean language sql stable security definer set search_path = public as $$ select exists (select 1 from public.profiles where id = auth.uid() and role = 'administrateur'); $$;
 revoke all on function public.is_admin() from public; grant execute on function public.is_admin() to authenticated;
+create or replace function public.is_moderator() returns boolean language sql stable security definer set search_path = public as $$ select exists (select 1 from public.profiles where id = auth.uid() and role in ('moderateur', 'administrateur')); $$;
+revoke all on function public.is_moderator() from public; grant execute on function public.is_moderator() to authenticated;
 do $$ begin create policy "Les administrateurs voient les candidatures" on public.professional_applications for select using (public.is_admin()); exception when duplicate_object then null; end $$;
 do $$ begin create policy "Les administrateurs traitent les candidatures" on public.professional_applications for update using (public.is_admin()) with check (public.is_admin()); exception when duplicate_object then null; end $$;
 do $$ begin create policy "Les administrateurs voient les réservations" on public.reservation_requests for select using (public.is_admin()); exception when duplicate_object then null; end $$;
 do $$ begin create policy "Les administrateurs traitent les réservations" on public.reservation_requests for update using (public.is_admin()) with check (public.is_admin()); exception when duplicate_object then null; end $$;
+-- Les modérateurs n'obtiennent aucun accès direct à la table : une fonction
+-- dédiée ne retourne que les colonnes de suivi, jamais l'e-mail ni le téléphone.
+drop policy if exists "Les modérateurs voient les candidatures" on public.professional_applications;
+create or replace function public.candidatures_moderation()
+returns table (
+  id uuid,
+  metier text,
+  nom text,
+  ville text,
+  experience text,
+  statut public.application_status,
+  created_at timestamptz
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select a.id, a.metier, a.nom, a.ville, a.experience, a.statut, a.created_at
+  from public.professional_applications a
+  where public.is_moderator()
+  order by a.created_at desc;
+$$;
+revoke all on function public.candidatures_moderation() from public, anon, authenticated;
+grant execute on function public.candidatures_moderation() to authenticated, service_role;
 -- update public.profiles set role = 'administrateur' where id = '<UUID_UTILISATEUR>';
+
+-- Sécurité — un utilisateur connecté ne peut pas s'attribuer un rôle supérieur.
+create or replace function public.proteger_role_profil()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op = 'INSERT' then
+    if new.role <> 'voyageur' and auth.uid() is not null and not public.is_admin() then
+      raise exception 'Attribution de rôle non autorisée';
+    end if;
+    return new;
+  end if;
+
+  if new.id is distinct from old.id then
+    raise exception 'Identifiant de profil immuable';
+  end if;
+
+  if new.role is distinct from old.role
+     and auth.uid() is not null
+     and not public.is_admin() then
+    raise exception 'Modification de rôle non autorisée';
+  end if;
+
+  return new;
+end;
+$$;
+
+drop trigger if exists profiles_proteger_role on public.profiles;
+create trigger profiles_proteger_role
+before insert or update on public.profiles
+for each row execute procedure public.proteger_role_profil();
+
+-- Défense en profondeur : seules les colonnes de profil éditables restent
+-- modifiables par les utilisateurs connectés. Le rôle est réservé aux
+-- administrateurs, au SQL Editor ou au service_role.
+revoke update on public.profiles from anon, authenticated;
+grant update (prenom, nom, telephone, avatar_url, updated_at) on public.profiles to authenticated;
+
+-- Privilèges nécessaires à l'API PostgREST. Sans eux, une session valide est
+-- refusée avant même l'évaluation des politiques RLS. Les politiques restent
+-- la barrière de sécurité : ces droits n'ouvrent aucune ligne supplémentaire.
+grant select, insert on public.profiles to authenticated;
+grant select, insert, update on public.reservation_requests to authenticated;
+grant select, insert, update on public.professional_applications to authenticated;
+grant all on public.profiles, public.reservation_requests, public.professional_applications to service_role;
+
+-- Un compte dont la candidature professionnelle est acceptée passe du rôle
+-- « voyageur » au rôle « professionnel ». La fonction s'exécute en security
+-- definer pour pouvoir mettre à jour une colonne protégée, mais elle ne
+-- promeut que les profils encore « voyageur ».
+create or replace function public.promouvoir_professionnel()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.statut = 'acceptee' and old.statut is distinct from 'acceptee' then
+    update public.profiles
+    set role = 'professionnel'
+    where id = new.user_id and role = 'voyageur';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists professional_applications_promouvoir on public.professional_applications;
+create trigger professional_applications_promouvoir
+after update of statut on public.professional_applications
+for each row execute procedure public.promouvoir_professionnel();
+
+-- Rattrapage idempotent pour les candidatures déjà acceptées.
+update public.profiles p
+set role = 'professionnel'
+where p.role = 'voyageur'
+  and exists (
+    select 1 from public.professional_applications a
+    where a.user_id = p.id and a.statut = 'acceptee'
+  );
+
+-- Communauté — publications persistées et médias (Supabase Storage)
+create table if not exists public.community_posts (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  auteur text not null,
+  role text not null default 'Voyageur · Casamance',
+  initiales text not null default 'VS',
+  texte text not null default '',
+  lieu text not null default 'Casamance',
+  visibilite text not null default 'Public',
+  images text[] not null default '{}',
+  video_url text,
+  created_at timestamptz not null default timezone('utc', now()),
+  constraint community_posts_contenu check (
+    length(btrim(texte)) > 0 or cardinality(images) > 0 or video_url is not null
+  )
+);
+create index if not exists community_posts_created_idx on public.community_posts (created_at desc);
+alter table public.community_posts enable row level security;
+drop policy if exists "Les publications sont publiques" on public.community_posts;
+create policy "Les publications sont publiques" on public.community_posts
+  for select using (true);
+drop policy if exists "Un utilisateur publie en son nom" on public.community_posts;
+create policy "Un utilisateur publie en son nom" on public.community_posts
+  for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists "Un auteur supprime sa publication" on public.community_posts;
+create policy "Un auteur supprime sa publication" on public.community_posts
+  for delete to authenticated using (auth.uid() = user_id);
+grant select on public.community_posts to anon, authenticated;
+grant insert, delete on public.community_posts to authenticated;
+grant all on public.community_posts to service_role;
+
+-- Bucket public pour les photos et vidéos de la communauté.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'communaute',
+  'communaute',
+  true,
+  52428800,
+  array[
+    'image/jpeg', 'image/png', 'image/webp', 'image/gif',
+    'video/mp4', 'video/webm', 'video/quicktime',
+    'audio/mpeg', 'audio/mp4', 'audio/webm', 'audio/ogg'
+  ]
+)
+on conflict (id) do update
+set public = true,
+    file_size_limit = excluded.file_size_limit,
+    allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "Medias de la communaute lisibles" on storage.objects;
+create policy "Medias de la communaute lisibles" on storage.objects
+  for select using (bucket_id = 'communaute');
+drop policy if exists "Un membre televerse ses medias" on storage.objects;
+create policy "Un membre televerse ses medias" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'communaute' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "Un auteur supprime ses medias" on storage.objects;
+create policy "Un auteur supprime ses medias" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'communaute' and (storage.foldername(name))[1] = auth.uid()::text);

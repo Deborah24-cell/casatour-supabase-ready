@@ -525,6 +525,9 @@ export type Publication = {
   temps: string;
   texte: string;
   image?: string;
+  images?: string[];
+  video?: string;
+  visibilite?: string;
   lieu: string;
   reactions: { emoji: string; nom: string; count: number }[];
   commentaires: number;

@@ -23,6 +23,16 @@ const libelles: Record<Statut, { label: string; classe: string }> = {
   complement: { label: "Complément demandé", classe: "bg-ocre-100 text-ocre" },
 };
 
+function dateCourte(valeur: string) {
+  const date = new Date(valeur);
+  if (Number.isNaN(date.getTime())) return valeur;
+  return new Intl.DateTimeFormat("fr-FR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
 export function AdminApplications() {
   const [candidatures, setCandidatures] = useState<Candidature[]>([]);
   const [chargement, setChargement] = useState(true);
@@ -47,7 +57,7 @@ export function AdminApplications() {
     setErreur("");
     const { error } = await supabase.from("professional_applications").update({ statut }).eq("id", id);
     if (error) {
-      setErreur("La décision n’a pas été enregistrée. Vérifiez que les nouvelles politiques RLS ont été exécutées.");
+      setErreur("La décision n’a pas été enregistrée. Vérifiez que les politiques RLS ont été exécutées.");
       return;
     }
     setCandidatures((items) => items.map((item) => (item.id === id ? { ...item, statut } : item)));
@@ -55,39 +65,118 @@ export function AdminApplications() {
     window.setTimeout(() => setMessage(""), 5000);
   }
 
-  if (chargement) return <p className="rounded-xl bg-sable-100 px-4 py-3 text-[0.75rem] text-encre/55">Chargement des candidatures…</p>;
-  if (erreur && candidatures.length === 0) return <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[0.75rem] text-red-700">{erreur}</p>;
-  if (candidatures.length === 0) return <p className="rounded-xl bg-sable-100 px-4 py-3 text-[0.75rem] text-encre/55">Aucune candidature enregistrée pour le moment.</p>;
+  if (chargement) {
+    return (
+      <p className="m-2 rounded-xl border border-dashed border-encre/15 px-4 py-6 text-center text-[0.75rem] text-encre/45">
+        Chargement des candidatures…
+      </p>
+    );
+  }
+  if (erreur && candidatures.length === 0) {
+    return (
+      <p role="alert" className="m-2 rounded-xl bg-red-50 px-4 py-3 text-[0.75rem] text-red-700">
+        {erreur}
+      </p>
+    );
+  }
+  if (candidatures.length === 0) {
+    return (
+      <p className="m-2 rounded-xl border border-dashed border-encre/15 px-4 py-6 text-center text-[0.75rem] text-encre/45">
+        Aucune candidature enregistrée pour le moment.
+      </p>
+    );
+  }
 
   return (
     <div>
-      {(message || erreur) && <p role={erreur ? "alert" : undefined} className={`mb-3 rounded-lg px-3.5 py-2.5 text-[0.75rem] ${erreur ? "bg-red-50 text-red-700" : "bg-sauge text-vert-600"}`}>{erreur || message}</p>}
-      <div className="space-y-3">
-        {candidatures.map((candidature) => {
-          const statut = libelles[candidature.statut];
-          return (
-            <div key={candidature.id} className="rounded-xl border border-encre/10 p-3.5">
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <p className="text-[0.8125rem] font-semibold text-vert">{candidature.nom}</p>
-                  <p className="mt-0.5 text-[0.6875rem] text-encre/45">{candidature.metier} · {candidature.ville}</p>
-                  <p className="mt-1 text-[0.625rem] text-encre/40">{candidature.email}{candidature.telephone ? ` · ${candidature.telephone}` : ""}</p>
-                </div>
-                <span className={`rounded-full px-2 py-0.5 text-[0.5625rem] font-semibold ${statut.classe}`}>{statut.label}</span>
-              </div>
-              <p className="mt-3 border-t border-encre/8 pt-2.5 text-[0.6875rem] leading-relaxed text-encre/55">{candidature.experience}</p>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[0.625rem] text-encre/40">
-                <span>Déposée le {new Date(candidature.created_at).toLocaleDateString("fr-FR")}</span>
-                <span className="flex gap-1.5">
-                  <button type="button" onClick={() => void changerStatut(candidature.id, "acceptee")} className="rounded-full bg-vert px-2.5 py-1 font-semibold text-sable transition hover:bg-vert-600">Valider</button>
-                  <button type="button" onClick={() => void changerStatut(candidature.id, "complement")} className="rounded-full border border-encre/15 px-2.5 py-1 font-semibold text-encre/55 transition hover:border-ocre hover:text-ocre">Complément</button>
-                  <button type="button" onClick={() => void changerStatut(candidature.id, "refusee")} className="rounded-full border border-encre/15 px-2.5 py-1 font-semibold text-encre/55 transition hover:border-red-300 hover:text-red-700">Refuser</button>
-                </span>
-              </div>
-            </div>
-          );
-        })}
+      {(message || erreur) && (
+        <p
+          role={erreur ? "alert" : undefined}
+          className={`mx-2 mb-2 rounded-lg px-3.5 py-2.5 text-[0.75rem] ${
+            erreur ? "bg-red-50 text-red-700" : "bg-sauge text-vert-600"
+          }`}
+        >
+          {erreur || message}
+        </p>
+      )}
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[58rem] border-collapse text-left text-[0.75rem]">
+          <thead>
+            <tr className="border-b border-encre/10 text-[0.5625rem] uppercase tracking-[0.12em] text-encre/40">
+              <th className="px-3 py-2.5 font-semibold">Candidat</th>
+              <th className="px-3 py-2.5 font-semibold">Ville</th>
+              <th className="px-3 py-2.5 font-semibold">Contact</th>
+              <th className="px-3 py-2.5 font-semibold">Déposée le</th>
+              <th className="px-3 py-2.5 font-semibold">Statut</th>
+              <th className="px-3 py-2.5 text-right font-semibold">Décision</th>
+            </tr>
+          </thead>
+          <tbody>
+            {candidatures.map((candidature) => {
+              const statut = libelles[candidature.statut] ?? {
+                label: candidature.statut,
+                classe: "bg-sable-100 text-encre/50",
+              };
+              return (
+                <tr
+                  key={candidature.id}
+                  className="border-b border-encre/8 transition-colors last:border-0 hover:bg-sable-50/70"
+                >
+                  <td className="px-3 py-3 align-top">
+                    <p className="font-semibold text-vert">{candidature.nom}</p>
+                    <p className="mt-0.5 text-[0.6875rem] text-encre/45">{candidature.metier}</p>
+                  </td>
+                  <td className="px-3 py-3 align-top text-encre/60">{candidature.ville}</td>
+                  <td className="px-3 py-3 align-top">
+                    <p className="text-encre/60">{candidature.email}</p>
+                    <p className="mt-0.5 text-[0.6875rem] text-encre/40">
+                      {candidature.telephone || "—"}
+                    </p>
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-3 align-top text-[0.6875rem] text-encre/45">
+                    {dateCourte(candidature.created_at)}
+                  </td>
+                  <td className="px-3 py-3 align-top">
+                    <span
+                      className={`inline-flex whitespace-nowrap rounded px-1.5 py-0.5 text-[0.5rem] font-semibold uppercase tracking-[0.06em] ${statut.classe}`}
+                    >
+                      {statut.label}
+                    </span>
+                  </td>
+                  <td className="px-3 py-3 align-top">
+                    <div className="flex justify-end gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => void changerStatut(candidature.id, "acceptee")}
+                        className="rounded bg-vert px-2.5 py-1.5 text-[0.625rem] font-semibold text-sable transition-colors hover:bg-vert-600"
+                      >
+                        Valider
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void changerStatut(candidature.id, "complement")}
+                        className="rounded border border-ocre/30 px-2.5 py-1.5 text-[0.625rem] font-semibold text-ocre transition-colors hover:border-ocre hover:bg-ocre-100"
+                      >
+                        Complément
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void changerStatut(candidature.id, "refusee")}
+                        className="rounded border border-encre/15 px-2.5 py-1.5 text-[0.625rem] font-semibold text-encre/55 transition-colors hover:border-red-300 hover:text-red-700"
+                      >
+                        Refuser
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
+      <p className="mx-2 mt-2 rounded-lg bg-sable-100 px-3 py-2 text-[0.625rem] leading-relaxed text-encre/45">
+        Valider une candidature promeut automatiquement un compte voyageur en professionnel.
+      </p>
     </div>
   );
 }

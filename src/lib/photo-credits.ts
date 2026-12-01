@@ -141,6 +141,13 @@ export const creditsPhotos: CreditPhoto[] = [
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
+  {
+    fichier: "roi-oussouye.jpg",
+    titre: "Roi d'Oussouye.jpg",
+    auteur: "Olivier Epron",
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0/",
+  },
 ];
 
 export function pageCommons(titre: string) {

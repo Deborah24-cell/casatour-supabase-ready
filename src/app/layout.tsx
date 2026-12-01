@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { AssistantWidget } from "@/components/assistant-widget";
+import { ChromeSite } from "@/components/chrome-site";
 import { LangueProvider } from "@/lib/i18n";
 import { TraducteurAuto } from "@/components/traducteur-auto";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -49,19 +47,8 @@ export default function RootLayout({
         className={`${manrope.variable} ${fraunces.variable} font-sans min-h-screen flex flex-col`}
       >
         <LangueProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-sable focus:px-4 focus:py-3 focus:font-semibold focus:text-vert focus:shadow-xl"
-          >
-            Accéder au contenu principal
-          </a>
-          <SiteHeader />
-          <main id="main-content" tabIndex={-1} className="flex-1">
-            {children}
-          </main>
+          <ChromeSite>{children}</ChromeSite>
           <ScrollReveal />
-          <SiteFooter />
-          <AssistantWidget />
           <TraducteurAuto />
         </LangueProvider>
       </body>
