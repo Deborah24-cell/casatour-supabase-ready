@@ -11,6 +11,7 @@ import {
   EspacePanel,
   EspaceStats,
 } from "@/components/espace-console";
+import { NotificationsList } from "@/components/notifications-list";
 
 export const metadata: Metadata = {
   title: "Espace voyageur",
@@ -115,6 +116,7 @@ export default async function EspaceVoyageurPage() {
       fil="Espace voyageur"
       sections={[
         { href: "#reservations", label: "Mes réservations" },
+        { href: "#notifications", label: "Notifications" },
         { href: "#compte", label: "Mon compte" },
       ]}
       nom={nomComplet}
@@ -248,6 +250,14 @@ export default async function EspaceVoyageurPage() {
           Une demande acceptée doit être payée sous 24 h. Aucun paiement n’est traité par cette
           version de démonstration.
         </p>
+      </EspacePanel>
+
+      <EspacePanel
+        id="notifications"
+        titre="Notifications"
+        sousTitre="Les réponses des professionnels à vos demandes apparaissent ici."
+      >
+        <NotificationsList />
       </EspacePanel>
 
       <EspacePanel id="compte" titre="Mon compte" sousTitre="Informations rattachées à votre session CasaTour.">

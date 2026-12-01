@@ -10,6 +10,7 @@ import {
   EspacePanel,
   EspaceStats,
 } from "@/components/espace-console";
+import { PrestataireDemandes } from "@/components/prestataire-demandes";
 
 export const metadata: Metadata = {
   title: "Espace professionnel",
@@ -104,6 +105,7 @@ export default async function EspaceProfessionnelPage() {
       description={`${roles[role].label} · ${user.email} · Compte connecté`}
       fil="Espace professionnel"
       sections={[
+        { href: "#demandes", label: "Demandes reçues" },
         { href: "#candidature", label: "Ma candidature" },
         { href: "#compte", label: "Mon compte" },
       ]}
@@ -112,8 +114,8 @@ export default async function EspaceProfessionnelPage() {
       initiales={initiales}
       note={
         <>
-          Votre candidature et votre profil sont lus dans Supabase. Les offres, revenus et demandes
-          reçues seront ajoutés lorsque les offres professionnelles seront connectées.
+          Vos demandes reçues sont lues dans Supabase. Accepter ou refuser une demande notifie
+          automatiquement le voyageur.
         </>
       }
       actions={
@@ -169,6 +171,14 @@ export default async function EspaceProfessionnelPage() {
           },
         ]}
       />
+
+      <EspacePanel
+        id="demandes"
+        titre="Demandes reçues"
+        sousTitre="Les demandes envoyées depuis vos fiches arrivent ici. Vous les acceptez ou les refusez."
+      >
+        <PrestataireDemandes />
+      </EspacePanel>
 
       <EspacePanel
         id="candidature"

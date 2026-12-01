@@ -266,6 +266,7 @@ export default async function DestinationPage({
               offre={destination.nom}
               prix={destination.aPartirDe}
               unite="personne"
+              offreSlug={destination.slug}
             />
           </div>
 

@@ -252,6 +252,8 @@ export default async function ProfilPro({
               offre={`${pro.metier} · ${pro.nom}`}
               prix={pro.tarif}
               unite={pro.unite}
+              offreSlug={pro.slug}
+              prestataireSlug={pro.slug}
             />
           </div>
           <div className="rounded-2xl bg-sauge p-5 text-[0.75rem] leading-relaxed text-vert-600">

@@ -132,7 +132,13 @@ export default async function ReservationPage({
           </p>
           <p className="mt-1 text-[0.75rem] text-encre/50">{cible.lieu}</p>
           <div className="mt-4">
-            <BookingForm offre={cible.nom} prix={cible.prix} unite={cible.unite} />
+            <BookingForm
+              offre={cible.nom}
+              prix={cible.prix}
+              unite={cible.unite}
+              offreSlug={activite?.slug ?? destination?.slug}
+              prestataireSlug={destination?.slug}
+            />
           </div>
         </div>
       </div>
