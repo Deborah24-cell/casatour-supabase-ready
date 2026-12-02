@@ -50,7 +50,7 @@ export default function ConnexionPage() {
             Bon retour en Casamance
           </h1>
           <p className="mt-2 text-[0.8125rem] leading-relaxed text-encre/55">
-            Connectez-vous avec votre e-mail ou votre numéro de téléphone.
+            Connectez-vous avec votre adresse e-mail.
           </p>
 
           <div className="mt-7">

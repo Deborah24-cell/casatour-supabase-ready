@@ -69,7 +69,7 @@ export default function InscriptionPage() {
 
           <div className="mt-6 grid gap-2 text-[0.6875rem] leading-relaxed text-encre/45 sm:grid-cols-2">
             <p className="rounded-lg bg-sable-100 px-3 py-2">
-              Vérification par lien e-mail ou code OTP par SMS.
+              Vérification par lien reçu par e-mail.
             </p>
             <p className="rounded-lg bg-sable-100 px-3 py-2">
               Profil public, privé ou par audience, réglable à tout moment.

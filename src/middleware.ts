@@ -2,7 +2,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 
-const routesPrivees = ["/admin", "/tableau-de-bord"];
+const routesPrivees = ["/admin", "/tableau-de-bord", "/espace", "/reservation"];
+
+function estRoutePrivee(pathname: string) {
+  return routesPrivees.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`),
+  );
+}
 
 export async function middleware(request: NextRequest) {
   const { url, anonKey } = getSupabaseConfig();
@@ -23,11 +29,12 @@ export async function middleware(request: NextRequest) {
   });
 
   const { data: { user } } = await supabase.auth.getUser();
-  const isPrivate = routesPrivees.some((route) => request.nextUrl.pathname.startsWith(route));
-  if (isPrivate && !user) {
+  if (estRoutePrivee(request.nextUrl.pathname) && !user) {
+    const destination = `${request.nextUrl.pathname}${request.nextUrl.search}`;
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/connexion";
-    redirectUrl.searchParams.set("redirect", request.nextUrl.pathname);
+    redirectUrl.search = "";
+    redirectUrl.searchParams.set("redirect", destination);
     return NextResponse.redirect(redirectUrl);
   }
 
@@ -35,5 +42,10 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/tableau-de-bord/:path*"],
+  matcher: [
+    "/admin/:path*",
+    "/tableau-de-bord/:path*",
+    "/espace/:path*",
+    "/reservation/:path*",
+  ],
 };

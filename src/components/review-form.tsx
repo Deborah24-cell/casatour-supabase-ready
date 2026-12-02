@@ -21,7 +21,15 @@ export function ReviewForm({
     e.preventDefault();
     setEtat("envoi");
     const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      setEtat("erreur");
+      return;
+    }
     const { error } = await supabase.from("reviews").insert({
+      user_id: user.id,
       reservation_id: reservationId ?? null,
       order_id: orderId ?? null,
       note,

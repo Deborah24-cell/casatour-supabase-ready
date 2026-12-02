@@ -82,9 +82,10 @@ export default async function EspaceProfessionnelPage() {
 
   const monProfil = profil as Profil | null;
   const role = normaliserRole(monProfil?.role);
-  if (role !== "professionnel") redirect(espacePourRole(role));
-
   const dossiers = (candidatures ?? []) as Candidature[];
+  // Un candidat encore « voyageur » doit pouvoir suivre l’examen de son dossier.
+  const candidatEnAttente = role === "voyageur" && dossiers.length > 0;
+  if (role !== "professionnel" && !candidatEnAttente) redirect(espacePourRole(role));
   const prenom = monProfil?.prenom?.trim() || user.email?.split("@")[0] || "professionnel";
   const nomComplet =
     [monProfil?.prenom, monProfil?.nom].filter(Boolean).join(" ") ||
