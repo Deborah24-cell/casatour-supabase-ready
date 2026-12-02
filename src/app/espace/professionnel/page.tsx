@@ -36,6 +36,7 @@ type Profil = {
   nom: string | null;
   telephone: string | null;
   role: string | null;
+  metier: "guide" | "hebergement" | "artisan" | null;
   created_at: string | null;
 };
 
@@ -69,7 +70,7 @@ export default async function EspaceProfessionnelPage() {
     await Promise.all([
       supabase
         .from("profiles")
-        .select("prenom, nom, telephone, role, created_at")
+        .select("prenom, nom, telephone, role, metier, created_at")
         .eq("id", user.id)
         .maybeSingle(),
       supabase
@@ -95,6 +96,15 @@ export default async function EspaceProfessionnelPage() {
     .slice(0, 2)
     .map((mot) => mot[0]?.toUpperCase())
     .join("");
+  const metier = monProfil?.metier;
+  const libelleMetier =
+    metier === "guide" ? "Guide touristique" : metier === "artisan" ? "Artisan" : metier === "hebergement" ? "Gérant d’hébergement" : "Professionnel";
+  const titreDemandes =
+    metier === "guide"
+      ? "Demandes de visites guidées"
+      : metier === "hebergement"
+        ? "Demandes de séjours"
+        : "Demandes reçues";
   const enAttente = dossiers.filter((dossier) => dossier.statut === "en_attente").length;
   const acceptees = dossiers.filter((dossier) => dossier.statut === "acceptee").length;
   const complements = dossiers.filter((dossier) => dossier.statut === "complement").length;
@@ -103,11 +113,11 @@ export default async function EspaceProfessionnelPage() {
     <EspaceConsole
       eyebrow="Espace professionnel"
       titre={`Bonjour ${prenom}`}
-      description={`${roles[role].label} · ${user.email} · Compte connecté`}
+      description={`${libelleMetier} · ${user.email} · Compte connecté`}
       fil="Espace professionnel"
       sections={[
-        { href: "#demandes", label: "Demandes reçues" },
-        { href: "#commandes", label: "Commandes reçues" },
+        { href: "#demandes", label: titreDemandes },
+        ...((metier === "artisan" || !metier) ? [{ href: "#commandes", label: "Commandes reçues" }] : []),
         { href: "#candidature", label: "Ma candidature" },
         { href: "#compte", label: "Mon compte" },
       ]}
@@ -176,19 +186,19 @@ export default async function EspaceProfessionnelPage() {
 
       <EspacePanel
         id="demandes"
-        titre="Demandes reçues"
+        titre={titreDemandes}
         sousTitre="Les demandes envoyées depuis vos fiches arrivent ici. Vous les acceptez ou les refusez."
       >
         <PrestataireDemandes />
       </EspacePanel>
 
-      <EspacePanel
+      {(metier === "artisan" || !metier) && <EspacePanel
         id="commandes"
         titre="Commandes artisanales reçues"
         sousTitre="Les commandes passées depuis vos produits arrivent ici : confirmez-les, refusez-les ou marquez-les livrées."
       >
         <PrestataireCommandes />
-      </EspacePanel>
+      </EspacePanel>}
 
       <EspacePanel
         id="candidature"
@@ -263,6 +273,7 @@ export default async function EspaceProfessionnelPage() {
             ["Nom", nomComplet],
             ["E-mail", user.email ?? "—"],
             ["Rôle", roles[role].label],
+            ["Métier", libelleMetier],
             ["Téléphone", monProfil?.telephone || "Non renseigné"],
             ["Compte créé le", dateLisible(monProfil?.created_at ?? user.created_at)],
           ].map(([label, valeur]) => (

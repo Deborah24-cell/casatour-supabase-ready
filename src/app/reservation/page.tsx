@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookingForm } from "@/components/booking-form";
 import { activites } from "@/lib/content";
-import { destinations } from "@/lib/data";
+import { destinations, professionnels } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Demande de réservation",
@@ -18,6 +18,9 @@ export default async function ReservationPage({
   const { offre = "" } = await searchParams;
   const activite = activites.find((a) => a.slug === offre);
   const destination = destinations.find((d) => d.slug === offre);
+  const guidePrincipal = activite
+    ? professionnels.find((professionnel) => professionnel.nom === activite.guide.split(" & ")[0])
+    : null;
 
   const cible = activite
     ? { nom: activite.nom, prix: activite.prix, unite: activite.unite, lieu: activite.lieu }
@@ -137,7 +140,7 @@ export default async function ReservationPage({
               prix={cible.prix}
               unite={cible.unite}
               offreSlug={activite?.slug ?? destination?.slug}
-              prestataireSlug={destination?.slug}
+              prestataireSlug={guidePrincipal?.slug ?? destination?.slug}
             />
           </div>
         </div>

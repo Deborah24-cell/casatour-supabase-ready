@@ -49,15 +49,22 @@ export function BookingForm({
       return;
     }
 
-    // La demande est rattachée au prestataire propriétaire de l'offre, s'il existe.
+    // La demande est rattachée au prestataire actif propriétaire de l'offre, s'il existe.
     let prestataireId: string | null = null;
     if (prestataireSlug) {
       const { data } = await supabase
         .from("prestataires")
         .select("id")
         .eq("slug", prestataireSlug)
+        .eq("statut", "actif")
         .maybeSingle();
       prestataireId = (data as { id: string } | null)?.id ?? null;
+      if (!prestataireId) {
+        setErreur(
+          "Cette offre n’est pas encore reliée à un professionnel actif. L’administration doit d’abord publier sa fiche.",
+        );
+        return;
+      }
     }
 
     const payload: Record<string, unknown> = {

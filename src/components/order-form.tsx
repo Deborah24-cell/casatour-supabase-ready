@@ -42,15 +42,23 @@ export function OrderForm({
       return;
     }
 
-    // La commande est rattachée à l'artisan propriétaire du produit, s'il existe.
+    // La commande est rattachée à l'artisan actif propriétaire du produit.
     let prestataireId: string | null = null;
     if (prestataireSlug) {
       const { data } = await supabase
         .from("prestataires")
         .select("id")
         .eq("slug", prestataireSlug)
+        .eq("metier", "artisan")
+        .eq("statut", "actif")
         .maybeSingle();
       prestataireId = (data as { id: string } | null)?.id ?? null;
+      if (!prestataireId) {
+        setErreur(
+          "Ce produit n’est pas encore relié à un artisan actif. L’administration doit d’abord publier sa fiche.",
+        );
+        return;
+      }
     }
 
     const payload: Record<string, unknown> = {
