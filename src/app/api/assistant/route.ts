@@ -88,11 +88,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ erreur: "requete" }, { status: 400 });
   }
 
-  const base = (process.env.OPENAI_BASE_URL ?? "https://freebuff.com/api/v1/paid").replace(
+  const base = (process.env.OPENAI_BASE_URL ?? "https://api.groq.com/openai/v1").replace(
     /\/+$/,
     "",
   );
-  const modele = process.env.OPENAI_MODEL?.trim() ?? "glm-4.5-flash";
+  const modele = process.env.OPENAI_MODEL?.trim() ?? "openai/gpt-oss-120b";
 
   try {
     const reponse = await fetch(`${base}/chat/completions`, {

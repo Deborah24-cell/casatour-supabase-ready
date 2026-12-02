@@ -33,7 +33,12 @@ Les cases non cochées indiquent le travail restant. Les vérifications en condi
 - [x] Une candidature acceptée promeut automatiquement un `voyageur` en `professionnel`.
 - [x] Les modérateurs n’ont aucun accès direct à `professional_applications` : la fonction `public.candidatures_moderation()` ne projette ni e-mail ni téléphone.
 - [x] Appliquer le schéma mis à jour au projet Supabase distant (migration `casatour_role_spaces`, projet `adtxphclkuyidzuppimp`).
-- [ ] Connecter les commandes, les offres, les messages, les avis et les paiements.
+- [x] Connecter les commandes artisanales à `product_orders`, avec suivi côté voyageur et professionnel.
+- [x] Connecter les messages liés aux réservations et commandes via la migration `0003`.
+- [x] Enregistrer les messages du centre d’aide et de la page contact via la migration `0006`.
+- [ ] Connecter les offres et les avis à un catalogue Supabase administrable.
+- [ ] Ajouter un prestataire de paiement réel après choix du fournisseur et configuration de ses clés côté serveur.
+- [ ] Remplacer les derniers blocs de démonstration : commissions, journal admin et certains indicateurs de revenus.
 
 ## Qualité et livraison
 - [x] `npm run lint` passe.
@@ -41,3 +46,6 @@ Les cases non cochées indiquent le travail restant. Les vérifications en condi
 - [x] `npm run build` passe.
 - [x] `.env.local` ignoré ; `.env.example` ne contient pas de valeurs réelles.
 - [x] Redirection ouverte de `/auth/callback` corrigée.
+- [x] Configuration par défaut de l’assistant alignée sur Groq et documentée.
+- [ ] Vérifier en conditions réelles les six scripts SQL sur un projet Supabase de test.
+- [ ] Vérifier `npm audit` après mise à jour non majeure des dépendances.

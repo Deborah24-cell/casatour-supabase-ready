@@ -12,7 +12,16 @@ npm run dev
 
 Renseignez `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` dans `.env.local` avec les valeurs de **Project Settings > API** dans Supabase. Ces deux variables sont publiques par conception (clé publishable), mais aucun fichier d’environnement ne doit être versionné.
 
-Exécutez ensuite `supabase/schema.sql` dans le SQL Editor Supabase. Si le schéma est déjà installé, réexécutez au minimum le bloc de fin « Sécurité — un utilisateur connecté ne peut pas s’attribuer un rôle supérieur » ainsi que les blocs « accès modérateur » (fonction `candidatures_moderation`) et « promotion professionnelle » pour activer les espaces par rôle.
+Exécutez ensuite les scripts SQL dans cet ordre, depuis **Supabase > SQL Editor** :
+
+1. `supabase/schema.sql` — tables de base, profils, réservations, candidatures, rôles et stockage ;
+2. `supabase/migrations/0002_interconnexion.sql` — prestataires, rattachement des demandes et notifications ;
+3. `supabase/migrations/0003_commandes_et_messages.sql` — commandes artisanales et messagerie ;
+4. `supabase/migrations/0004_newsletter.sql` — inscriptions à la newsletter ;
+5. `supabase/migrations/0005_durcissement_fonctions_trigger.sql` — renforcement des fonctions et triggers ;
+6. `supabase/migrations/0006_contact_messages.sql` — messages envoyés depuis le centre d’aide et la page contact.
+
+Chaque script est idempotent et peut être relancé. Pour un nouveau projet, il faut donc exécuter les six fichiers, pas seulement `schema.sql`.
 
 ## Authentification
 
@@ -97,4 +106,4 @@ Les publications du fil sont persistées dans `public.community_posts` et leurs 
 
 ## État du jalon
 
-L’authentification, les réservations, les candidatures professionnelles, la promotion automatique en professionnel et le traitement admin des réservations et candidatures sont connectés à Supabase lorsque le schéma est exécuté. Les commandes, les offres publiées, la messagerie, les revenus, les avis et les paiements restent des écrans de démonstration ; aucun paiement réel n’est traité.
+L’authentification, les réservations, les candidatures professionnelles, la promotion automatique en professionnel, les notifications, les commandes artisanales, la messagerie, les messages de contact et le traitement admin des réservations et candidatures sont connectés à Supabase lorsque les six scripts SQL sont exécutés. Les paiements, les commissions, le journal admin et certains blocs d’avis/revenus restent à finaliser ; aucun paiement réel n’est traité.
