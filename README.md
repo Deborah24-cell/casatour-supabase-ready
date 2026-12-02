@@ -19,9 +19,10 @@ Exécutez ensuite les scripts SQL dans cet ordre, depuis **Supabase > SQL Editor
 3. `supabase/migrations/0003_commandes_et_messages.sql` — commandes artisanales et messagerie ;
 4. `supabase/migrations/0004_newsletter.sql` — inscriptions à la newsletter ;
 5. `supabase/migrations/0005_durcissement_fonctions_trigger.sql` — renforcement des fonctions et triggers ;
-6. `supabase/migrations/0006_contact_messages.sql` — messages envoyés depuis le centre d’aide et la page contact.
+6. `supabase/migrations/0006_contact_messages.sql` — messages envoyés depuis le centre d’aide et la page contact ;
+7. `supabase/migrations/0007_pilotage_avis.sql` — commissions, journal d’activité et avis liés aux commandes/réservations.
 
-Chaque script est idempotent et peut être relancé. Pour un nouveau projet, il faut donc exécuter les six fichiers, pas seulement `schema.sql`.
+Chaque script est idempotent et peut être relancé. Pour un nouveau projet, il faut donc exécuter les sept fichiers, pas seulement `schema.sql`.
 
 ## Authentification
 
@@ -106,4 +107,4 @@ Les publications du fil sont persistées dans `public.community_posts` et leurs 
 
 ## État du jalon
 
-L’authentification, les réservations, les candidatures professionnelles, la promotion automatique en professionnel, les notifications, les commandes artisanales, la messagerie, les messages de contact et le traitement admin des réservations et candidatures sont connectés à Supabase lorsque les six scripts SQL sont exécutés. Les paiements, les commissions, le journal admin et certains blocs d’avis/revenus restent à finaliser ; aucun paiement réel n’est traité.
+L’authentification, les réservations, les candidatures professionnelles, la promotion automatique en professionnel, les notifications, les commandes artisanales, la messagerie, les messages de contact, les avis, les commissions et le journal admin sont connectés à Supabase lorsque les sept scripts SQL sont exécutés. Les paiements réels et les signalements de communauté restent à finaliser ; aucun paiement réel n’est traité.

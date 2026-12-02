@@ -13,6 +13,7 @@ import {
 } from "@/components/espace-console";
 import { MessagesFil } from "@/components/messages-fil";
 import { NotificationsList } from "@/components/notifications-list";
+import { ReviewForm } from "@/components/review-form";
 
 export const metadata: Metadata = {
   title: "Espace voyageur",
@@ -241,6 +242,7 @@ export default async function EspaceVoyageurPage() {
                   <th className="px-3 py-2.5 text-right font-semibold">Montant</th>
                   <th className="px-4 py-2.5 font-semibold">Statut</th>
                   <th className="px-4 py-2.5 font-semibold">Échange</th>
+                  <th className="px-4 py-2.5 font-semibold">Avis</th>
                 </tr>
               </thead>
               <tbody>
@@ -274,6 +276,11 @@ export default async function EspaceVoyageurPage() {
                       </td>
                       <td className="px-4 py-3 align-top">
                         <MessagesFil demandeId={ligne.id} titre={ligne.offre_nom} />
+                      </td>
+                      <td className="px-4 py-3 align-top">
+                        {(ligne.statut === "acceptee" || ligne.statut === "payee") && (
+                          <ReviewForm reservationId={ligne.id} titre={ligne.offre_nom} />
+                        )}
                       </td>
                     </tr>
                   );
@@ -323,6 +330,7 @@ export default async function EspaceVoyageurPage() {
                   <th className="px-3 py-2.5 text-right font-semibold">Montant</th>
                   <th className="px-3 py-2.5 font-semibold">Statut</th>
                   <th className="px-4 py-2.5 font-semibold">Échange</th>
+                  <th className="px-4 py-2.5 font-semibold">Avis</th>
                 </tr>
               </thead>
               <tbody>
@@ -352,6 +360,11 @@ export default async function EspaceVoyageurPage() {
                       </td>
                       <td className="px-4 py-3 align-top">
                         <MessagesFil commandeId={commande.id} titre={commande.produit_nom} />
+                      </td>
+                      <td className="px-4 py-3 align-top">
+                        {(commande.statut === "confirmee" || commande.statut === "livree") && (
+                          <ReviewForm orderId={commande.id} titre={commande.produit_nom} />
+                        )}
                       </td>
                     </tr>
                   );

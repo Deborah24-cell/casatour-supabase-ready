@@ -36,7 +36,11 @@ Les cases non cochées indiquent le travail restant. Les vérifications en condi
 - [x] Connecter les commandes artisanales à `product_orders`, avec suivi côté voyageur et professionnel.
 - [x] Connecter les messages liés aux réservations et commandes via la migration `0003`.
 - [x] Enregistrer les messages du centre d’aide et de la page contact via la migration `0006`.
-- [ ] Connecter les offres et les avis à un catalogue Supabase administrable.
+- [x] Connecter les avis aux réservations acceptées et aux commandes confirmées/livrées via `reviews`.
+- [x] Lire les commissions depuis `commission_settings` dans l’administration.
+- [x] Calculer la valeur confirmée à partir des réservations et commandes réelles.
+- [x] Enregistrer les modifications de réservations, candidatures et commandes dans `admin_activity`.
+- [ ] Connecter les offres à un catalogue Supabase administrable.
 - [ ] Ajouter un prestataire de paiement réel après choix du fournisseur et configuration de ses clés côté serveur.
 - [ ] Remplacer les derniers blocs de démonstration : commissions, journal admin et certains indicateurs de revenus.
 
@@ -47,5 +51,5 @@ Les cases non cochées indiquent le travail restant. Les vérifications en condi
 - [x] `.env.local` ignoré ; `.env.example` ne contient pas de valeurs réelles.
 - [x] Redirection ouverte de `/auth/callback` corrigée.
 - [x] Configuration par défaut de l’assistant alignée sur Groq et documentée.
-- [ ] Vérifier en conditions réelles les six scripts SQL sur un projet Supabase de test.
+- [ ] Vérifier en conditions réelles les sept scripts SQL sur un projet Supabase de test.
 - [ ] Vérifier `npm audit` après mise à jour non majeure des dépendances.

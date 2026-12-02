@@ -14,22 +14,6 @@ export const metadata: Metadata = {
     "Console d'administration CasaTour : réservations, candidatures professionnelles, modération et commissions.",
 };
 
-const commissions = [
-  { categorie: "Guides touristiques", taux: "12 %" },
-  { categorie: "Hébergements", taux: "10 %" },
-  { categorie: "Activités & circuits", taux: "15 %" },
-  { categorie: "Artisanat", taux: "8 %" },
-  { categorie: "Autres services", taux: "10 %" },
-];
-
-const journal = [
-  { heure: "09:41", action: "Validation refusée", detail: "PR-1183 · justificatif illisible", acteur: "mod.kone" },
-  { heure: "09:14", action: "Signalement créé", detail: "SG-342 · publication hors plateforme", acteur: "système" },
-  { heure: "08:57", action: "Commission modifiée", detail: "Artisanat · 8 % (entrée en vigueur 26/12)", acteur: "admin.principal" },
-  { heure: "08:32", action: "Session révoquée", detail: "Compte #482 · connexion inhabituelle", acteur: "système" },
-  { heure: "Hier", action: "Remboursement validé", detail: "CT-2390 · 45 000 FCFA", acteur: "admin.principal" },
-];
-
 const gravites = {
   Élevée: "bg-red-50 text-red-700",
   Moyenne: "bg-ocre-100 text-ocre",
@@ -76,7 +60,16 @@ export default async function AdminPage() {
 
   const debutJour = new Date();
   debutJour.setHours(0, 0, 0, 0);
-  const [candidaturesEnAttente, reservationsTotal, reservationsJour, reservationsEnAttente] =
+  const [
+    candidaturesEnAttente,
+    reservationsTotal,
+    reservationsJour,
+    reservationsEnAttente,
+    reservationsFinance,
+    commandesFinance,
+    commissionsDonnees,
+    journalDonnees,
+  ] =
     await Promise.all([
       supabase
         .from("professional_applications")
@@ -91,7 +84,35 @@ export default async function AdminPage() {
         .from("reservation_requests")
         .select("*", { count: "exact", head: true })
         .eq("statut", "en_attente"),
+      supabase
+        .from("reservation_requests")
+        .select("prix_unitaire, personnes, statut")
+        .in("statut", ["acceptee", "payee"]),
+      supabase
+        .from("product_orders")
+        .select("prix_unitaire, quantite, statut")
+        .in("statut", ["confirmee", "livree"]),
+      supabase
+        .from("commission_settings")
+        .select("id, categorie, taux, actif, updated_at")
+        .order("categorie"),
+      supabase
+        .from("admin_activity")
+        .select("id, action, detail, actor_id, created_at")
+        .order("created_at", { ascending: false })
+        .limit(8),
     ]);
+
+  const valeurReservations = (reservationsFinance.data ?? []).reduce(
+    (total, ligne) => total + Number(ligne.prix_unitaire ?? 0) * Number(ligne.personnes ?? 0),
+    0,
+  );
+  const valeurCommandes = (commandesFinance.data ?? []).reduce(
+    (total, ligne) => total + Number(ligne.prix_unitaire ?? 0) * Number(ligne.quantite ?? 0),
+    0,
+  );
+  const commissions = commissionsDonnees.data ?? [];
+  const journal = journalDonnees.data ?? [];
 
   const stats = [
     {
@@ -117,6 +138,12 @@ export default async function AdminPage() {
       valeur: reservationsEnAttente.count ?? "—",
       note: "À traiter",
       icone: "M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z",
+    },
+    {
+      label: "Valeur confirmée",
+      valeur: fcfa(valeurReservations + valeurCommandes),
+      note: "Réservations et commandes",
+      icone: "M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H7",
     },
   ];
 
@@ -346,25 +373,29 @@ export default async function AdminPage() {
                 <div className="flex items-center justify-between gap-2 border-b border-encre/10 px-4 py-3">
                   <h2 className="text-[0.8125rem] font-semibold text-encre">Journal d’activité</h2>
                   <span className="rounded bg-sable-100 px-2 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-encre/40">
-                    Démonstration
+                    Supabase
                   </span>
                 </div>
                 <ul className="divide-y divide-encre/8 px-4">
-                  {journal.map((entree) => (
-                    <li key={`${entree.heure}-${entree.detail}`} className="flex items-start gap-3 py-2.5 text-[0.6875rem]">
-                      <span className="w-10 shrink-0 pt-0.5 text-[0.625rem] text-encre/35">{entree.heure}</span>
+                  {journal.length === 0 ? (
+                    <li className="py-4 text-[0.6875rem] text-encre/45">Aucune action administrateur enregistrée pour le moment.</li>
+                  ) : journal.map((entree) => (
+                    <li key={entree.id} className="flex items-start gap-3 py-2.5 text-[0.6875rem]">
+                      <span className="w-10 shrink-0 pt-0.5 text-[0.625rem] text-encre/35">
+                        {new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" }).format(new Date(entree.created_at))}
+                      </span>
                       <div className="min-w-0 flex-1">
                         <p className="font-medium text-encre/75">{entree.action}</p>
                         <p className="mt-0.5 truncate text-encre/50">{entree.detail}</p>
                       </div>
                       <span className="shrink-0 rounded bg-sable-100 px-1.5 py-0.5 text-[0.5625rem] text-encre/45">
-                        {entree.acteur}
+                        {entree.actor_id ? entree.actor_id.slice(0, 8) : "système"}
                       </span>
                     </li>
                   ))}
                 </ul>
                 <p className="border-t border-encre/10 px-4 py-3 text-[0.625rem] leading-relaxed text-encre/40">
-                  La journalisation réelle des actions administratives sera activée avec la MFA.
+                  Les changements réalisés depuis les espaces administratifs sont enregistrés dans Supabase.
                 </p>
               </section>
             </div>
@@ -374,11 +405,11 @@ export default async function AdminPage() {
                 <div>
                   <h2 className="text-[0.8125rem] font-semibold text-encre">Commissions par catégorie</h2>
                   <p className="mt-0.5 text-[0.6875rem] text-encre/45">
-                    Taux indicatifs de démonstration, non contractuels.
+                    Taux actifs enregistrés dans Supabase.
                   </p>
                 </div>
                 <span className="rounded bg-sable-100 px-2 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-encre/40">
-                  Démonstration
+                  Supabase
                 </span>
               </div>
               <table className="w-full border-collapse text-left text-[0.75rem]">
@@ -392,28 +423,28 @@ export default async function AdminPage() {
                   {commissions.map((c) => (
                     <tr key={c.categorie} className="border-b border-encre/8 last:border-0">
                       <td className="px-4 py-2.5 text-encre/65">{c.categorie}</td>
-                      <td className="px-4 py-2.5 text-right font-semibold text-encre/80">{c.taux}</td>
+                      <td className="px-4 py-2.5 text-right font-semibold text-encre/80">{Number(c.taux).toLocaleString("fr-FR")} %</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-encre/10 px-4 py-3">
                 <p className="text-[0.625rem] text-encre/40">
-                  Exemple guide : {fcfa(50000)} → commission 12 %
+                  Exemple guide : {fcfa(50000)} → taux lu depuis Supabase
                 </p>
                 <button
                   type="button"
                   disabled
                   className="cursor-not-allowed rounded border border-encre/15 px-2.5 py-1.5 text-[0.6875rem] font-semibold text-encre/40"
                 >
-                  Modification à venir
+                  Modification depuis Supabase
                 </button>
               </div>
             </section>
 
             <p className="rounded border border-dashed border-encre/15 bg-surface/60 px-4 py-3 text-[0.625rem] leading-relaxed text-encre/45">
-              Réservations et candidatures sont lues et modifiées dans Supabase. Modération,
-              commissions et journal restent des données de démonstration jusqu’à leur connexion.
+              Réservations, candidatures, commissions, valeur confirmée et journal sont lus dans Supabase.
+              Les signalements de communauté et les paiements restent à connecter.
             </p>
           </div>
         </div>
