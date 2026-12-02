@@ -56,20 +56,20 @@ Les politiques RLS limitent chaque utilisateur à ses propres réservations, can
 
 L’assistant (`/assistant`) appelle une API compatible OpenAI depuis le serveur : la clé reste côté serveur et n’est jamais exposée au navigateur.
 
-1. Créez une clé dans **Freebuff > Compte > Developer API** (ou chez OpenAI).
+1. Créez une clé **Groq** sur [console.groq.com/keys](https://console.groq.com/keys) (palier gratuit).
 2. Renseignez `.env.local` :
 
 ```env
 OPENAI_API_KEY=votre-cle
-OPENAI_BASE_URL=https://freebuff.com/api/v1/paid
-OPENAI_MODEL=gpt-4o-mini
+OPENAI_BASE_URL=https://api.groq.com/openai/v1
+OPENAI_MODEL=openai/gpt-oss-120b
 ```
 
 3. Redémarrez le serveur (`npm run dev`).
 
-Freebuff est une option **payante** (crédits). Pour un essai sans frais, plusieurs fournisseurs compatibles OpenAI proposent un palier gratuit :
+Groq dispose d’un palier gratuit. Les modèles ouverts à votre compte varient : vérifiez la liste avec `GET {OPENAI_BASE_URL}/models`. D’autres fournisseurs compatibles OpenAI fonctionnent aussi :
 
-- **Groq** : clé sur [console.groq.com/keys](https://console.groq.com/keys), base `https://api.groq.com/openai/v1`, modèle `llama-3.3-70b-versatile` ;
+- **Groq** : clé sur [console.groq.com/keys](https://console.groq.com/keys), base `https://api.groq.com/openai/v1`, modèle `openai/gpt-oss-120b` (ou un autre modèle listé par votre compte) ;
 - **Google Gemini** : clé sur [aistudio.google.com/apikey](https://aistudio.google.com/apikey), base `https://generativelanguage.googleapis.com/v1beta/openai/`, modèle `gemini-2.5-flash` ;
 - **OpenRouter** : base `https://openrouter.ai/api/v1`, avec les modèles suffixés `:free` ;
 - **Ollama** en local : base `http://127.0.0.1:11434/v1`, clé factice `ollama`, aucun coût mais installation et ressources locales.

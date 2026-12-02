@@ -46,8 +46,9 @@ function autorise(ip: string) {
 }
 
 export async function POST(request: Request) {
-  const cle = process.env.OPENAI_API_KEY;
+  const cle = process.env.OPENAI_API_KEY?.trim();
   if (!cle) {
+    console.error("Assistant CasaTour : OPENAI_API_KEY absente ou vide dans .env.local");
     return NextResponse.json({ erreur: "configuration" }, { status: 503 });
   }
 
@@ -87,15 +88,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ erreur: "requete" }, { status: 400 });
   }
 
-  const base = (
-    process.env.OPENAI_BASE_URL ??
-    process.env.OPENAI_API_BASE ??
-    "https://api.openai.com/v1"
-  ).replace(
+  const base = (process.env.OPENAI_BASE_URL ?? "https://freebuff.com/api/v1/paid").replace(
     /\/+$/,
     "",
   );
-  const modele = process.env.OPENAI_MODEL ?? "gpt-4o-mini";
+  const modele = process.env.OPENAI_MODEL?.trim() ?? "glm-4.5-flash";
 
   try {
     const reponse = await fetch(`${base}/chat/completions`, {
@@ -114,8 +111,15 @@ export async function POST(request: Request) {
     });
 
     if (!reponse.ok) {
-      console.error("Assistant CasaTour : réponse amont", reponse.status);
-      return NextResponse.json({ erreur: "modele" }, { status: 502 });
+      const detail = (await reponse.text().catch(() => "")).slice(0, 300);
+      console.error(
+        "Assistant CasaTour : réponse amont",
+        reponse.status,
+        `${base} / ${modele}`,
+        detail.replace(/\s+/g, " "),
+      );
+      const refusee = reponse.status === 401 || reponse.status === 403;
+      return NextResponse.json({ erreur: refusee ? "cle" : "modele" }, { status: 502 });
     }
 
     const donnees = (await reponse.json()) as {
@@ -129,7 +133,10 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ texte }, { headers: { "Cache-Control": "no-store" } });
   } catch (erreur) {
-    console.error("Assistant CasaTour : erreur réseau", erreur instanceof Error ? erreur.message : "");
+    console.error(
+      "Assistant CasaTour : erreur réseau",
+      erreur instanceof Error ? erreur.message : "",
+    );
     return NextResponse.json({ erreur: "reseau" }, { status: 502 });
   }
 }

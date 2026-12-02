@@ -6,7 +6,8 @@ export type Message = { role: "user" | "assistant"; texte: string };
 
 const ERREURS = {
   configuration:
-    "L'assistant IA n'est pas encore activé sur cette installation. Ajoutez une clé OPENAI_API_KEY dans le fichier .env du projet, puis redémarrez le serveur.",
+    "L'assistant IA n'est pas encore activé sur cette installation. Ajoutez une clé OPENAI_API_KEY dans le fichier .env.local du projet, puis redémarrez le serveur.",
+  cle: "La clé API de l'assistant a été refusée (invalide, révoquée ou sans crédit). Vérifiez la clé OPENAI_API_KEY dans .env.local, puis redémarrez le serveur.",
   limite: "Trop de questions en peu de temps. Patientez quelques minutes avant de réessayer.",
   defaut: "Je n'arrive pas à joindre l'assistant pour le moment. Réessayez dans un instant.",
 };
@@ -51,7 +52,16 @@ export function useAssistant(accueil: string) {
           return;
         }
         if (!reponse.ok) {
-          setMessages((m) => [...m, { role: "assistant", texte: ERREURS.defaut }]);
+          let code = "";
+          try {
+            code = ((await reponse.json()) as { erreur?: string }).erreur ?? "";
+          } catch {
+            code = "";
+          }
+          setMessages((m) => [
+            ...m,
+            { role: "assistant", texte: code === "cle" ? ERREURS.cle : ERREURS.defaut },
+          ]);
           return;
         }
 
