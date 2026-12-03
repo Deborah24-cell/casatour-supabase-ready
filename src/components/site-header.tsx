@@ -225,6 +225,7 @@ export function SiteHeader() {
               <li key={lien.href} className="min-w-0 flex-1">
                 <Link
                   href={lien.href}
+                  onClick={lien.href === "/" ? undefined : versConnexion}
                   aria-current={estActif ? "page" : undefined}
                   className={`flex w-full min-w-0 flex-col items-center gap-1 px-0.5 py-2 text-[0.5625rem] font-semibold transition-colors ${
                     estActif ? "text-cuivre-400" : "text-sable/55 hover:text-white"
