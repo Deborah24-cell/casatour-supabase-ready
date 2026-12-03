@@ -28,7 +28,7 @@ export function AdminShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-sable text-encre">
+    <div className="min-h-screen bg-fond text-encre">
       <div className="flex min-h-screen">
         <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-encre/10 bg-surface lg:flex">
           <div className="flex items-center justify-between border-b border-encre/10 px-4 py-4">
@@ -55,7 +55,7 @@ export function AdminShell({
                 href={item.href}
                 className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[0.75rem] transition-colors ${
                   index === 0
-                    ? "bg-vert/5 font-semibold text-vert"
+                    ? "bg-marine/5 font-semibold text-vert"
                     : "font-medium text-encre/55 hover:bg-sable-100 hover:text-encre"
                 }`}
               >
@@ -89,7 +89,7 @@ export function AdminShell({
               Retour au site
             </Link>
             <div className="mt-1 flex items-center gap-2 rounded-md bg-sable-100 px-2 py-2">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-vert text-[0.625rem] font-semibold text-sable">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marine text-[0.625rem] font-semibold text-sable">
                 {initiales || "A"}
               </span>
               <div className="min-w-0 flex-1">
@@ -119,7 +119,7 @@ export function AdminShell({
                 Voir le site
               </Link>
               <div className="flex items-center gap-2 border-l border-encre/10 pl-2.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-vert text-[0.625rem] font-semibold text-sable lg:hidden">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-marine text-[0.625rem] font-semibold text-sable lg:hidden">
                   {initiales || "A"}
                 </span>
                 <LogoutButton
@@ -136,7 +136,7 @@ export function AdminShell({
                 href={item.href}
                 className={`shrink-0 rounded-md px-2.5 py-1.5 text-[0.6875rem] ${
                   index === 0
-                    ? "bg-vert/5 font-semibold text-vert"
+                    ? "bg-marine/5 font-semibold text-vert"
                     : "font-medium text-encre/55 hover:bg-sable-100"
                 }`}
               >

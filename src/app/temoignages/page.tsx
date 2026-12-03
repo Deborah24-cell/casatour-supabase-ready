@@ -110,7 +110,7 @@ export default function TemoignagesPage() {
       </section>
 
       <section className="container-x mt-14 mb-4">
-        <div className="rounded-3xl bg-vert px-6 py-10 text-sable sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
+        <div className="rounded-3xl bg-marine px-6 py-10 text-sable sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
           <div className="max-w-2xl">
             <p className="eyebrow eyebrow-light">Votre avis compte</p>
             <h2 className="mt-3 font-display text-3xl leading-tight">

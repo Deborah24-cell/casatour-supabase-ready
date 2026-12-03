@@ -123,7 +123,7 @@ export function MessagesFil({
                 <li
                   key={message.id}
                   className={`max-w-[85%] rounded-lg px-2.5 py-1.5 text-[0.6875rem] leading-relaxed ${
-                    message.de_moi ? "ml-auto bg-vert text-sable" : "bg-surface text-encre/75"
+                    message.de_moi ? "ml-auto bg-cuivre text-white" : "bg-surface text-encre/75"
                   }`}
                 >
                   <span className="block whitespace-pre-line">{message.contenu}</span>
@@ -158,7 +158,7 @@ export function MessagesFil({
               type="button"
               disabled={envoi || !texte.trim()}
               onClick={() => void envoyer()}
-              className="rounded-full bg-vert px-3 py-1.5 text-[0.625rem] font-semibold text-sable disabled:opacity-50"
+              className="rounded-full bg-cuivre px-3 py-1.5 text-[0.625rem] font-semibold text-white hover:bg-cuivre-600 disabled:opacity-50"
             >
               {envoi ? "Envoi…" : "Envoyer"}
             </button>

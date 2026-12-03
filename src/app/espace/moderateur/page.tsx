@@ -45,7 +45,7 @@ type Profil = {
 
 const statuts: Record<Statut, { label: string; classe: string }> = {
   en_attente: { label: "À examiner", classe: "bg-sauge text-vert-600" },
-  acceptee: { label: "Acceptée", classe: "bg-vert text-sable" },
+  acceptee: { label: "Acceptée", classe: "bg-marine text-sable" },
   refusee: { label: "Refusée", classe: "bg-encre/8 text-encre/50" },
   complement: { label: "Complément demandé", classe: "bg-ocre-100 text-ocre" },
 };
@@ -254,7 +254,7 @@ export default async function EspaceModerateurPage() {
                   key={droit}
                   className="flex items-start gap-2 text-[0.75rem] leading-relaxed text-encre/65"
                 >
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-vert-400" />
+                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cuivre" />
                   {permissions[droit].label}
                 </li>
               ))}

@@ -81,7 +81,7 @@ export function Pastille({
 }) {
   const tons = {
     sable: "bg-sable-100 text-vert",
-    vert: "bg-vert/10 text-vert",
+    vert: "bg-marine/10 text-vert",
     ocre: "bg-ocre-100 text-ocre",
     lagune: "bg-lagune/10 text-lagune",
   };

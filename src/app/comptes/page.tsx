@@ -47,7 +47,7 @@ function Coche({ className = "" }: { className?: string }) {
 export default function ComptesPage() {
   return (
     <>
-      <section className="bg-vert py-14 text-sable sm:py-16">
+      <section className="bg-marine py-14 text-sable sm:py-16">
         <div className="container-x">
           <nav aria-label="Fil d'Ariane" className="text-[0.6875rem] text-sable/50">
             <Link href="/communaute" className="hover:text-sable">
@@ -203,7 +203,7 @@ export default function ComptesPage() {
               des droits financiers ou de configuration globale.
             </p>
             <div className="mt-4 space-y-2">
-              <div className="flex items-center justify-between rounded-xl bg-vert px-3.5 py-2.5 text-sable">
+              <div className="flex items-center justify-between rounded-xl bg-marine px-3.5 py-2.5 text-sable">
                 <span className="text-[0.75rem] font-semibold">Administrateur principal</span>
                 <span className="text-[0.625rem] uppercase tracking-[0.1em] text-sable/60">
                   {permissionsPrincipal.length} droits

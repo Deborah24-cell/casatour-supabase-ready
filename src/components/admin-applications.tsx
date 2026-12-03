@@ -18,7 +18,7 @@ type Candidature = {
 
 const libelles: Record<Statut, { label: string; classe: string }> = {
   en_attente: { label: "À examiner", classe: "bg-sauge text-vert-600" },
-  acceptee: { label: "Acceptée", classe: "bg-vert text-sable" },
+  acceptee: { label: "Acceptée", classe: "bg-marine text-sable" },
   refusee: { label: "Refusée", classe: "bg-encre/8 text-encre/50" },
   complement: { label: "Complément demandé", classe: "bg-ocre-100 text-ocre" },
 };
@@ -148,7 +148,7 @@ export function AdminApplications() {
                       <button
                         type="button"
                         onClick={() => void changerStatut(candidature.id, "acceptee")}
-                        className="rounded bg-vert px-2.5 py-1.5 text-[0.625rem] font-semibold text-sable transition-colors hover:bg-vert-600"
+                        className="rounded bg-marine px-2.5 py-1.5 text-[0.625rem] font-semibold text-sable transition-colors hover:bg-marine-600"
                       >
                         Valider
                       </button>

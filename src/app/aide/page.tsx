@@ -33,7 +33,7 @@ export default async function AidePage({
 
   return (
     <>
-      <section className="bg-vert py-14 text-sable sm:py-16">
+      <section className="bg-marine py-14 text-sable sm:py-16">
         <div className="container-x">
           <nav aria-label="Fil d'Ariane" className="text-[0.6875rem] text-sable/50">
             <Link href="/" className="hover:text-sable">
@@ -73,7 +73,7 @@ export default async function AidePage({
               href="/aide"
               className={`rounded-full border px-3.5 py-1.5 text-[0.75rem] font-semibold transition ${
                 !cat
-                  ? "border-vert bg-vert text-sable"
+                  ? "border-vert bg-marine text-sable"
                   : "border-encre/12 text-encre/60 hover:border-vert/40 hover:text-vert"
               }`}
             >
@@ -85,7 +85,7 @@ export default async function AidePage({
                 href={`/aide?cat=${encodeURIComponent(section.categorie)}`}
                 className={`rounded-full border px-3.5 py-1.5 text-[0.75rem] font-semibold transition ${
                   cat === section.categorie
-                    ? "border-vert bg-vert text-sable"
+                    ? "border-vert bg-marine text-sable"
                     : "border-encre/12 text-encre/60 hover:border-vert/40 hover:text-vert"
                 }`}
               >

@@ -51,7 +51,7 @@ type Profil = {
 
 const statuts: Record<Statut, { label: string; classe: string }> = {
   en_attente: { label: "En attente", classe: "bg-ocre-100 text-ocre" },
-  acceptee: { label: "Acceptée", classe: "bg-vert text-sable" },
+  acceptee: { label: "Acceptée", classe: "bg-marine text-sable" },
   refusee: { label: "Refusée", classe: "bg-encre/8 text-encre/50" },
   complement: { label: "Complément demandé", classe: "bg-sauge text-vert-600" },
 };
@@ -253,7 +253,7 @@ export default async function EspaceProfessionnelPage() {
                   <p className="text-[0.8125rem] font-semibold text-vert">
                     {statutsPro[statut].label}
                   </p>
-                  <EspaceBadge label="Validé" classe="bg-vert text-sable" />
+                  <EspaceBadge label="Validé" classe="bg-marine text-sable" />
                 </div>
                 <p className="mt-1 text-[0.625rem] leading-relaxed text-encre/50">
                   {statutsPro[statut].resume}

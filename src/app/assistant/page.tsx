@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AssistantPage() {
   return (
     <>
-      <section className="bg-vert py-14 text-sable sm:py-16">
+      <section className="bg-marine py-14 text-sable sm:py-16">
         <div className="container-x">
           <nav aria-label="Fil d'Ariane" className="text-[0.6875rem] text-sable/50">
             <Link href="/" className="hover:text-sable">
@@ -128,7 +128,7 @@ export default function AssistantPage() {
                 <span
                   key={langue}
                   className={`flex h-9 w-9 items-center justify-center rounded-full ${
-                    index === 0 ? "bg-vert text-sable" : "bg-sable-100 text-encre/50"
+                    index === 0 ? "bg-marine text-sable" : "bg-sable-100 text-encre/50"
                   }`}
                 >
                   {langue}

@@ -34,7 +34,7 @@ export default async function GuidesPage({
 
   return (
     <>
-      <section className="bg-vert py-14 text-sable sm:py-16">
+      <section className="bg-marine py-14 text-sable sm:py-16">
         <div className="container-x">
           <nav aria-label="Fil d'Ariane" className="text-[0.6875rem] text-sable/50">
             <Link href="/" className="hover:text-sable">
@@ -64,7 +64,7 @@ export default async function GuidesPage({
               href={onglet.key ? `/guides?type=${onglet.key}` : "/guides"}
               className={`rounded-full border px-3.5 py-1.5 text-[0.75rem] font-semibold transition ${
                 type === onglet.key
-                  ? "border-vert bg-vert text-sable"
+                  ? "border-vert bg-marine text-sable"
                   : "border-encre/12 text-encre/60 hover:border-vert/40 hover:text-vert"
               }`}
             >

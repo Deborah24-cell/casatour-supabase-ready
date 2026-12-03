@@ -52,7 +52,7 @@ export function EspaceConsole({
                     href={section.href}
                     className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-2.5 py-2 text-[0.75rem] transition-colors ${
                       index === 0
-                        ? "bg-vert/5 font-semibold text-vert"
+                        ? "bg-marine/5 font-semibold text-vert"
                         : "font-medium text-encre/55 hover:bg-sable-100 hover:text-encre"
                     }`}
                   >
@@ -70,7 +70,7 @@ export function EspaceConsole({
 
             <div className="rounded-2xl border border-encre/10 bg-surface p-3.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-vert text-[0.6875rem] font-semibold text-sable">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-marine text-[0.6875rem] font-semibold text-sable">
                   {initiales || "C"}
                 </span>
                 <div className="min-w-0">
@@ -85,7 +85,7 @@ export function EspaceConsole({
           </aside>
 
           <div className="min-w-0 space-y-4">
-            <header className="rounded-2xl bg-vert px-5 py-5 text-sable">
+            <header className="rounded-2xl bg-marine px-5 py-5 text-sable">
               <nav aria-label="Fil d’Ariane" className="text-[0.625rem] text-sable/45">
                 <Link href="/" className="transition-colors hover:text-sable">
                   Accueil

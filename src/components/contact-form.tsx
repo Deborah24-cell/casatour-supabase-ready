@@ -80,7 +80,7 @@ export function ContactForm({ sujetDefaut = "" }: { sujetDefaut?: string }) {
         <textarea name="message" id="contact-message" required maxLength={4000} rows={4} className="field resize-none" placeholder="Décrivez votre demande, avec si possible la référence concernée (CT-…, SG-…)." />
       </div>
       <label className="flex items-start gap-2 text-[0.6875rem] leading-relaxed text-encre/50">
-        <input name="consentement" type="checkbox" required className="mt-0.5 accent-vert" />
+        <input name="consentement" type="checkbox" required className="mt-0.5 accent-cuivre" />
         <span>J&apos;accepte que mes données soient utilisées pour traiter cette demande.</span>
       </label>
       {erreur && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-[0.6875rem] text-red-700">{erreur}</p>}

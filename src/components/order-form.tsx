@@ -123,7 +123,7 @@ export function OrderForm({
           disabled={stock === 0}
           className={`rounded-xl border px-3 py-2.5 text-left text-[0.75rem] transition disabled:opacity-40 ${
             mode === "immediate"
-              ? "border-vert bg-vert/5 font-semibold text-vert"
+              ? "border-vert bg-marine/5 font-semibold text-vert"
               : "border-encre/12 text-encre/60"
           }`}
         >
@@ -137,7 +137,7 @@ export function OrderForm({
           onClick={() => setMode("demande")}
           className={`rounded-xl border px-3 py-2.5 text-left text-[0.75rem] transition ${
             mode === "demande"
-              ? "border-vert bg-vert/5 font-semibold text-vert"
+              ? "border-vert bg-marine/5 font-semibold text-vert"
               : "border-encre/12 text-encre/60"
           }`}
         >

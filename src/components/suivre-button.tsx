@@ -51,8 +51,8 @@ export function SuivreButton({
         suivi
           ? "border border-encre/12 bg-surface text-encre/50 hover:border-red-200 hover:text-red-600"
           : variante === "plein"
-            ? "bg-vert text-sable hover:bg-vert-600"
-            : "border border-vert/25 text-vert hover:bg-vert hover:text-sable"
+            ? "bg-cuivre text-white hover:bg-cuivre-600"
+            : "border border-vert/25 text-vert hover:bg-marine hover:text-sable"
       }`}
     >
       {suivi ? "Suivi" : "Suivre"}

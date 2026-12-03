@@ -38,7 +38,7 @@ export function DestinationsList({
 
   return (
     <>
-      <section className="bg-vert py-14 text-sable sm:py-16">
+      <section className="bg-marine py-14 text-sable sm:py-16">
         <div className="container-x">
           <nav aria-label="Fil d'Ariane" className="text-[0.6875rem] text-sable/50">
             <Link href="/" className="hover:text-sable">
@@ -70,7 +70,7 @@ export function DestinationsList({
             href="/destinations"
             className={`rounded-full border px-3.5 py-1.5 text-[0.75rem] font-semibold transition ${
               !cat
-                ? "border-vert bg-vert text-sable"
+                ? "border-vert bg-marine text-sable"
                 : "border-encre/12 text-encre/60 hover:border-vert/40 hover:text-vert"
             }`}
           >
@@ -82,7 +82,7 @@ export function DestinationsList({
               href={`/destinations?cat=${encodeURIComponent(categorie)}`}
               className={`rounded-full border px-3.5 py-1.5 text-[0.75rem] font-semibold transition ${
                 cat === categorie
-                  ? "border-vert bg-vert text-sable"
+                  ? "border-vert bg-marine text-sable"
                   : "border-encre/12 text-encre/60 hover:border-vert/40 hover:text-vert"
               }`}
             >
@@ -99,7 +99,7 @@ export function DestinationsList({
             href="/destinations"
             className={`rounded-full border px-3 py-1 text-[0.7rem] font-semibold transition ${
               !zone
-                ? "border-vert bg-vert text-sable"
+                ? "border-vert bg-marine text-sable"
                 : "border-encre/12 text-encre/60 hover:border-vert/40 hover:text-vert"
             }`}
           >
@@ -111,7 +111,7 @@ export function DestinationsList({
               href={`/destinations?zone=${z.code}`}
               className={`rounded-full border px-3 py-1 text-[0.7rem] font-semibold transition ${
                 zone === z.code
-                  ? "border-vert bg-vert text-sable"
+                  ? "border-vert bg-marine text-sable"
                   : "border-encre/12 text-encre/60 hover:border-vert/40 hover:text-vert"
               }`}
             >

@@ -15,7 +15,7 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
             key={video.id}
             type="button"
             onClick={() => setOuvert(video)}
-            className="group overflow-hidden rounded-2xl bg-surface text-left ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10"
+            className="group overflow-hidden rounded-2xl bg-surface text-left ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-marine/10"
           >
             <div className="relative aspect-video overflow-hidden">
               <Image
@@ -25,14 +25,14 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover transition duration-700 group-hover:scale-105"
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-vert/60 via-transparent to-transparent" />
-              <span className="absolute left-3 top-3 rounded-full bg-sable/95 px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-vert">
+              <span className="absolute inset-0 bg-gradient-to-t from-marine/60 via-transparent to-transparent" />
+              <span className="absolute left-3 top-3 rounded-full bg-ivoire/95 px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-marine">
                 {video.categorie}
               </span>
-              <span className="absolute bottom-3 right-3 rounded-full bg-vert/85 px-2 py-0.5 text-[0.6875rem] font-semibold text-sable">
+              <span className="absolute bottom-3 right-3 rounded-full bg-marine/85 px-2 py-0.5 text-[0.6875rem] font-semibold text-sable">
                 {video.duree}
               </span>
-              <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-sable/90 text-vert shadow-lg transition group-hover:scale-110 group-hover:bg-sable">
+              <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ivoire/90 text-marine shadow-lg transition group-hover:scale-110 group-hover:bg-ivoire">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M8 5.5v13l11-6.5-11-6.5z" />
                 </svg>
@@ -56,14 +56,14 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
 
       {ouvert && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-vert-700/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-marine-700/70 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={ouvert.titre}
           onClick={() => setOuvert(null)}
         >
           <div
-            className="w-full max-w-2xl overflow-hidden rounded-2xl bg-sable shadow-2xl"
+            className="w-full max-w-2xl overflow-hidden rounded-2xl bg-surface shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative aspect-video">
@@ -74,7 +74,7 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
                 sizes="(max-width: 768px) 100vw, 672px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-vert/60 px-6 text-center text-sable">
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-marine/60 px-6 text-center text-sable">
                 <svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.2" opacity=".6" />
                   <path d="M9.5 7.5l8 4.5-8 4.5v-9z" fill="currentColor" />

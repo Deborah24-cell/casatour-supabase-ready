@@ -29,7 +29,7 @@ const statuts: Record<Statut, { label: string; classe: string }> = {
   acceptee: { label: "Acceptée", classe: "bg-sauge text-vert-600" },
   refusee: { label: "Refusée", classe: "bg-encre/8 text-encre/50" },
   annulee: { label: "Annulée", classe: "bg-red-50 text-red-700" },
-  payee: { label: "Payée", classe: "bg-vert text-sable" },
+  payee: { label: "Payée", classe: "bg-marine text-sable" },
 };
 
 function dateLisible(valeur: string | null | undefined) {
@@ -232,7 +232,7 @@ export function PrestataireDemandes() {
                               setAction({ id: demande.id, statut: "acceptee" });
                               setReponse("");
                             }}
-                            className="rounded-full bg-vert px-2.5 py-1 text-[0.625rem] font-semibold text-sable transition hover:bg-vert-600"
+                            className="rounded-full bg-marine px-2.5 py-1 text-[0.625rem] font-semibold text-sable transition hover:bg-marine-600"
                           >
                             Accepter
                           </button>
@@ -272,7 +272,7 @@ export function PrestataireDemandes() {
                               type="button"
                               disabled={envoi}
                               onClick={() => void confirmer()}
-                              className="rounded-full bg-vert px-2.5 py-1 text-[0.625rem] font-semibold text-sable disabled:opacity-50"
+                              className="rounded-full bg-marine px-2.5 py-1 text-[0.625rem] font-semibold text-sable disabled:opacity-50"
                             >
                               {envoi ? "Envoi…" : "Confirmer"}
                             </button>

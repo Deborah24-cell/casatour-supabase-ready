@@ -106,7 +106,7 @@ function Commentaires({
         <ul className="space-y-3">
           {(post.fil ?? []).map((commentaire) => (
             <li key={commentaire.id} className="flex items-start gap-2.5">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-vert/10 text-[0.5625rem] font-semibold text-vert">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marine/10 text-[0.5625rem] font-semibold text-vert">
                 {commentaire.initiales}
               </span>
               <div className="min-w-0 flex-1 rounded-lg border border-encre/8 bg-surface px-3 py-2">
@@ -204,13 +204,13 @@ function PostCard({ post, onChange }: { post: PostLocal; onChange: (p: PostLocal
         {profilAuteur ? (
           <Link
             href={`/communaute/${profilAuteur.slug}`}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-vert/10 text-[0.75rem] font-semibold text-vert transition hover:bg-vert hover:text-sable"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-marine/10 text-[0.75rem] font-semibold text-vert transition hover:bg-marine hover:text-sable"
             aria-label={`Profil de ${post.auteur}`}
           >
             {post.initiales || initialesDe(post.auteur)}
           </Link>
         ) : (
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-vert/10 text-[0.75rem] font-semibold text-vert">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-marine/10 text-[0.75rem] font-semibold text-vert">
             {post.initiales || initialesDe(post.auteur)}
           </span>
         )}
@@ -301,7 +301,7 @@ function PostCard({ post, onChange }: { post: PostLocal; onChange: (p: PostLocal
               ))}
             </div>
           )}
-          <span className="absolute bottom-2.5 left-2.5 rounded bg-vert/80 px-2 py-1 text-[0.625rem] font-medium text-sable backdrop-blur">
+          <span className="absolute bottom-2.5 left-2.5 rounded bg-marine/80 px-2 py-1 text-[0.625rem] font-medium text-sable backdrop-blur">
             {post.lieu}
           </span>
         </div>
@@ -607,7 +607,7 @@ export function Feed({ publications }: { publications: Publication[] }) {
       if (videoFichier && video) {
         const extension = videoFichier.name.split(".").pop()?.replace(/[^a-zA-Z0-9]/g, "") || "mp4";
         const chemin = `${user.id}/${crypto.randomUUID()}.${extension}`;
-        const { error } = await supabase.storage.from("communaute").upload(chemin, blob, {
+        const { error } = await supabase.storage.from("communaute").upload(chemin, videoFichier, {
           contentType: videoFichier.type || "video/mp4",
           upsert: false,
         });
@@ -720,7 +720,7 @@ export function Feed({ publications }: { publications: Publication[] }) {
                       type="button"
                       onClick={() => retirerPhoto(index)}
                       aria-label={`Retirer la photo ${index + 1}`}
-                      className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-vert/85 text-[0.75rem] leading-none text-sable transition hover:bg-vert"
+                      className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-marine/85 text-[0.75rem] leading-none text-sable transition hover:bg-marine"
                     >
                       ×
                     </button>
@@ -733,7 +733,7 @@ export function Feed({ publications }: { publications: Publication[] }) {
                       type="button"
                       onClick={retirerVideo}
                       aria-label="Retirer la vidéo"
-                      className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-vert/85 text-[0.75rem] leading-none text-sable transition hover:bg-vert"
+                      className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-marine/85 text-[0.75rem] leading-none text-sable transition hover:bg-marine"
                     >
                       ×
                     </button>

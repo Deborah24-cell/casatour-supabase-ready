@@ -62,7 +62,7 @@ export function NewsletterForm() {
             }
           }}
           placeholder="votre@email.sn"
-          className="min-w-0 flex-1 rounded-lg border border-sable/25 bg-vert-600/40 px-3 py-2 text-[0.75rem] text-sable placeholder:text-sable/40 focus:border-ocre-400 focus:outline-none"
+          className="min-w-0 flex-1 rounded-lg border border-sable/25 bg-marine-600/40 px-3 py-2 text-[0.75rem] text-sable placeholder:text-sable/40 focus:border-ocre-400 focus:outline-none"
         />
         <button
           type="submit"

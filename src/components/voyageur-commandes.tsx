@@ -22,7 +22,7 @@ const statutsCommande: Record<StatutCommande, { label: string; classe: string }>
   confirmee: { label: "Confirmée", classe: "bg-sauge text-vert-600" },
   refusee: { label: "Refusée", classe: "bg-encre/8 text-encre/50" },
   annulee: { label: "Annulée", classe: "bg-red-50 text-red-700" },
-  livree: { label: "Livrée", classe: "bg-vert text-sable" },
+  livree: { label: "Livrée", classe: "bg-marine text-sable" },
 };
 
 export function VoyageurCommandes({ commandes }: { commandes: Commande[] }) {

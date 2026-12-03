@@ -35,7 +35,7 @@ export default async function ReservationPage({
 
   return (
     <>
-      <section className="bg-vert py-12 text-sable">
+      <section className="bg-marine py-12 text-sable">
         <div className="container-x">
           <nav aria-label="Fil d'Ariane" className="text-[0.6875rem] text-sable/50">
             <Link href="/" className="hover:text-sable">

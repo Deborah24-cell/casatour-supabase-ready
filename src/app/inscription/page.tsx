@@ -21,7 +21,7 @@ export default function InscriptionPage() {
             sizes="50vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-vert-700/90 via-vert/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-marine-700/90 via-marine/40 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-8 text-sable">
             <p className="text-[0.625rem] font-bold uppercase tracking-[0.22em] text-ocre-400">
               Rejoindre CasaTour

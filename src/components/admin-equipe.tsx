@@ -41,7 +41,7 @@ export function AdminEquipe({
 
       <div className="grid gap-3 p-4 lg:grid-cols-[1.1fr_1fr]">
         <div className="space-y-2">
-          <div className="rounded-lg bg-vert px-3.5 py-3 text-sable">
+          <div className="rounded-lg bg-marine px-3.5 py-3 text-sable">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-[0.75rem] font-semibold">{nomAdmin}</p>

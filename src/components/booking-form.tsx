@@ -206,7 +206,7 @@ export function BookingForm({
         <p className="mt-1 text-encre/40">Aucun montant n’est débité à l’envoi de la demande.</p>
       </div>
       <label className="flex items-start gap-2 text-[0.6875rem] leading-relaxed text-encre/55">
-        <input type="checkbox" required className="mt-0.5 accent-vert" />
+        <input type="checkbox" required className="mt-0.5 accent-cuivre" />
         <span>J’accepte les conditions d’annulation de l’offre.</span>
       </label>
       {erreur && (

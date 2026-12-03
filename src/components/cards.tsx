@@ -12,12 +12,12 @@ export function ProfessionalCard({
   featured?: boolean;
 }) {
   const accents = {
-    vert: "bg-vert text-sable",
+    vert: "bg-marine text-sable",
     ocre: "bg-ocre text-white",
     lagune: "bg-lagune text-white",
   };
   return (
-    <article className={`group flex flex-col overflow-hidden bg-surface ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10 ${featured ? "rounded-3xl shadow-sm" : "rounded-2xl"}`}>
+    <article className={`group flex flex-col overflow-hidden bg-surface ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-marine/10 ${featured ? "rounded-3xl shadow-sm" : "rounded-2xl"}`}>
       <div className={`relative overflow-hidden bg-sable-100 ${featured ? "aspect-[4/3]" : "aspect-[16/9]"}`}>
         {pro.image ? (
           <Image
@@ -36,7 +36,7 @@ export function ProfessionalCard({
             </span>
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-sable/95 px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-vert">
+        <span className="absolute left-3 top-3 rounded-full bg-ivoire/95 px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-marine">
           {pro.metier}
         </span>
       </div>
@@ -78,7 +78,7 @@ export function ProfessionalCard({
         </div>
         <Link
           href={`/guides/${pro.slug}`}
-          className="mt-4 inline-flex items-center justify-center rounded-full border border-vert/20 px-4 py-2 text-[0.75rem] font-semibold text-vert transition group-hover:border-vert group-hover:bg-vert group-hover:text-sable"
+          className="mt-4 inline-flex items-center justify-center rounded-full border border-vert/20 px-4 py-2 text-[0.75rem] font-semibold text-vert transition group-hover:border-vert group-hover:bg-marine group-hover:text-sable"
         >
           Voir la fiche
         </Link>
@@ -89,7 +89,7 @@ export function ProfessionalCard({
 
 export function ActiviteCard({ activite }: { activite: Activite }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10">
+    <article className="group flex flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-marine/10">
       <Link href={`/guides?type=activite#${activite.slug}`} className="relative block aspect-[4/3] overflow-hidden">
         <Image
           src={activite.image}
@@ -98,10 +98,10 @@ export function ActiviteCard({ activite }: { activite: Activite }) {
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover transition duration-700 group-hover:scale-105"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-vert/85 px-2.5 py-1 text-[0.625rem] font-semibold text-sable backdrop-blur">
+        <span className="absolute left-3 top-3 rounded-full bg-marine/85 px-2.5 py-1 text-[0.625rem] font-semibold text-sable backdrop-blur">
           {activite.categorie}
         </span>
-        <span className="absolute bottom-3 right-3 rounded-full bg-sable/95 px-2.5 py-1 text-[0.6875rem] font-semibold text-vert">
+        <span className="absolute bottom-3 right-3 rounded-full bg-ivoire/95 px-2.5 py-1 text-[0.6875rem] font-semibold text-marine">
           {activite.duree}
         </span>
       </Link>
@@ -171,7 +171,7 @@ export function ProductCard({
   return (
     <Link
       href={`/boutique/${produit.slug}`}
-      className={`group flex flex-col overflow-hidden bg-surface ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10 ${featured ? "rounded-3xl shadow-sm" : "rounded-2xl"}`}
+      className={`group flex flex-col overflow-hidden bg-surface ring-1 ring-encre/8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-marine/10 ${featured ? "rounded-3xl shadow-sm" : "rounded-2xl"}`}
     >
       <div className={`relative overflow-hidden ${featured ? "aspect-[5/4]" : "aspect-square"}`}>
         <Image
@@ -181,7 +181,7 @@ export function ProductCard({
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover transition duration-700 group-hover:scale-105"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-sable/95 px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-vert">
+        <span className="absolute left-3 top-3 rounded-full bg-ivoire/95 px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-marine">
           {produit.categorie}
         </span>
       </div>

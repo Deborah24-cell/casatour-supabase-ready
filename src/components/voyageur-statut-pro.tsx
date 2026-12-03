@@ -17,7 +17,7 @@ export type Dossier = {
 
 const statutsDossier: Record<Dossier["statut"], { label: string; classe: string }> = {
   en_attente: { label: "En attente", classe: "bg-ocre-100 text-ocre" },
-  acceptee: { label: "Accepté", classe: "bg-vert text-sable" },
+  acceptee: { label: "Accepté", classe: "bg-marine text-sable" },
   refusee: { label: "Refusé", classe: "bg-encre/8 text-encre/50" },
   complement: { label: "Complément demandé", classe: "bg-sauge text-vert-600" },
 };

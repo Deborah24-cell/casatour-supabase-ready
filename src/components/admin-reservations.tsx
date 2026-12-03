@@ -23,7 +23,7 @@ const libelles: Record<Statut, { label: string; classe: string }> = {
   acceptee: { label: "Acceptée", classe: "bg-sauge text-vert-600" },
   refusee: { label: "Refusée", classe: "bg-encre/8 text-encre/50" },
   annulee: { label: "Annulée", classe: "bg-red-50 text-red-700" },
-  payee: { label: "Payée", classe: "bg-vert text-sable" },
+  payee: { label: "Payée", classe: "bg-marine text-sable" },
 };
 
 export function AdminReservations() {

@@ -35,7 +35,7 @@ export function AssistantWidget() {
       <button
         type="button"
         onClick={() => setOuvert((v) => !v)}
-        className={`fixed right-5 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] flex items-center gap-2 rounded-full lg:bottom-5 bg-vert px-4 py-3 text-sm font-semibold text-sable shadow-lg shadow-vert/25 transition hover:bg-vert-600 ${
+        className={`fixed right-5 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] flex items-center gap-2 rounded-full lg:bottom-5 bg-cuivre px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-cuivre/25 transition hover:bg-cuivre-600 ${
           pathname === "/" ? "z-30" : "z-50"
         }`}
         aria-expanded={ouvert}
@@ -58,9 +58,9 @@ export function AssistantWidget() {
       {ouvert && (
         <div
           id="assistant-panel"
-          className="fixed right-4 z-50 flex bottom-[calc(8.75rem+env(safe-area-inset-bottom))] lg:bottom-20 h-[min(30rem,75vh)] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-encre/10 bg-sable shadow-2xl"
+          className="fixed right-4 z-50 flex bottom-[calc(8.75rem+env(safe-area-inset-bottom))] lg:bottom-20 h-[min(30rem,75vh)] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-encre/10 bg-surface shadow-2xl"
         >
-          <div className="flex items-start justify-between gap-3 border-b border-encre/10 bg-vert px-4 py-3.5 text-sable">
+          <div className="flex items-start justify-between gap-3 border-b border-encre/10 bg-marine px-4 py-3.5 text-sable">
             <div>
               <p className="font-display text-base leading-none">{t("Assistant CasaTour")}</p>
               <p className="mt-1.5 text-[0.6875rem] text-sable/60">{t("Assistant IA")}</p>
@@ -80,7 +80,7 @@ export function AssistantWidget() {
                 key={index}
                 className={
                   message.role === "user"
-                    ? "ml-6 whitespace-pre-wrap rounded-2xl rounded-br-sm bg-vert px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-sable"
+                    ? "ml-6 whitespace-pre-wrap rounded-2xl rounded-br-sm bg-marine px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-sable"
                     : "mr-4 whitespace-pre-wrap rounded-2xl rounded-bl-sm bg-surface px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-encre/85 ring-1 ring-encre/8"
                 }
               >
@@ -92,7 +92,7 @@ export function AssistantWidget() {
                 {[0, 1, 2].map((i) => (
                   <span
                     key={i}
-                    className="h-1.5 w-1.5 animate-bounce rounded-full bg-vert/40"
+                    className="h-1.5 w-1.5 animate-bounce rounded-full bg-marine/40"
                     style={{ animationDelay: `${i * 120}ms` }}
                   />
                 ))}

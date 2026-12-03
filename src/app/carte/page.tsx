@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function CartePage() {
   return (
     <>
-      <section className="bg-vert py-14 text-sable sm:py-16">
+      <section className="bg-marine py-14 text-sable sm:py-16">
         <div className="container-x">
           <nav aria-label="Fil d'Ariane" className="text-[0.6875rem] text-sable/50">
             <Link href="/" className="hover:text-sable">
@@ -38,7 +38,7 @@ export default function CartePage() {
                 ["6", "pro. vérifiés"],
                 ["4", "langues"],
               ].map(([valeur, label]) => (
-                <div key={String(label)} className="rounded-xl bg-sable/90 px-2 py-3">
+                <div key={String(label)} className="rounded-xl bg-surface/95 px-2 py-3">
                   <p className="font-display text-lg">{valeur}</p>
                   <p className="mt-0.5 text-[0.5625rem] uppercase tracking-wider text-encre/45">
                     {label}

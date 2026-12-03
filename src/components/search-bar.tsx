@@ -30,7 +30,7 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
           {t("Votre prochain départ commence ici")}
         </p>
       )}
-      <label className="flex min-w-0 items-center gap-3 rounded-xl bg-sable/65 px-3 py-2.5 transition-colors focus-within:bg-sable sm:px-4">
+      <label className="flex min-w-0 items-center gap-3 rounded-xl bg-surface/95 px-3 py-2.5 transition-colors focus-within:bg-surface sm:px-4">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sauge text-vert">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.7" />
@@ -53,7 +53,7 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
         </span>
       </label>
 
-      <label className="flex min-w-0 items-center gap-3 rounded-xl bg-sable/65 px-3 py-2.5 transition-colors focus-within:bg-sable sm:px-4">
+      <label className="flex min-w-0 items-center gap-3 rounded-xl bg-surface/95 px-3 py-2.5 transition-colors focus-within:bg-surface sm:px-4">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ocre-100 text-ocre">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
@@ -85,7 +85,7 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
       </label>
 
       {!compact && (
-        <label className="flex min-w-0 items-center gap-3 rounded-xl bg-sable/65 px-3 py-2.5 transition-colors focus-within:bg-sable sm:px-4">
+        <label className="flex min-w-0 items-center gap-3 rounded-xl bg-surface/95 px-3 py-2.5 transition-colors focus-within:bg-surface sm:px-4">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sauge text-vert">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <rect x="3.5" y="5" width="17" height="15" rx="2.5" stroke="currentColor" strokeWidth="1.6" />

@@ -1,22 +1,36 @@
 @import "tailwindcss";
 
 @theme {
+  /* Palette officielle CasaTour : bleu nuit, cuivre, ivoire. */
+  --color-marine: #102a43;
+  --color-marine-400: #4a6b88;
+  --color-marine-600: #1b3d5c;
+  --color-marine-700: #0b1e31;
+  --color-cuivre: #a66a43;
+  --color-cuivre-400: #bc835c;
+  --color-cuivre-600: #8c5533;
+  --color-cuivre-700: #7a4728;
+  --color-ivoire: #f4ebdd;
+
+  /* Couleurs adaptatives : redéfinies pour le mode sombre. */
+  --color-fond: #f4ebdd;
   --color-sable: #f4ebdd;
-  --color-sable-100: #efe3d1;
-  --color-sable-200: #e5d6c0;
-  --color-sable-300: #d8c4a8;
+  --color-sable-50: #f9f2e7;
+  --color-sable-100: #efe4d4;
+  --color-sable-200: #e6d7c1;
+  --color-sable-300: #d7c3a6;
+  --color-sauge: #ece3d5;
+  --color-sauge-200: #e2d4c2;
+  --color-surface: #fffdf8;
+  --color-encre: #102a43;
   --color-vert: #102a43;
   --color-vert-700: #0b1e31;
   --color-vert-600: #1b3d5c;
   --color-vert-400: #4a6b88;
-  --color-sauge: #efe7da;
-  --color-sauge-200: #e3d6c4;
-  --color-ocre: #a66a43;
-  --color-ocre-400: #bc835c;
+  --color-ocre: #8f5735;
+  --color-ocre-400: #a66a43;
   --color-ocre-100: #f0e1d3;
   --color-lagune: #2c5573;
-  --color-encre: #14222f;
-  --color-surface: #ffffff;
 }
 
 @theme inline {
@@ -30,13 +44,13 @@
   }
 
   body {
-    background-color: var(--color-sable);
+    background-color: var(--color-fond);
     color: var(--color-encre);
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background-color: var(--color-ocre);
+    background-color: var(--color-cuivre);
     color: #fff;
   }
 
@@ -86,22 +100,24 @@
     transform: translateY(-1px);
   }
 
+  /* Bouton principal : cuivre, texte blanc pour le contraste. */
   .btn-primary {
-    background-color: var(--color-vert);
-    color: var(--color-sable);
-  }
-
-  .btn-primary:hover {
-    background-color: var(--color-vert-600);
-  }
-
-  .btn-ocre {
-    background-color: var(--color-ocre);
+    background-color: var(--color-cuivre-600);
     color: #fff;
   }
 
+  .btn-primary:hover {
+    background-color: var(--color-cuivre-700);
+  }
+
+  /* Action secondaire : bleu nuit structurant. */
+  .btn-ocre {
+    background-color: var(--color-marine);
+    color: var(--color-ivoire);
+  }
+
   .btn-ocre:hover {
-    background-color: #8f5735;
+    background-color: var(--color-marine-600);
   }
 
   .btn-ghost {
@@ -115,12 +131,12 @@
   }
 
   .btn-light {
-    background-color: var(--color-sable);
-    color: var(--color-vert);
+    background-color: var(--color-ivoire);
+    color: var(--color-marine);
   }
 
   .btn-light:hover {
-    background-color: var(--color-surface);
+    background-color: #fffaf0;
   }
 
   .eyebrow {
@@ -168,8 +184,8 @@
   }
 
   .field:focus {
-    border-color: var(--color-vert-400);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-vert-400) 18%, transparent);
+    border-color: var(--color-cuivre-400);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-cuivre) 18%, transparent);
   }
 
   .label {
@@ -229,25 +245,25 @@
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  border: 3px solid var(--color-sable);
-  background: var(--color-vert);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+  border: 3px solid var(--color-ivoire);
+  background: var(--color-marine);
+  box-shadow: 0 2px 8px rgb(16 42 67 / 0.35);
   transition: transform 160ms ease, background-color 160ms ease;
 }
 
 .ct-marker__dot--actif {
-  background: var(--color-ocre);
+  background: var(--color-cuivre);
   transform: scale(1.18);
 }
 
 .leaflet-container {
   font-family: var(--font-sans);
-  background: #efe9df;
+  background: var(--color-sable-100);
 }
 
 .leaflet-control-attribution {
   font-size: 9px;
-  background: rgb(255 255 255 / 0.82) !important;
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent) !important;
 }
 
 .leaflet-control-zoom a {
@@ -271,19 +287,19 @@
   font-size: 0.6rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #79746c;
+  color: color-mix(in srgb, var(--color-encre) 60%, transparent);
 }
 
 .ct-popup a {
   margin-top: 4px;
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--color-ocre);
+  color: var(--color-cuivre);
 }
 
 @layer base {
   :focus-visible {
-    outline: 3px solid var(--color-ocre);
+    outline: 3px solid var(--color-cuivre);
     outline-offset: 3px;
   }
 
@@ -300,17 +316,17 @@
   .home-hero-section .btn,
   .home-section .btn {
     min-height: 2.85rem;
-    box-shadow: 0 5px 16px -12px rgb(10 44 33 / 0.65);
+    box-shadow: 0 5px 16px -12px rgb(16 42 67 / 0.65);
   }
 
   .home-section .card {
-    box-shadow: 0 12px 35px -30px rgb(22 34 29 / 0.55);
+    box-shadow: 0 12px 35px -30px rgb(16 42 67 / 0.55);
     transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
   }
 
   .home-section .card:hover {
-    border-color: color-mix(in srgb, var(--color-vert) 20%, transparent);
-    box-shadow: 0 18px 42px -30px rgb(22 34 29 / 0.55);
+    border-color: color-mix(in srgb, var(--color-cuivre) 32%, transparent);
+    box-shadow: 0 18px 42px -30px rgb(16 42 67 / 0.55);
   }
 }
 
@@ -355,23 +371,30 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Mode sombre : une vraie déclinaison de l'identité, pas une inversion.
+ * Le bleu nuit reste la couleur structurante (page, sections, cartes),
+ * les surfaces secondaires se distinguent légèrement, les textes passent
+ * en ivoire et les accents restent cuivre, éclairci pour le contraste.
+ */
 .dark {
-  --color-surface: #0e1b27;
-  --color-sable: #0b1622;
-  --color-sable-100: #12222f;
-  --color-sable-200: #1b3040;
-  --color-sable-300: #274356;
-  --color-vert: #dce7f2;
-  --color-vert-700: #c6d7e7;
-  --color-vert-600: #b0c7db;
-  --color-vert-400: #7c9ab4;
-  --color-sauge: #162532;
-  --color-sauge-200: #1d3140;
-  --color-ocre: #c78659;
-  --color-ocre-400: #d49a70;
-  --color-ocre-100: #3a2a1d;
+  --color-fond: #08182a;
+  --color-sable-50: #0c1f33;
+  --color-sable-100: #10263b;
+  --color-sable-200: #152f49;
+  --color-sable-300: #1d3c59;
+  --color-sauge: #132c44;
+  --color-sauge-200: #1a3a55;
+  --color-surface: #112a41;
+  --color-encre: #f4ebdd;
+  --color-vert: #f4ebdd;
+  --color-vert-700: #fbeede;
+  --color-vert-600: #e3d3be;
+  --color-vert-400: #7e9cb6;
+  --color-ocre: #c98f66;
+  --color-ocre-400: #d8a67e;
+  --color-ocre-100: #2e2118;
   --color-lagune: #7fb3cb;
-  --color-encre: #e4ecf3;
 }
 
 .dark body,
@@ -380,7 +403,18 @@
 }
 
 .dark .leaflet-container {
-  background: #0e1b27;
+  background: var(--color-sable-100);
+}
+
+/* En mode sombre, l'action secondaire reste repérable sur les cartes. */
+.dark .btn-ocre {
+  border: 1px solid color-mix(in srgb, var(--color-cuivre) 55%, transparent);
+  background-color: color-mix(in srgb, var(--color-cuivre) 18%, transparent);
+  color: var(--color-ivoire);
+}
+
+.dark .btn-ocre:hover {
+  background-color: var(--color-cuivre-600);
 }
 
 .dark .field::placeholder {

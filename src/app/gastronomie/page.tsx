@@ -65,7 +65,7 @@ export default function GastronomiePage() {
             return (
               <article
                 key={plat.slug}
-                className="flex flex-col rounded-2xl border border-encre/10 bg-surface p-5 ring-1 ring-encre/5 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-vert/10"
+                className="flex flex-col rounded-2xl border border-encre/10 bg-surface p-5 ring-1 ring-encre/5 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-marine/10"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-ocre-100 px-2.5 py-1 text-[0.5625rem] font-bold uppercase tracking-[0.12em] text-ocre">
@@ -103,7 +103,7 @@ export default function GastronomiePage() {
       </section>
 
       <section className="container-x mt-14">
-        <div className="rounded-3xl bg-vert px-6 py-10 text-sable sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
+        <div className="rounded-3xl bg-marine px-6 py-10 text-sable sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
           <div className="max-w-2xl">
             <p className="eyebrow eyebrow-light">Bon à savoir</p>
             <h2 className="mt-3 font-display text-3xl leading-tight">

@@ -27,7 +27,7 @@ export async function generateMetadata({
 }
 
 const accents = {
-  vert: "bg-vert text-sable",
+  vert: "bg-marine text-sable",
   ocre: "bg-ocre text-white",
   lagune: "bg-lagune text-white",
 };

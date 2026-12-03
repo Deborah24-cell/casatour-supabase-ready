@@ -45,12 +45,12 @@ export function SiteFooter() {
   const { t } = useLangue();
 
   return (
-    <footer className="mt-20 border-t-4 border-ocre bg-vert text-sable sm:mt-28">
+    <footer className="mt-20 border-t-4 border-cuivre bg-marine text-ivoire sm:mt-28">
       <div className="container-x grid gap-10 py-12 sm:py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_repeat(3,1fr)] lg:gap-12">
         <div>
           <Link
             href="/"
-            className="inline-flex rounded-2xl bg-surface p-3"
+            className="inline-flex rounded-2xl bg-ivoire p-3"
             aria-label="CasaTour, accueil"
           >
             <Image

@@ -89,7 +89,7 @@ export default async function BoutiquePage({
               href="/boutique"
               className={`rounded-full border px-3.5 py-1.5 text-[0.75rem] font-semibold transition ${
                 !cat
-                  ? "border-vert bg-vert text-sable"
+                  ? "border-vert bg-marine text-sable"
                   : "border-encre/12 text-encre/60 hover:border-vert/40 hover:text-vert"
               }`}
             >
@@ -101,7 +101,7 @@ export default async function BoutiquePage({
                 href={`/boutique?cat=${categorie}`}
                 className={`rounded-full border px-3.5 py-1.5 text-[0.75rem] font-semibold transition ${
                   cat === categorie
-                    ? "border-vert bg-vert text-sable"
+                    ? "border-vert bg-marine text-sable"
                     : "border-encre/12 text-encre/60 hover:border-vert/40 hover:text-vert"
                 }`}
               >
@@ -132,7 +132,7 @@ export default async function BoutiquePage({
       </section>
 
       <section className="container-x mt-20">
-        <div className="rounded-3xl bg-vert px-6 py-10 text-sable sm:px-10">
+        <div className="rounded-3xl bg-marine px-6 py-10 text-sable sm:px-10">
           <p className="eyebrow eyebrow-light">Commander en confiance</p>
           <h2 className="mt-3 max-w-xl font-display text-3xl leading-tight">
             Un parcours simple, des règles écrites

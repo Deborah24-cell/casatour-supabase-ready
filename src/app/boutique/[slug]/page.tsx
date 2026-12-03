@@ -62,7 +62,7 @@ export default async function ProduitPage({
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
-            <span className="absolute left-4 top-4 rounded-full bg-sable/95 px-3 py-1.5 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-vert">
+            <span className="absolute left-4 top-4 rounded-full bg-ivoire/95 px-3 py-1.5 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-marine">
               {produit.categorie}
             </span>
           </div>

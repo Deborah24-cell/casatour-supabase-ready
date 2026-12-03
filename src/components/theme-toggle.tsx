@@ -14,7 +14,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={dark ? t("Mode clair") : t("Mode sombre")}
       title={dark ? t("Mode clair") : t("Mode sombre")}
-      className="flex h-9 w-9 items-center justify-center rounded-full border border-encre/15 text-vert transition-colors hover:bg-sable-100"
+      className="flex h-9 w-9 items-center justify-center rounded-full border border-sable/25 text-sable transition-colors hover:bg-ivoire/10 hover:text-white"
     >
       {dark ? (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">

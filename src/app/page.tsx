@@ -102,7 +102,7 @@ export default function Home() {
     <>
       <section className="home-hero-section pt-4 sm:pt-6">
         <div className="container-x">
-          <div className="home-hero group relative isolate min-h-[600px] overflow-hidden rounded-[1.5rem] bg-vert shadow-[0_30px_90px_-42px_rgba(10,44,33,0.75)] sm:rounded-[2rem] lg:min-h-[700px]">
+          <div className="home-hero group relative isolate min-h-[600px] overflow-hidden rounded-[1.5rem] bg-marine shadow-[0_30px_90px_-42px_rgba(10,44,33,0.75)] sm:rounded-[2rem] lg:min-h-[700px]">
             <Image
               src="/images/hero-casamance.jpg"
               alt="Paysage de Casamance, palmiers et pirogues au bord du fleuve"
@@ -114,7 +114,7 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-r from-[#081a2b]/95 via-[#102a43]/70 to-[#102a43]/15" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#081a2b]/60 via-transparent to-black/10" />
             <div className="relative flex min-h-[600px] max-w-4xl flex-col justify-center px-5 pb-16 pt-12 sm:min-h-[700px] sm:px-10 sm:pb-28 sm:pt-16 lg:px-16">
-              <p className="rise inline-flex w-fit items-center gap-2 rounded-full border border-sable/25 bg-vert/40 px-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-sable/95 backdrop-blur-sm">
+              <p className="rise inline-flex w-fit items-center gap-2 rounded-full border border-sable/25 bg-marine/40 px-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-sable/95 backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-ocre-400" />
                 Casamance · Sénégal
               </p>
@@ -132,7 +132,7 @@ export default function Home() {
                 <Link href="/destinations" className="btn btn-ocre">
                   {t("Explorer les destinations")}
                 </Link>
-                <Link href="/guides" className="btn border border-sable/45 bg-vert/25 text-sable backdrop-blur-sm transition-colors hover:bg-sable/15">
+                <Link href="/guides" className="btn border border-sable/45 bg-marine/25 text-sable backdrop-blur-sm transition-colors hover:bg-sable/15">
                   {t("Trouver un guide")}
                 </Link>
               </div>
@@ -193,7 +193,7 @@ export default function Home() {
                 </span>
               </div>
             </div>
-            <div className="absolute bottom-5 right-5 hidden max-w-xs rounded-2xl border border-white/20 bg-vert/50 p-4 text-sable shadow-xl backdrop-blur-md sm:block lg:bottom-8 lg:right-8">
+            <div className="absolute bottom-5 right-5 hidden max-w-xs rounded-2xl border border-white/20 bg-marine/50 p-4 text-sable shadow-xl backdrop-blur-md sm:block lg:bottom-8 lg:right-8">
               <p className="text-[0.625rem] font-bold uppercase tracking-[0.2em] text-ocre-400">
                 {t("Entre fleuve et océan")}
               </p>
@@ -235,7 +235,7 @@ export default function Home() {
                 sizes="(max-width: 640px) 50vw, 20vw"
                 className="object-cover transition duration-700 group-hover:scale-105"
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-vert-700/90 via-vert/5 to-transparent transition-colors group-hover:from-vert-700/95" />
+              <span className="absolute inset-0 bg-gradient-to-t from-marine-700/90 via-marine/5 to-transparent transition-colors group-hover:from-marine-700/95" />
               <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3.5 sm:p-5">
                 <span className="text-[0.8125rem] font-semibold leading-tight text-sable sm:text-sm">
                   {t(envie.label)}
@@ -277,7 +277,7 @@ export default function Home() {
             <Link
               key={territoire.zone}
               href={`/destinations?zone=${territoire.zone}`}
-              className="group relative isolate flex min-h-[17rem] flex-col justify-end overflow-hidden rounded-2xl bg-vert p-5 text-sable shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="group relative isolate flex min-h-[17rem] flex-col justify-end overflow-hidden rounded-2xl bg-marine p-5 text-sable shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
               <Image
                 src={territoire.image}
@@ -286,7 +286,7 @@ export default function Home() {
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-85"
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-vert-700/95 via-vert/45 to-transparent" />
+              <span className="absolute inset-0 bg-gradient-to-t from-marine-700/95 via-marine/45 to-transparent" />
               <span className="relative">
                 <span className="block text-[0.625rem] font-bold uppercase tracking-[0.18em] text-ocre-400">
                   {t(territoire.theme)}
@@ -338,7 +338,7 @@ export default function Home() {
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {videos.slice(0, 3).map((video) => (
               <Link key={video.id} href="/videos" className="group block">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-vert">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-marine">
                   <Image
                     src={video.image}
                     alt={video.titre}
@@ -346,13 +346,13 @@ export default function Home() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover opacity-85 transition duration-700 group-hover:scale-105"
                   />
-                  <span className="absolute inset-0 bg-gradient-to-t from-vert-700/80 via-transparent to-transparent" />
-                  <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-sable/90 text-vert shadow-lg transition duration-300 group-hover:bg-ocre group-hover:text-white">
+                  <span className="absolute inset-0 bg-gradient-to-t from-marine-700/80 via-transparent to-transparent" />
+                  <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ivoire/90 text-marine shadow-lg transition duration-300 group-hover:bg-ocre group-hover:text-white">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M8 5.5v13l11-6.5z" />
                     </svg>
                   </span>
-                  <span className="absolute bottom-3 right-3 rounded-full bg-vert/85 px-2 py-0.5 text-[0.625rem] font-semibold text-sable backdrop-blur">
+                  <span className="absolute bottom-3 right-3 rounded-full bg-marine/85 px-2 py-0.5 text-[0.625rem] font-semibold text-sable backdrop-blur">
                     {video.duree}
                   </span>
                 </div>
@@ -371,7 +371,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section data-reveal className="home-section mt-20 bg-vert py-16 sm:mt-28 sm:py-20">
+      <section data-reveal className="home-section mt-20 bg-marine py-16 sm:mt-28 sm:py-20">
         <div className="container-x">
           <SectionHead
             clair
@@ -396,7 +396,7 @@ export default function Home() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition duration-700 group-hover:scale-105"
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-vert/80 px-2.5 py-1 text-[0.625rem] font-semibold text-sable backdrop-blur">
+                  <span className="absolute left-3 top-3 rounded-full bg-marine/80 px-2.5 py-1 text-[0.625rem] font-semibold text-sable backdrop-blur">
                     0{index + 1} · {activite.categorie}
                   </span>
                 </div>
@@ -519,7 +519,7 @@ export default function Home() {
                 className="card overflow-hidden rounded-2xl bg-surface shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <div className="flex items-center gap-3 px-5 pt-5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-vert/10 font-display text-xs font-semibold text-vert">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-marine/10 font-display text-xs font-semibold text-vert">
                     {post.initiales}
                   </span>
                   <div className="min-w-0">
@@ -587,7 +587,7 @@ export default function Home() {
       <section data-reveal className="home-section container-x mt-20 grid gap-5 sm:mt-28 md:grid-cols-2">
         <Link
           href="/carte"
-          className="group relative overflow-hidden rounded-3xl bg-vert p-7 text-sable transition hover:bg-vert-600"
+          className="group relative overflow-hidden rounded-3xl bg-marine p-7 text-sable transition hover:bg-marine-600"
         >
           <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-lagune/30 blur-2xl" />
           <div className="relative">
@@ -670,7 +670,7 @@ export default function Home() {
               <p className="ml-8 rounded-xl rounded-br-sm bg-surface/70 px-3 py-2 text-[0.75rem] text-encre/70">
                 {t("Que voir à Carabane en deux jours ?")}
               </p>
-              <p className="mr-4 rounded-xl rounded-bl-sm bg-vert px-3 py-2 text-[0.75rem] text-sable">
+              <p className="mr-4 rounded-xl rounded-bl-sm bg-marine px-3 py-2 text-[0.75rem] text-sable">
                 {t(
                   "Deux jours suffisent pour l'île : traversée depuis Elinkine, rizières et comptoir colonial.",
                 )}
@@ -758,7 +758,7 @@ export default function Home() {
             <Link
               key={photo.src}
               href="/galerie"
-              className={`group relative overflow-hidden rounded-2xl bg-vert ${
+              className={`group relative overflow-hidden rounded-2xl bg-marine ${
                 index === 0
                   ? "col-span-2 aspect-[16/10] sm:col-span-2 sm:row-span-2 sm:aspect-auto"
                   : "aspect-square"
@@ -771,7 +771,7 @@ export default function Home() {
                 sizes={index === 0 ? "(max-width: 640px) 100vw, 50vw" : "(max-width: 640px) 50vw, 25vw"}
                 className="object-cover transition duration-700 group-hover:scale-105"
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-vert-700/70 via-transparent to-transparent" />
+              <span className="absolute inset-0 bg-gradient-to-t from-marine-700/70 via-transparent to-transparent" />
               <span className="absolute bottom-2.5 left-3 text-[0.625rem] font-semibold text-sable/90">
                 {t(photo.legende)}
               </span>

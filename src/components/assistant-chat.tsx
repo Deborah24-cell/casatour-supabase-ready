@@ -29,7 +29,7 @@ export function AssistantChat({ hauteur = "h-[30rem]" }: { hauteur?: string }) {
 
   return (
     <div className={`flex ${hauteur} flex-col overflow-hidden rounded-2xl border border-encre/10 bg-surface`}>
-      <div className="flex items-center justify-between gap-3 border-b border-encre/10 bg-vert px-4 py-3 text-sable">
+      <div className="flex items-center justify-between gap-3 border-b border-encre/10 bg-marine px-4 py-3 text-sable">
         <div className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sable/10">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -57,13 +57,13 @@ export function AssistantChat({ hauteur = "h-[30rem]" }: { hauteur?: string }) {
         </span>
       </div>
 
-      <div ref={listeRef} className="flex-1 space-y-3 overflow-y-auto bg-sable/40 px-4 py-4">
+      <div ref={listeRef} className="flex-1 space-y-3 overflow-y-auto bg-sable-50 px-4 py-4">
         {messages.map((message, index) => (
           <div
             key={index}
             className={
               message.role === "user"
-                ? "ml-8 whitespace-pre-wrap rounded-2xl rounded-br-sm bg-vert px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-sable"
+                ? "ml-8 whitespace-pre-wrap rounded-2xl rounded-br-sm bg-marine px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-sable"
                 : "mr-6 whitespace-pre-wrap rounded-2xl rounded-bl-sm bg-surface px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-encre/80 ring-1 ring-encre/8"
             }
           >
@@ -75,7 +75,7 @@ export function AssistantChat({ hauteur = "h-[30rem]" }: { hauteur?: string }) {
             {[0, 1, 2].map((i) => (
               <span
                 key={i}
-                className="h-1.5 w-1.5 animate-bounce rounded-full bg-vert/40"
+                className="h-1.5 w-1.5 animate-bounce rounded-full bg-marine/40"
                 style={{ animationDelay: `${i * 120}ms` }}
               />
             ))}

@@ -64,7 +64,7 @@ export default async function ProfilSocialPage({
                   priority
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-vert/70 via-vert/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-marine/70 via-marine/10 to-transparent" />
               </div>
               <div className="relative z-10 px-5 pb-5">
                 <div className="-mt-10 flex items-end justify-between gap-3">
@@ -144,7 +144,7 @@ export default async function ProfilSocialPage({
                     <Link
                       key={publication.id}
                       href={`/communaute#post-${publication.id}`}
-                      className="group relative aspect-square overflow-hidden rounded-lg bg-vert/5 ring-1 ring-encre/8"
+                      className="group relative aspect-square overflow-hidden rounded-lg bg-marine/5 ring-1 ring-encre/8"
                     >
                       {publication.image ? (
                         <Image
@@ -159,7 +159,7 @@ export default async function ProfilSocialPage({
                           {publication.texte}
                         </span>
                       )}
-                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-vert/85 to-transparent px-2.5 pb-2 pt-6 text-[0.5625rem] font-semibold text-sable">
+                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-marine/85 to-transparent px-2.5 pb-2 pt-6 text-[0.5625rem] font-semibold text-sable">
                         {publication.reactions.reduce((total, reaction) => total + reaction.count, 0)} ❤ ·{" "}
                         {publication.commentaires} 💬
                       </span>

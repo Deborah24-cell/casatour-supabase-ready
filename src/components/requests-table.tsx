@@ -80,7 +80,7 @@ export function RequestsTable({ limite }: { limite?: number }) {
                       <button
                         type="button"
                         onClick={() => decider(ligne.id, "acceptee")}
-                        className="rounded-full bg-vert px-2.5 py-1 text-[0.625rem] font-semibold text-sable transition hover:bg-vert-600"
+                        className="rounded-full bg-marine px-2.5 py-1 text-[0.625rem] font-semibold text-sable transition hover:bg-marine-600"
                       >
                         Accepter
                       </button>

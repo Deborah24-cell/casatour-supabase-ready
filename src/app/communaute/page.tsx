@@ -91,7 +91,7 @@ export default async function CommunautePage({
               >
                 <span className="relative flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-ocre/50 bg-surface text-2xl font-light text-ocre">
                   +
-                  <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-vert text-[0.5rem] font-bold text-sable ring-2 ring-sable-50">
+                  <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-marine text-[0.5rem] font-bold text-sable ring-2 ring-sable-50">
                     VS
                   </span>
                 </span>
@@ -110,7 +110,7 @@ export default async function CommunautePage({
                     key={onglet.valeur}
                     href={`/communaute?tri=${onglet.valeur}`}
                     className={`flex-1 rounded-md py-2 text-center text-[0.75rem] font-semibold transition ${
-                      actif ? "bg-vert/5 text-vert" : "text-encre/50 hover:bg-sable-100 hover:text-encre"
+                      actif ? "bg-marine/5 text-vert" : "text-encre/50 hover:bg-sable-100 hover:text-encre"
                     }`}
                   >
                     {onglet.label}
@@ -138,7 +138,7 @@ export default async function CommunautePage({
                   <li key={pro.slug} className="flex items-center gap-2.5 px-4 py-2.5">
                     <Link
                       href={`/communaute/${pro.slug}`}
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sauge text-[0.625rem] font-semibold text-vert transition hover:bg-vert hover:text-sable"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sauge text-[0.625rem] font-semibold text-vert transition hover:bg-marine hover:text-sable"
                       aria-label={`Profil de ${pro.nom}`}
                     >
                       {pro.initiales}

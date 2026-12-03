@@ -159,7 +159,7 @@ function StoryViewer({
       onClick={onClose}
     >
       <div
-        className="relative flex h-full w-full max-w-[420px] flex-col overflow-hidden bg-vert-900 sm:h-[86vh] sm:rounded-2xl"
+        className="relative flex h-full w-full max-w-[420px] flex-col overflow-hidden bg-marine-700 sm:h-[86vh] sm:rounded-2xl"
         onClick={(evenement) => evenement.stopPropagation()}
       >
         <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-black/65 to-transparent" />
@@ -168,7 +168,7 @@ function StoryViewer({
           {stories.map((element, position) => (
             <span key={element.id} className="h-0.5 flex-1 overflow-hidden rounded-full bg-sable/30">
               <span
-                className="block h-full rounded-full bg-sable transition-[width] duration-75"
+                className="block h-full rounded-full bg-ivoire transition-[width] duration-75"
                 style={{
                   width:
                     position < index ? "100%" : position === index ? `${progression * 100}%` : "0%",

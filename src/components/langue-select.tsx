@@ -98,7 +98,7 @@ export function LangueSelect({ sombre = false }: { sombre?: boolean }) {
         <ul
           role="listbox"
           aria-label={t("Changer de langue")}
-          className={`absolute right-0 z-50 w-48 rounded-2xl border border-encre/10 bg-sable p-1.5 shadow-[0_20px_45px_-24px_rgba(14,58,44,0.55)] ${
+          className={`absolute right-0 z-50 w-48 rounded-2xl border border-encre/10 bg-surface p-1.5 shadow-[0_20px_45px_-24px_rgba(14,58,44,0.55)] ${
             sombre ? "bottom-[calc(100%+0.5rem)]" : "top-[calc(100%+0.5rem)]"
           }`}
         >
@@ -113,7 +113,7 @@ export function LangueSelect({ sombre = false }: { sombre?: boolean }) {
                   onClick={() => choisir(l.code)}
                   className={`flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left transition-colors ${
                     actif
-                      ? "bg-vert text-sable"
+                      ? "bg-cuivre text-white"
                       : "text-encre/70 hover:bg-surface hover:text-vert"
                   }`}
                 >

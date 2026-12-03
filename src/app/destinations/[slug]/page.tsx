@@ -116,7 +116,7 @@ export default async function DestinationPage({
             className="object-cover"
             style={destination.position ? { objectPosition: destination.position } : undefined}
           />
-          <span className="absolute bottom-4 left-4 rounded-full bg-vert/80 px-3 py-1.5 text-[0.6875rem] text-sable backdrop-blur">
+          <span className="absolute bottom-4 left-4 rounded-full bg-marine/80 px-3 py-1.5 text-[0.6875rem] text-sable backdrop-blur">
             {destination.duree} conseillés · {destination.saison}
           </span>
         </div>

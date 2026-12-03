@@ -205,7 +205,7 @@ export default async function AdminPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded border border-encre/10 bg-surface px-2.5 py-1.5 text-[0.6875rem] font-medium text-encre/55">
-            <span className="h-1.5 w-1.5 rounded-full bg-vert-400" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-cuivre" aria-hidden="true" />
             Accès administrateur
           </span>
         </div>
