@@ -10,10 +10,10 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 type Lien = { href: string; label: string; icone: string; court?: string };
 
-/** Navigation principale, dans l'ordre : accueil (communauté), vidéos, destinations, guides, boutique, carte. */
+/** Navigation principale, dans l'ordre : accueil, vidéos, destinations, guides, boutique, carte. */
 const liens: Lien[] = [
   {
-    href: "/communaute",
+    href: "/",
     label: "Accueil",
     icone: "M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
   },
@@ -52,12 +52,13 @@ const profil: Lien = {
 };
 
 const secondaires = [
+  { href: "/communaute", label: "Communauté" },
   { href: "/comptes", label: "Comptes et interfaces" },
   { href: "/assistant", label: "Assistant touristique" },
   { href: "/tableau-de-bord", label: "Tableau de bord pro" },
 ];
 
-// Mobile : accueil, vidéos, destinations, guides, boutique et profil (la carte reste sur ordinateur).
+// Tablette et téléphone : accueil, vidéos, destinations, guides, boutique et profil (la carte reste sur ordinateur).
 const barreMobile: Lien[] = [...liens.slice(0, 5), profil];
 
 function Icone({ d, taille, epais }: { d: string; taille: number; epais: number }) {
@@ -83,28 +84,24 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Barre supérieure — version ordinateur */}
+      {/* Barre supérieure — ancienne version, pour l'ordinateur */}
       <header className="sticky top-0 z-40 hidden border-b border-encre/10 bg-sable/95 shadow-[0_8px_30px_-25px_rgba(22,34,29,0.45)] backdrop-blur-xl lg:block">
-        <div className="container-x flex h-20 items-center gap-3">
-          <Link
-            href="/communaute"
-            className="group flex shrink-0 items-center"
-            aria-label="CasaTour, communauté"
-          >
+        <div className="container-x flex h-20 items-center justify-between gap-4">
+          <Link href="/" className="group flex shrink-0 items-center" aria-label="CasaTour, accueil">
             <Image
               src="/images/logo-header.png"
               alt="CasaTour — Casamance, âme de l'Afrique"
               width={900}
               height={728}
-              sizes="80px"
+              sizes="72px"
               priority
-              className="h-14 w-auto transition-transform duration-300 group-hover:-rotate-1"
+              className="h-12 w-auto transition-transform duration-300 group-hover:-rotate-1"
             />
           </Link>
 
           <nav
             aria-label={t("Navigation principale")}
-            className="flex min-w-0 flex-1 items-center justify-center gap-0.5"
+            className="flex items-center gap-0.5 rounded-full border border-encre/8 bg-surface/55 p-1"
           >
             {liens.map((lien) => {
               const estActif = actif(lien.href);
@@ -114,20 +111,17 @@ export function SiteHeader() {
                   href={lien.href}
                   aria-current={estActif ? "page" : undefined}
                   title={t(lien.label)}
-                  className={`flex items-center gap-2 rounded-full px-2.5 py-2 text-[0.8125rem] transition-colors ${
-                    estActif
-                      ? "bg-vert/10 font-semibold text-vert"
-                      : "font-medium text-encre/65 hover:bg-sauge/60 hover:text-vert"
+                  className={`whitespace-nowrap rounded-full px-2 py-2 text-[0.68rem] font-semibold transition-colors xl:px-3 xl:text-[0.78rem] ${
+                    estActif ? "bg-vert text-sable" : "text-encre/70 hover:bg-sauge hover:text-vert"
                   }`}
                 >
-                  <Icone d={lien.icone} taille={19} epais={estActif ? 2 : 1.6} />
-                  <span className="hidden whitespace-nowrap xl:inline">{t(lien.label)}</span>
+                  {t(lien.label)}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-2.5">
             <Link
               href={profil.href}
               title="Mon espace"
@@ -136,44 +130,29 @@ export function SiteHeader() {
             >
               <Icone d={profil.icone} taille={19} epais={1.6} />
             </Link>
-            <Link
-              href="/comptes"
-              title="Types de compte"
-              aria-label="Types de compte"
-              className="hidden h-9 w-9 items-center justify-center rounded-full text-encre/65 transition-colors hover:bg-sauge/60 hover:text-vert xl:flex"
-            >
-              <Icone
-                d="M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM17 4.5a3.5 3.5 0 010 7"
-                taille={19}
-                epais={1.6}
-              />
-            </Link>
             <ThemeToggle />
             <LangueSelect />
             <Link
               href="/connexion"
-              className="hidden whitespace-nowrap rounded-full border border-encre/15 px-3 py-2 text-[0.75rem] font-semibold text-encre/75 transition-colors hover:border-vert/30 hover:text-vert xl:block"
+              className="hidden whitespace-nowrap text-[0.8125rem] font-semibold text-encre/75 transition-colors hover:text-vert xl:block"
             >
               {t("Se connecter")}
             </Link>
-            <Link
-              href="/pro"
-              className="btn btn-primary whitespace-nowrap !px-4 !py-2 !text-[0.75rem]"
-            >
+            <Link href="/pro" className="btn btn-primary whitespace-nowrap">
               {t("Devenir pro")}
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Bandeau — version mobile */}
+      {/* Bandeau — version tablette et téléphone */}
       <header className="sticky top-0 z-40 border-b border-encre/10 bg-sable/95 shadow-[0_8px_30px_-25px_rgba(22,34,29,0.45)] backdrop-blur-xl lg:hidden">
         <div className="container-x flex h-[4.25rem] items-center justify-between gap-3">
           <Link
-            href="/communaute"
+            href="/"
             className="group flex shrink-0 items-center"
             onClick={() => setOuvert(false)}
-            aria-label="CasaTour, communauté"
+            aria-label="CasaTour, accueil"
           >
             <Image
               src="/images/logo-header.png"
@@ -237,7 +216,7 @@ export function SiteHeader() {
         )}
       </header>
 
-      {/* Barre inférieure — version mobile */}
+      {/* Barre inférieure — nouvelle version, pour tablette et téléphone */}
       <nav
         aria-label={t("Navigation mobile")}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-encre/10 bg-sable/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_-25px_rgba(22,34,29,0.45)] backdrop-blur-xl lg:hidden"

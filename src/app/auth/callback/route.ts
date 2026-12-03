@@ -3,9 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 
 /** N'accepte qu'un chemin interne, jamais « //domaine-externe ». */
 function destinationInterne(valeur: string | null) {
-  if (!valeur) return "/tableau-de-bord";
+  if (!valeur) return "/communaute";
   if (!valeur.startsWith("/") || valeur.startsWith("//") || valeur.includes("\\")) {
-    return "/tableau-de-bord";
+    return "/communaute";
   }
   return valeur;
 }

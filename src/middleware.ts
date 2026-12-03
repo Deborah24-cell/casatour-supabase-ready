@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 
-const routesPrivees = ["/admin", "/tableau-de-bord", "/espace", "/reservation"];
+const routesPrivees = ["/admin", "/tableau-de-bord", "/espace", "/reservation", "/communaute"];
 
 function estRoutePrivee(pathname: string) {
   return routesPrivees.some(
@@ -47,5 +47,6 @@ export const config = {
     "/tableau-de-bord/:path*",
     "/espace/:path*",
     "/reservation/:path*",
+    "/communaute/:path*",
   ],
 };

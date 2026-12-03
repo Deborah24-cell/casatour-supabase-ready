@@ -6,13 +6,6 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/browser";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
-/** N'accepte qu'un chemin interne : « /reservation?offre=x » oui, « //evil.tld » non. */
-function cheminInterne(valeur: string | null | undefined, defaut = "/tableau-de-bord") {
-  if (!valeur) return defaut;
-  if (!valeur.startsWith("/") || valeur.startsWith("//") || valeur.includes("\\")) return defaut;
-  return valeur;
-}
-
 export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
   const router = useRouter();
   const [envoye, setEnvoye] = useState(false);
@@ -41,7 +34,9 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
     const donnees = new FormData(e.currentTarget);
     const email = String(donnees.get("identifiant") ?? "").trim();
     const motDePasse = String(donnees.get("mdp") ?? "");
-    const destination = cheminInterne(new URLSearchParams(window.location.search).get("redirect"));
+    // Après connexion ou inscription, on arrive toujours dans la communauté :
+    // c'est le premier espace que voit un membre, quel que soit le paramètre « redirect ».
+    const destination = "/communaute";
     const supabase = createClient();
     setChargement(true);
     const resultat = mode === "connexion"

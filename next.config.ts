@@ -1,16 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  async redirects() {
-    return [
-      {
-        // La communauté est la page d'accueil de CasaTour.
-        source: "/",
-        destination: "/communaute",
-        permanent: false,
-      },
-    ];
-  },
+  // Masque le badge « N » de Next.js en mode développement :
+  // il n'apparaît de toute façon jamais en production.
+  devIndicators: false,
 };
 
 export default nextConfig;
