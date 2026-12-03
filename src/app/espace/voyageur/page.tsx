@@ -86,7 +86,7 @@ export default async function EspaceVoyageurPage() {
   const role = normaliserRole(monProfil?.role);
   // Toute inscription est un compte voyageur ; un statut professionnel actif
   // (ou un dossier en cours) redirige vers l’espace correspondant.
-  if (role !== "voyageur") redirect(espacePourProfil(monProfil, dossiers));
+  if (role !== "voyageur") redirect(espacePourProfil(monProfil, dossiers, { versEspacePro: true }));
   const statutsActifs = statutsProActifs(monProfil, dossiers);
   const dossierEnCours = dossiers.find(
     (dossier) => dossier.statut === "en_attente" || dossier.statut === "complement",

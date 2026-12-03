@@ -16,12 +16,15 @@ export function AdminShell({
   email,
   initiales,
   dateJour,
+  espacePro = false,
   children,
 }: {
   nom: string;
   email: string;
   initiales: string;
   dateJour: string;
+  /** Le principal détient un statut professionnel validé : accès à son espace pro. */
+  espacePro?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -65,6 +68,17 @@ export function AdminShell({
           </nav>
 
           <div className="border-t border-encre/10 p-2.5">
+            {espacePro && (
+              <Link
+                href="/espace/professionnel"
+                className="mb-1 flex items-center gap-2.5 rounded-md border border-ocre/25 bg-ocre/5 px-2.5 py-2 text-[0.75rem] font-semibold text-ocre transition-colors hover:bg-ocre/10"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 8h16v11a1 1 0 01-1 1H5a1 1 0 01-1-1zM9 8V5h6v3M4 12h16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                Mon espace professionnel
+              </Link>
+            )}
             <Link
               href="/"
               className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[0.75rem] font-medium text-encre/55 transition-colors hover:bg-sable-100 hover:text-encre"
@@ -129,6 +143,14 @@ export function AdminShell({
                 {item.label}
               </a>
             ))}
+            {espacePro && (
+              <Link
+                href="/espace/professionnel"
+                className="shrink-0 rounded-md border border-ocre/25 bg-ocre/5 px-2.5 py-1.5 text-[0.6875rem] font-semibold text-ocre"
+              >
+                Espace pro
+              </Link>
+            )}
           </nav>
 
           <div className="mx-auto max-w-[104rem] space-y-5 p-4 sm:p-6">{children}</div>
