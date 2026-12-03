@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { useLangue } from "@/lib/i18n";
 import { LangueSelect } from "@/components/langue-select";
@@ -94,9 +94,16 @@ function Logo({ hauteur, onClick }: { hauteur: string; onClick?: () => void }) {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const router = useRouter();
   const [ouvert, setOuvert] = useState(false);
   const { t } = useLangue();
   const actif = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  // Tous les boutons du header mènent à la connexion, sauf « Accueil ».
+  const versConnexion = (e: { preventDefault: () => void }) => {
+    e.preventDefault();
+    setOuvert(false);
+    router.push("/connexion");
+  };
 
   return (
     <>
@@ -117,6 +124,7 @@ export function SiteHeader() {
                   href={lien.href}
                   aria-current={estActif ? "page" : undefined}
                   title={t(lien.label)}
+                  onClick={lien.href === "/" ? undefined : versConnexion}
                   className={`whitespace-nowrap rounded-full px-2 py-2 text-[0.68rem] font-semibold transition-colors xl:px-3 xl:text-[0.78rem] ${
                     estActif
                       ? "bg-cuivre text-white"
@@ -138,7 +146,7 @@ export function SiteHeader() {
             >
               {t("Se connecter")}
             </Link>
-            <Link href="/pro" className="btn btn-primary whitespace-nowrap">
+            <Link href="/pro" onClick={versConnexion} className="btn btn-primary whitespace-nowrap">
               {t("Devenir pro")}
             </Link>
           </div>
@@ -178,7 +186,7 @@ export function SiteHeader() {
                 <Link
                   key={lien.href}
                   href={lien.href}
-                  onClick={() => setOuvert(false)}
+                  onClick={versConnexion}
                   className="rounded-xl px-3 py-2.5 text-sm font-semibold text-sable/80 hover:bg-ivoire/10 hover:text-white"
                 >
                   {t(lien.label)}
@@ -196,7 +204,7 @@ export function SiteHeader() {
                 >
                   {t("Se connecter")}
                 </Link>
-                <Link href="/pro" onClick={() => setOuvert(false)} className="btn btn-primary">
+                <Link href="/pro" onClick={versConnexion} className="btn btn-primary">
                   {t("Devenir pro")}
                 </Link>
               </div>
