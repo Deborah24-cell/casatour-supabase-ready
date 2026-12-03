@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { espacePourRole, normaliserRole } from "@/lib/roles";
+import { espacePourProfil } from "@/lib/roles";
 
 export const metadata: Metadata = {
   title: "Tableau de bord",
-  description: "Redirection vers l’espace CasaTour correspondant à votre rôle.",
+  description: "Redirection vers l’espace CasaTour correspondant à votre compte.",
 };
 
 export default async function TableauDeBordPage() {
@@ -16,11 +16,13 @@ export default async function TableauDeBordPage() {
 
   if (!user) redirect("/connexion?redirect=/tableau-de-bord");
 
-  const { data: profil } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .maybeSingle();
+  const [{ data: profil }, { data: dossiers }] = await Promise.all([
+    supabase.from("profiles").select("role, metier, permissions").eq("id", user.id).maybeSingle(),
+    supabase
+      .from("professional_applications")
+      .select("metier, statut")
+      .eq("user_id", user.id),
+  ]);
 
-  redirect(espacePourRole(normaliserRole(profil?.role)));
+  redirect(espacePourProfil(profil, dossiers ?? []));
 }
