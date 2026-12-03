@@ -52,6 +52,7 @@ const profil: Lien = {
 };
 
 const secondaires = [
+  { href: "/comptes", label: "Comptes et interfaces" },
   { href: "/assistant", label: "Assistant touristique" },
   { href: "/tableau-de-bord", label: "Tableau de bord pro" },
 ];
@@ -128,6 +129,17 @@ export function SiteHeader() {
           >
             <Icone d={profil.icone} taille={18} epais={1.6} />
             Mon espace
+          </Link>
+          <Link
+            href="/comptes"
+            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[0.75rem] font-medium text-encre/60 transition-colors hover:bg-sauge/60 hover:text-vert"
+          >
+            <Icone
+              d="M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM17 4.5a3.5 3.5 0 010 7"
+              taille={18}
+              epais={1.6}
+            />
+            Types de compte
           </Link>
           <div className="flex items-center gap-2 px-1">
             <ThemeToggle />
