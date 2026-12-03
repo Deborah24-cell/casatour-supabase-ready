@@ -105,6 +105,10 @@ export function SiteFooter() {
         <div className="container-x flex flex-col gap-4 py-6 text-xs text-sable/65 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} CasaTour. {t("Tous droits réservés.")}</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link href="/comptes" className="transition-colors hover:text-sable">
+              {t("Comptes et interfaces")}
+            </Link>
+            <span className="hidden h-3 w-px bg-sable/20 sm:block" />
             <Link href="/admin" className="transition-colors hover:text-sable">
               {t("Administration")}
             </Link>

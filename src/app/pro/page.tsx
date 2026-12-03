@@ -144,7 +144,46 @@ export default function ProPage() {
         </aside>
       </div>
 
-      <section className="container-x mt-16">
+      <section className="container-x mt-12">
+        <div className="grid gap-4 rounded-3xl border border-encre/10 bg-sauge p-5 sm:grid-cols-3 sm:p-6">
+          <div>
+            <p className="eyebrow">Avant tout</p>
+            <h2 className="mt-1.5 font-display text-lg leading-tight text-vert">
+              Un compte voyageur d&apos;abord
+            </h2>
+            <p className="mt-1.5 text-[0.75rem] leading-relaxed text-vert-600">
+              L&apos;inscription ouvre toujours un compte voyageur. La demande de statut
+              professionnel est facultative : elle ne conditionne ni la réservation, ni la boutique,
+              ni la communauté.
+            </p>
+          </div>
+          <div>
+            <p className="eyebrow">Un dossier par métier</p>
+            <h2 className="mt-1.5 font-display text-lg leading-tight text-vert">
+              Guide, établissement ou artisan
+            </h2>
+            <p className="mt-1.5 text-[0.75rem] leading-relaxed text-vert-600">
+              Trois statuts possibles, examinés séparément. Un même compte peut en cumuler
+              plusieurs : artisan et guide, par exemple. Un refus ne ferme pas votre compte.
+            </p>
+          </div>
+          <div>
+            <p className="eyebrow">Validation</p>
+            <h2 className="mt-1.5 font-display text-lg leading-tight text-vert">
+              Décision de l&apos;administration
+            </h2>
+            <p className="mt-1.5 text-[0.75rem] leading-relaxed text-vert-600">
+              Aucun statut n&apos;est accordé automatiquement. L&apos;administration principale valide,
+              refuse ou demande un complément, puis journalise sa décision.{" "}
+              <Link href="/comptes" className="font-semibold text-ocre hover:text-vert">
+                Voir les types de compte
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-x mt-12">
         <div className="rounded-3xl bg-ocre-100 p-6 sm:p-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
