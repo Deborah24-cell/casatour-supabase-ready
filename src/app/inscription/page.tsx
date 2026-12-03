@@ -59,8 +59,10 @@ export default function InscriptionPage() {
             Préparez votre Casamance
           </h1>
           <p className="mt-2 text-[0.8125rem] leading-relaxed text-encre/55">
-            L&apos;inscription se fait en quelques champs. Le profil se complète ensuite, à votre
-            rythme.
+            L&apos;inscription se fait en quelques champs et ouvre un{" "}
+            <strong className="font-semibold text-vert">compte voyageur</strong>. Le profil se
+            complète ensuite, à votre rythme. Un statut professionnel pourra être demandé plus tard,
+            si vous le souhaitez.
           </p>
 
           <div className="mt-7">
@@ -76,10 +78,14 @@ export default function InscriptionPage() {
             </p>
           </div>
 
-          <p className="mt-5 text-center text-[0.6875rem] text-encre/40">
+          <p className="mt-5 text-center text-[0.6875rem] leading-relaxed text-encre/40">
             Vous proposez déjà une activité ?{" "}
             <Link href="/pro" className="font-semibold text-ocre hover:text-vert">
               Devenir professionnel
+            </Link>{" "}
+            — guide, établissement ou artisan, après validation.{" "}
+            <Link href="/comptes" className="font-semibold text-ocre hover:text-vert">
+              Comparer les comptes
             </Link>
           </p>
         </div>
