@@ -3,7 +3,14 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LogoutButton } from "@/components/logout-button";
 import { createClient } from "@/lib/supabase/server";
-import { espacePourRole, normaliserRole, roles } from "@/lib/roles";
+import {
+  espacePourRole,
+  normaliserRole,
+  permissions,
+  permissionsDe,
+  permissionsModerateur,
+  roles,
+} from "@/lib/roles";
 import {
   EspaceBadge,
   EspaceConsole,
@@ -75,6 +82,8 @@ export default async function EspaceModerateurPage() {
   const monProfil = profil as Profil | null;
   const role = normaliserRole(monProfil?.role);
   if (role !== "moderateur") redirect(espacePourRole(role));
+  const droits = permissionsDe(monProfil);
+  const droitsNonAccordes = permissionsModerateur.filter((droit) => !droits.includes(droit));
 
   const dossiers = (candidatures ?? []) as Candidature[];
   const prenom = monProfil?.prenom?.trim() || user.email?.split("@")[0] || "modérateur";
@@ -100,6 +109,7 @@ export default async function EspaceModerateurPage() {
       fil="Espace modérateur"
       sections={[
         { href: "#candidatures", label: "Candidatures" },
+        { href: "#droits", label: "Mes droits" },
         { href: "#compte", label: "Mon compte" },
       ]}
       nom={nomComplet}
@@ -220,6 +230,69 @@ export default async function EspaceModerateurPage() {
         )}
         <p className="border-t border-encre/10 px-4 py-3 text-[0.625rem] leading-relaxed text-encre/40">
           La décision finale et la modification des statuts sont réservées aux administrateurs.
+        </p>
+      </EspacePanel>
+
+      <EspacePanel
+        id="droits"
+        titre="Mes droits de modération"
+        sousTitre="Droits accordés par l’administrateur principal. Aucun accès financier ni configuration globale."
+        aside={
+          <Link href="/comptes" className="text-[0.6875rem] font-semibold text-ocre hover:text-vert">
+            Les types de compte
+          </Link>
+        }
+      >
+        <div className="grid gap-3 p-4 sm:grid-cols-2">
+          <div>
+            <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.1em] text-encre/40">
+              Autorisé
+            </p>
+            <ul className="mt-2 space-y-1.5">
+              {droits.map((droit) => (
+                <li
+                  key={droit}
+                  className="flex items-start gap-2 text-[0.75rem] leading-relaxed text-encre/65"
+                >
+                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-vert-400" />
+                  {permissions[droit].label}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-xl bg-sable-100 p-3.5">
+            <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.1em] text-encre/40">
+              Réservé à l’administrateur principal
+            </p>
+            <ul className="mt-2 space-y-1.5">
+              {[
+                "Valider ou refuser un statut professionnel",
+                "Gérer les commissions et les reversements",
+                "Superviser les paiements et opérations financières",
+                "Modifier les paramètres généraux et les règles de sécurité",
+                "Nommer ou retirer un sous-administrateur",
+              ].map((interdit) => (
+                <li
+                  key={interdit}
+                  className="flex items-start gap-2 text-[0.75rem] leading-relaxed text-encre/50"
+                >
+                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-red-400" />
+                  {interdit}
+                </li>
+              ))}
+            </ul>
+            {droitsNonAccordes.length > 0 && (
+              <p className="mt-3 border-t border-encre/10 pt-2.5 text-[0.625rem] leading-relaxed text-encre/40">
+                Droits de modération non accordés à votre compte :{" "}
+                {droitsNonAccordes.map((droit) => permissions[droit].label).join(", ")}.
+              </p>
+            )}
+          </div>
+        </div>
+        <p className="border-t border-encre/10 px-4 py-3 text-[0.625rem] leading-relaxed text-encre/40">
+          Les décisions sensibles (validation d’un professionnel, commissions, sanctions
+          contractuelles) sont transmises à l’administrateur principal. Chaque action de modération
+          est journalisée.
         </p>
       </EspacePanel>
 
