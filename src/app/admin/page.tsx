@@ -10,6 +10,7 @@ import { AdminEquipe } from "@/components/admin-equipe";
 import { AdminPilotage, type Commission, type EntreeJournal } from "@/components/admin-pilotage";
 import {
   MAX_SOUS_ADMIN,
+  espaceProDisponible,
   estAdminPrincipal,
   estModerateur,
   permissionsDe,
@@ -28,13 +29,21 @@ export default async function AdminPage() {
   if (!user) redirect("/connexion?redirect=/admin");
   const { data: profile } = await supabase
     .from("profiles")
-    .select("prenom, nom, role")
+    .select("prenom, nom, role, metier")
     .eq("id", user.id)
     .maybeSingle();
 
   // Un sous-administrateur (modérateur) n'entre jamais dans la console globale :
   // il dispose de son espace dédié, sans accès financier ni configuration.
   if (estModerateur(profile)) redirect("/espace/moderateur");
+
+  // Le principal peut cumuler administration et activité professionnelle : ses
+  // statuts validés lui ouvrent l'espace pro, sans quitter la console.
+  const { data: dossiersAdmin } = await supabase
+    .from("professional_applications")
+    .select("metier, statut")
+    .eq("user_id", user.id);
+  const espacePro = espaceProDisponible(profile, dossiersAdmin ?? []);
 
   if (!estAdminPrincipal(profile)) {
     return (
@@ -183,6 +192,7 @@ export default async function AdminPage() {
       email={user.email ?? "—"}
       initiales={initiales}
       dateJour={dateJour}
+      espacePro={espacePro}
     >
       <div className="flex flex-col gap-3 border-b border-encre/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
