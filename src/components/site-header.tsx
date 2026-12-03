@@ -125,6 +125,7 @@ export function SiteHeader() {
                   aria-current={estActif ? "page" : undefined}
                   title={t(lien.label)}
                   onClick={lien.href === "/" ? undefined : versConnexion}
+                  onAuxClick={lien.href === "/" ? undefined : versConnexion}
                   className={`whitespace-nowrap rounded-full px-2 py-2 text-[0.68rem] font-semibold transition-colors xl:px-3 xl:text-[0.78rem] ${
                     estActif
                       ? "bg-cuivre text-white"
@@ -146,7 +147,12 @@ export function SiteHeader() {
             >
               {t("Se connecter")}
             </Link>
-            <Link href="/pro" onClick={versConnexion} className="btn btn-primary whitespace-nowrap">
+            <Link
+              href="/pro"
+              onClick={versConnexion}
+              onAuxClick={versConnexion}
+              className="btn btn-primary whitespace-nowrap"
+            >
               {t("Devenir pro")}
             </Link>
           </div>
@@ -187,6 +193,7 @@ export function SiteHeader() {
                   key={lien.href}
                   href={lien.href}
                   onClick={versConnexion}
+                  onAuxClick={versConnexion}
                   className="rounded-xl px-3 py-2.5 text-sm font-semibold text-sable/80 hover:bg-ivoire/10 hover:text-white"
                 >
                   {t(lien.label)}
@@ -204,7 +211,12 @@ export function SiteHeader() {
                 >
                   {t("Se connecter")}
                 </Link>
-                <Link href="/pro" onClick={versConnexion} className="btn btn-primary">
+                <Link
+                  href="/pro"
+                  onClick={versConnexion}
+                  onAuxClick={versConnexion}
+                  className="btn btn-primary"
+                >
                   {t("Devenir pro")}
                 </Link>
               </div>
@@ -226,6 +238,7 @@ export function SiteHeader() {
                 <Link
                   href={lien.href}
                   onClick={lien.href === "/" ? undefined : versConnexion}
+                  onAuxClick={lien.href === "/" ? undefined : versConnexion}
                   aria-current={estActif ? "page" : undefined}
                   className={`flex w-full min-w-0 flex-col items-center gap-1 px-0.5 py-2 text-[0.5625rem] font-semibold transition-colors ${
                     estActif ? "text-cuivre-400" : "text-sable/55 hover:text-white"

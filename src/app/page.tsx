@@ -93,6 +93,7 @@ export default function Home() {
   const router = useRouter();
 
   // Sur l'accueil, toute action mène à la connexion : le visiteur doit avoir un compte.
+  // Gère aussi les clics du milieu et Ctrl/⌘/Maj/Alt + clic, qui ouvrent sinon un onglet.
   const versConnexion = (event: MouseEvent<HTMLElement>) => {
     if (!(event.target as HTMLElement).closest("a, button")) return;
     event.preventDefault();
@@ -115,7 +116,11 @@ export default function Home() {
   const produitsVedettes = produits.slice(0, 3);
 
   return (
-    <div onClickCapture={versConnexion} onSubmitCapture={soumissionVersConnexion}>
+    <div
+      onClickCapture={versConnexion}
+      onAuxClickCapture={versConnexion}
+      onSubmitCapture={soumissionVersConnexion}
+    >
       <section className="home-hero-section pt-4 sm:pt-6">
         <div className="container-x">
           <div className="home-hero group relative isolate min-h-[600px] overflow-hidden rounded-[1.5rem] bg-marine shadow-[0_30px_90px_-42px_rgba(10,44,33,0.75)] sm:rounded-[2rem] lg:min-h-[700px]">
