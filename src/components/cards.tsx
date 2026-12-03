@@ -28,7 +28,7 @@ export function ProfessionalCard({
             className="object-cover transition duration-700 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,#e3ede3,#f4ecde_70%)]">
+          <div className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,#efe7da,#f4ebdd_70%)]">
             <span
               className={`flex h-16 w-16 items-center justify-center rounded-full font-display text-xl ${accents[pro.accent]}`}
             >
