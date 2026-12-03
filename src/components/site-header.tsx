@@ -8,7 +8,7 @@ import { useLangue } from "@/lib/i18n";
 import { LangueSelect } from "@/components/langue-select";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-type Lien = { href: string; label: string; icone: string };
+type Lien = { href: string; label: string; icone: string; court?: string };
 
 /** Navigation principale, dans l'ordre : accueil (communauté), vidéos, destinations, guides, boutique, carte. */
 const liens: Lien[] = [
@@ -30,6 +30,7 @@ const liens: Lien[] = [
   {
     href: "/guides",
     label: "Guides & séjours",
+    court: "Guides",
     icone: "M4.5 5.5A2.5 2.5 0 0 1 7 3h12v15H7a2.5 2.5 0 0 0-2.5 2.5zM19 18v3H7",
   },
   {
@@ -55,7 +56,8 @@ const secondaires = [
   { href: "/tableau-de-bord", label: "Tableau de bord pro" },
 ];
 
-const barreMobile: Lien[] = [...liens, profil];
+// Mobile : accueil, vidéos, destinations, guides, boutique et profil (la carte reste sur ordinateur).
+const barreMobile: Lien[] = [...liens.slice(0, 5), profil];
 
 function Icone({ d, taille, epais }: { d: string; taille: number; epais: number }) {
   return (
@@ -228,16 +230,16 @@ export function SiteHeader() {
           {barreMobile.map((lien) => {
             const estActif = actif(lien.href);
             return (
-              <li key={lien.href} className="flex-1">
+              <li key={lien.href} className="min-w-0 flex-1">
                 <Link
                   href={lien.href}
                   aria-current={estActif ? "page" : undefined}
-                  className={`flex flex-col items-center gap-1 px-0.5 py-2 text-[0.5625rem] font-semibold transition-colors ${
+                  className={`flex w-full min-w-0 flex-col items-center gap-1 px-0.5 py-2 text-[0.5625rem] font-semibold transition-colors ${
                     estActif ? "text-vert" : "text-encre/45 hover:text-vert"
                   }`}
                 >
                   <Icone d={lien.icone} taille={23} epais={estActif ? 2.1 : 1.6} />
-                  <span className="max-w-full truncate">{lien.label}</span>
+                  <span className="max-w-full truncate">{lien.court ?? lien.label}</span>
                 </Link>
               </li>
             );
