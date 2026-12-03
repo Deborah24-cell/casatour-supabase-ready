@@ -83,84 +83,88 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Rail vertical — version ordinateur */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[15.5rem] flex-col overflow-y-auto border-r border-encre/10 bg-sable/95 px-4 py-6 backdrop-blur-xl lg:flex">
-        <Link
-          href="/communaute"
-          className="group flex items-center"
-          aria-label="CasaTour, communauté"
-        >
-          <Image
-            src="/images/logo-header.png"
-            alt="CasaTour — Casamance, âme de l'Afrique"
-            width={900}
-            height={728}
-            sizes="72px"
-            priority
-            className="h-12 w-auto transition-transform duration-300 group-hover:-rotate-1"
-          />
-        </Link>
-
-        <nav aria-label={t("Navigation principale")} className="mt-9 flex flex-1 flex-col gap-1">
-          {liens.map((lien) => {
-            const estActif = actif(lien.href);
-            return (
-              <Link
-                key={lien.href}
-                href={lien.href}
-                aria-current={estActif ? "page" : undefined}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.8125rem] transition-colors ${
-                  estActif
-                    ? "bg-vert/10 font-semibold text-vert"
-                    : "font-medium text-encre/65 hover:bg-sauge/60 hover:text-vert"
-                }`}
-              >
-                <Icone d={lien.icone} taille={22} epais={estActif ? 2 : 1.6} />
-                <span className="truncate">{t(lien.label)}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="mt-6 space-y-2.5 border-t border-encre/10 pt-4">
+      {/* Barre supérieure — version ordinateur */}
+      <header className="sticky top-0 z-40 hidden border-b border-encre/10 bg-sable/95 shadow-[0_8px_30px_-25px_rgba(22,34,29,0.45)] backdrop-blur-xl lg:block">
+        <div className="container-x flex h-20 items-center gap-3">
           <Link
-            href="/espace/voyageur"
-            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[0.75rem] font-medium text-encre/60 transition-colors hover:bg-sauge/60 hover:text-vert"
+            href="/communaute"
+            className="group flex shrink-0 items-center"
+            aria-label="CasaTour, communauté"
           >
-            <Icone d={profil.icone} taille={18} epais={1.6} />
-            Mon espace
-          </Link>
-          <Link
-            href="/comptes"
-            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[0.75rem] font-medium text-encre/60 transition-colors hover:bg-sauge/60 hover:text-vert"
-          >
-            <Icone
-              d="M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM17 4.5a3.5 3.5 0 010 7"
-              taille={18}
-              epais={1.6}
+            <Image
+              src="/images/logo-header.png"
+              alt="CasaTour — Casamance, âme de l'Afrique"
+              width={900}
+              height={728}
+              sizes="80px"
+              priority
+              className="h-14 w-auto transition-transform duration-300 group-hover:-rotate-1"
             />
-            Types de compte
           </Link>
-          <div className="flex items-center gap-2 px-1">
+
+          <nav
+            aria-label={t("Navigation principale")}
+            className="flex min-w-0 flex-1 items-center justify-center gap-0.5"
+          >
+            {liens.map((lien) => {
+              const estActif = actif(lien.href);
+              return (
+                <Link
+                  key={lien.href}
+                  href={lien.href}
+                  aria-current={estActif ? "page" : undefined}
+                  title={t(lien.label)}
+                  className={`flex items-center gap-2 rounded-full px-2.5 py-2 text-[0.8125rem] transition-colors ${
+                    estActif
+                      ? "bg-vert/10 font-semibold text-vert"
+                      : "font-medium text-encre/65 hover:bg-sauge/60 hover:text-vert"
+                  }`}
+                >
+                  <Icone d={lien.icone} taille={19} epais={estActif ? 2 : 1.6} />
+                  <span className="hidden whitespace-nowrap xl:inline">{t(lien.label)}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Link
+              href={profil.href}
+              title="Mon espace"
+              aria-label="Mon espace"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-encre/65 transition-colors hover:bg-sauge/60 hover:text-vert"
+            >
+              <Icone d={profil.icone} taille={19} epais={1.6} />
+            </Link>
+            <Link
+              href="/comptes"
+              title="Types de compte"
+              aria-label="Types de compte"
+              className="hidden h-9 w-9 items-center justify-center rounded-full text-encre/65 transition-colors hover:bg-sauge/60 hover:text-vert xl:flex"
+            >
+              <Icone
+                d="M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM17 4.5a3.5 3.5 0 010 7"
+                taille={19}
+                epais={1.6}
+              />
+            </Link>
             <ThemeToggle />
             <LangueSelect />
+            <Link
+              href="/connexion"
+              className="hidden whitespace-nowrap rounded-full border border-encre/15 px-3 py-2 text-[0.75rem] font-semibold text-encre/75 transition-colors hover:border-vert/30 hover:text-vert xl:block"
+            >
+              {t("Se connecter")}
+            </Link>
+            <Link
+              href="/pro"
+              className="btn btn-primary whitespace-nowrap !px-4 !py-2 !text-[0.75rem]"
+            >
+              {t("Devenir pro")}
+            </Link>
           </div>
-          <Link
-            href="/connexion"
-            className="block rounded-full border border-encre/15 px-3 py-2 text-center text-[0.75rem] font-semibold text-encre/75 transition-colors hover:border-vert/30 hover:text-vert"
-          >
-            {t("Se connecter")}
-          </Link>
-          <Link href="/pro" className="btn btn-primary w-full !py-2 !text-[0.75rem]">
-            {t("Devenir pro")}
-          </Link>
-          <p className="px-1 pt-1 text-[0.5625rem] leading-relaxed text-encre/35">
-            CasaTour · Casamance, Sénégal
-            <br />
-            Version de démonstration
-          </p>
         </div>
-      </aside>
+      </header>
 
       {/* Bandeau — version mobile */}
       <header className="sticky top-0 z-40 border-b border-encre/10 bg-sable/95 shadow-[0_8px_30px_-25px_rgba(22,34,29,0.45)] backdrop-blur-xl lg:hidden">
