@@ -71,7 +71,7 @@ export default async function ProfilPro({
                 className="object-cover"
               />
             ) : (
-              <div className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,#e3ede3,#f4ecde_70%)]">
+              <div className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,#efe7da,#f4ebdd_70%)]">
                 <span
                   className={`flex h-28 w-28 items-center justify-center rounded-full font-display text-4xl ${accents[pro.accent]}`}
                 >
