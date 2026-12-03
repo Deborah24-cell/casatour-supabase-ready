@@ -111,8 +111,8 @@ export default function Home() {
               sizes="(max-width: 1280px) 100vw, 1280px"
               className="object-cover object-[58%_center] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035]"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#071f18]/95 via-[#0a2c21]/70 to-[#0a2c21]/15" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#071f18]/60 via-transparent to-black/10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#081a2b]/95 via-[#102a43]/70 to-[#102a43]/15" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#081a2b]/60 via-transparent to-black/10" />
             <div className="relative flex min-h-[600px] max-w-4xl flex-col justify-center px-5 pb-16 pt-12 sm:min-h-[700px] sm:px-10 sm:pb-28 sm:pt-16 lg:px-16">
               <p className="rise inline-flex w-fit items-center gap-2 rounded-full border border-sable/25 bg-vert/40 px-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-sable/95 backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-ocre-400" />
@@ -147,7 +147,7 @@ export default function Home() {
                   >
                     <path
                       d="M5 12.5l4.2 4.2L19 6.8"
-                      stroke="#D18D4C"
+                      stroke="#BC835C"
                       strokeWidth="2.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -165,7 +165,7 @@ export default function Home() {
                   >
                     <path
                       d="M5 12.5l4.2 4.2L19 6.8"
-                      stroke="#D18D4C"
+                      stroke="#BC835C"
                       strokeWidth="2.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -183,7 +183,7 @@ export default function Home() {
                   >
                     <path
                       d="M5 12.5l4.2 4.2L19 6.8"
-                      stroke="#D18D4C"
+                      stroke="#BC835C"
                       strokeWidth="2.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -627,7 +627,7 @@ export default function Home() {
             <path
               d="M0 20 C60 40 70 95 150 85 C220 76 240 30 300 45"
               fill="none"
-              stroke="#7fb0ba"
+              stroke="#7c9ab4"
               strokeWidth="16"
               strokeLinecap="round"
               opacity=".6"
@@ -635,7 +635,7 @@ export default function Home() {
             <path
               d="M40 130 C80 95 130 120 170 90 C210 60 240 80 300 95"
               fill="none"
-              stroke="#3f7c61"
+              stroke="#4a6b88"
               strokeWidth="10"
               strokeLinecap="round"
               opacity=".7"
@@ -647,8 +647,8 @@ export default function Home() {
               [238, 58],
             ].map(([x, y], i) => (
               <g key={i}>
-                <circle cx={x} cy={y} r="10" fill="#0e3a2c" opacity=".85" />
-                <circle cx={x} cy={y} r="3.2" fill="#D18D4C" />
+                <circle cx={x} cy={y} r="10" fill="#102a43" opacity=".85" />
+                <circle cx={x} cy={y} r="3.2" fill="#BC835C" />
               </g>
             ))}
           </svg>
