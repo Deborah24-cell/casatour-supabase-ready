@@ -5,6 +5,7 @@ import { LogoutButton } from "@/components/logout-button";
 import { createClient } from "@/lib/supabase/server";
 import {
   espacePourProfil,
+  espaceProDisponible,
   normaliserRole,
   ordreStatutsPro,
   roles,
@@ -94,8 +95,9 @@ export default async function EspaceProfessionnelPage() {
   const statutsValides = statutsProActifs(monProfil, dossiers);
   // Un candidat encore « voyageur » doit pouvoir suivre l’examen de son dossier.
   const candidatEnAttente = role === "voyageur" && dossiers.length > 0;
-  if (role !== "professionnel" && statutsValides.length === 0 && !candidatEnAttente) {
-    redirect(espacePourProfil(monProfil, dossiers));
+  // Un administrateur principal conserve son espace pro dès qu'il a un statut validé.
+  if (!espaceProDisponible(monProfil, dossiers) && !candidatEnAttente) {
+    redirect(espacePourProfil(monProfil, dossiers, { versEspacePro: true }));
   }
   const prenom = monProfil?.prenom?.trim() || user.email?.split("@")[0] || "professionnel";
   const nomComplet =
