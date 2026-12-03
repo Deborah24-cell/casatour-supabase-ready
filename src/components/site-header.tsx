@@ -8,131 +8,242 @@ import { useLangue } from "@/lib/i18n";
 import { LangueSelect } from "@/components/langue-select";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-const liens = [
-  { href: "/destinations", label: "Destinations" },
-  { href: "/guides", label: "Guides & séjours" },
-  { href: "/boutique", label: "Boutique" },
-  { href: "/communaute", label: "Communauté" },
-  { href: "/carte", label: "Carte" },
-  { href: "/videos", label: "Vidéos" },
+type Lien = { href: string; label: string; icone: string };
+
+/** Navigation principale, dans l'ordre : accueil (communauté), vidéos, destinations, guides, boutique, carte. */
+const liens: Lien[] = [
+  {
+    href: "/communaute",
+    label: "Accueil",
+    icone: "M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
+  },
+  {
+    href: "/videos",
+    label: "Vidéos",
+    icone: "M4 6.8A1.8 1.8 0 0 1 5.8 5h7.4A1.8 1.8 0 0 1 15 6.8v10.4A1.8 1.8 0 0 1 13.2 19H5.8A1.8 1.8 0 0 1 4 17.2zM15 10.5l5-3.2v9.4l-5-3.2",
+  },
+  {
+    href: "/destinations",
+    label: "Destinations",
+    icone: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.6 8.4l-2.2 5.2-5.2 2.2 2.2-5.2z",
+  },
+  {
+    href: "/guides",
+    label: "Guides & séjours",
+    icone: "M4.5 5.5A2.5 2.5 0 0 1 7 3h12v15H7a2.5 2.5 0 0 0-2.5 2.5zM19 18v3H7",
+  },
+  {
+    href: "/boutique",
+    label: "Boutique",
+    icone: "M5 8h14l-1 12.5H6zM9 8V6.5a3 3 0 0 1 6 0V8",
+  },
+  {
+    href: "/carte",
+    label: "Carte",
+    icone: "M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5zM9 4v13M15 6.5v13",
+  },
 ];
+
+const profil: Lien = {
+  href: "/espace/voyageur",
+  label: "Profil",
+  icone: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0",
+};
+
+const secondaires = [
+  { href: "/assistant", label: "Assistant touristique" },
+  { href: "/tableau-de-bord", label: "Tableau de bord pro" },
+];
+
+const barreMobile: Lien[] = [...liens, profil];
+
+function Icone({ d, taille, epais }: { d: string; taille: number; epais: number }) {
+  return (
+    <svg
+      width={taille}
+      height={taille}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path d={d} stroke="currentColor" strokeWidth={epais} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [ouvert, setOuvert] = useState(false);
   const { t } = useLangue();
+  const actif = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-encre/10 bg-sable/95 shadow-[0_8px_30px_-25px_rgba(22,34,29,0.45)] backdrop-blur-xl">
-      <div className="container-x flex h-[4.75rem] items-center justify-between gap-3 sm:h-20 sm:gap-4">
+    <>
+      {/* Rail vertical — version ordinateur */}
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[15.5rem] flex-col overflow-y-auto border-r border-encre/10 bg-sable/95 px-4 py-6 backdrop-blur-xl lg:flex">
         <Link
-          href="/"
-          className="group flex shrink-0 items-center"
-          onClick={() => setOuvert(false)}
-          aria-label="CasaTour, accueil"
+          href="/communaute"
+          className="group flex items-center"
+          aria-label="CasaTour, communauté"
         >
           <Image
             src="/images/logo-header.png"
             alt="CasaTour — Casamance, âme de l'Afrique"
             width={900}
             height={728}
-            sizes="(min-width: 640px) 72px, 60px"
+            sizes="72px"
             priority
-            className="h-12 w-auto transition-transform duration-300 group-hover:-rotate-1 sm:h-[3.65rem]"
+            className="h-12 w-auto transition-transform duration-300 group-hover:-rotate-1"
           />
         </Link>
 
-        <nav className="hidden items-center gap-0.5 rounded-full border border-encre/8 bg-surface/55 p-1 lg:flex" aria-label={t("Navigation principale")}>
+        <nav aria-label={t("Navigation principale")} className="mt-9 flex flex-1 flex-col gap-1">
           {liens.map((lien) => {
-            const actif = pathname.startsWith(lien.href);
+            const estActif = actif(lien.href);
             return (
               <Link
                 key={lien.href}
                 href={lien.href}
-                aria-current={actif ? "page" : undefined}
-                className={`whitespace-nowrap rounded-full px-2 py-2 text-[0.68rem] font-semibold transition-colors xl:px-3 xl:text-[0.78rem] ${
-                  actif ? "bg-vert text-sable" : "text-encre/70 hover:bg-sauge hover:text-vert"
+                aria-current={estActif ? "page" : undefined}
+                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.8125rem] transition-colors ${
+                  estActif
+                    ? "bg-vert/10 font-semibold text-vert"
+                    : "font-medium text-encre/65 hover:bg-sauge/60 hover:text-vert"
                 }`}
               >
-                {t(lien.label)}
+                <Icone d={lien.icone} taille={22} epais={estActif ? 2 : 1.6} />
+                <span className="truncate">{t(lien.label)}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <ThemeToggle />
-          <LangueSelect />
+        <div className="mt-6 space-y-2.5 border-t border-encre/10 pt-4">
+          <Link
+            href="/espace/voyageur"
+            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[0.75rem] font-medium text-encre/60 transition-colors hover:bg-sauge/60 hover:text-vert"
+          >
+            <Icone d={profil.icone} taille={18} epais={1.6} />
+            Mon espace
+          </Link>
+          <div className="flex items-center gap-2 px-1">
+            <ThemeToggle />
+            <LangueSelect />
+          </div>
           <Link
             href="/connexion"
-            className="hidden text-[0.8125rem] font-semibold text-encre/75 transition-colors hover:text-vert md:block"
+            className="block rounded-full border border-encre/15 px-3 py-2 text-center text-[0.75rem] font-semibold text-encre/75 transition-colors hover:border-vert/30 hover:text-vert"
           >
             {t("Se connecter")}
           </Link>
-          <Link href="/pro" className="btn btn-primary hidden md:inline-flex">
+          <Link href="/pro" className="btn btn-primary w-full !py-2 !text-[0.75rem]">
             {t("Devenir pro")}
           </Link>
-          <button
-            type="button"
-            onClick={() => setOuvert((v) => !v)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-encre/15 text-vert lg:hidden"
-            aria-expanded={ouvert}
-            aria-controls="menu-mobile"
-            aria-label={ouvert ? t("Fermer le menu") : t("Ouvrir le menu")}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              {ouvert ? (
-                <path
-                  d="M6 6l12 12M18 6L6 18"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              ) : (
-                <path
-                  d="M4 7h16M4 12h16M4 17h16"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              )}
-            </svg>
-          </button>
+          <p className="px-1 pt-1 text-[0.5625rem] leading-relaxed text-encre/35">
+            CasaTour · Casamance, Sénégal
+            <br />
+            Version de démonstration
+          </p>
         </div>
-      </div>
+      </aside>
 
-      {ouvert && (
-        <div id="menu-mobile" className="border-t border-encre/10 bg-sable shadow-xl lg:hidden">
-          <nav className="container-x flex flex-col gap-1 py-4" aria-label={t("Navigation mobile")}>
-            {[...liens, { href: "/assistant", label: "Assistant touristique" }].map((lien) => (
-              <Link
-                key={lien.href}
-                href={lien.href}
-                onClick={() => setOuvert(false)}
-                aria-current={pathname.startsWith(lien.href) ? "page" : undefined}
-                className={`rounded-xl px-3 py-3 text-sm font-semibold transition-colors ${pathname.startsWith(lien.href) ? "bg-sauge text-vert" : "text-encre/80 hover:bg-sable-100"}`}
-              >
-                {t(lien.label)}
-              </Link>
-            ))}
-            <Link
-              href="/tableau-de-bord"
-              onClick={() => setOuvert(false)}
-              className="rounded-xl px-3 py-2.5 text-sm font-semibold text-encre/80 hover:bg-sable-100"
+      {/* Bandeau — version mobile */}
+      <header className="sticky top-0 z-40 border-b border-encre/10 bg-sable/95 shadow-[0_8px_30px_-25px_rgba(22,34,29,0.45)] backdrop-blur-xl lg:hidden">
+        <div className="container-x flex h-[4.25rem] items-center justify-between gap-3">
+          <Link
+            href="/communaute"
+            className="group flex shrink-0 items-center"
+            onClick={() => setOuvert(false)}
+            aria-label="CasaTour, communauté"
+          >
+            <Image
+              src="/images/logo-header.png"
+              alt="CasaTour — Casamance, âme de l'Afrique"
+              width={900}
+              height={728}
+              sizes="60px"
+              priority
+              className="h-11 w-auto transition-transform duration-300 group-hover:-rotate-1"
+            />
+          </Link>
+
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setOuvert((v) => !v)}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-encre/15 text-vert"
+              aria-expanded={ouvert}
+              aria-controls="menu-mobile"
+              aria-label={ouvert ? t("Fermer le menu") : t("Ouvrir le menu")}
             >
-              {t("Tableau de bord pro")}
-            </Link>
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <Link href="/connexion" onClick={() => setOuvert(false)} className="btn btn-ghost">
-                {t("Se connecter")}
-              </Link>
-              <Link href="/pro" onClick={() => setOuvert(false)} className="btn btn-primary">
-                {t("Devenir pro")}
-              </Link>
-            </div>
-          </nav>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                {ouvert ? (
+                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
-      )}
-    </header>
+
+        {ouvert && (
+          <div id="menu-mobile" className="border-t border-encre/10 bg-sable shadow-xl">
+            <nav className="container-x flex flex-col gap-1 py-4" aria-label={t("Navigation mobile")}>
+              {secondaires.map((lien) => (
+                <Link
+                  key={lien.href}
+                  href={lien.href}
+                  onClick={() => setOuvert(false)}
+                  className="rounded-xl px-3 py-2.5 text-sm font-semibold text-encre/80 hover:bg-sable-100"
+                >
+                  {t(lien.label)}
+                </Link>
+              ))}
+              <div className="mt-3 flex items-center justify-between rounded-xl border border-encre/10 px-3 py-2">
+                <span className="text-[0.75rem] font-semibold text-encre/60">{t("Langue")}</span>
+                <LangueSelect />
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <Link href="/connexion" onClick={() => setOuvert(false)} className="btn btn-ghost">
+                  {t("Se connecter")}
+                </Link>
+                <Link href="/pro" onClick={() => setOuvert(false)} className="btn btn-primary">
+                  {t("Devenir pro")}
+                </Link>
+              </div>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      {/* Barre inférieure — version mobile */}
+      <nav
+        aria-label={t("Navigation mobile")}
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-encre/10 bg-sable/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_-25px_rgba(22,34,29,0.45)] backdrop-blur-xl lg:hidden"
+      >
+        <ul className="mx-auto flex max-w-xl items-stretch">
+          {barreMobile.map((lien) => {
+            const estActif = actif(lien.href);
+            return (
+              <li key={lien.href} className="flex-1">
+                <Link
+                  href={lien.href}
+                  aria-current={estActif ? "page" : undefined}
+                  className={`flex flex-col items-center gap-1 px-0.5 py-2 text-[0.5625rem] font-semibold transition-colors ${
+                    estActif ? "text-vert" : "text-encre/45 hover:text-vert"
+                  }`}
+                >
+                  <Icone d={lien.icone} taille={23} epais={estActif ? 2.1 : 1.6} />
+                  <span className="max-w-full truncate">{lien.label}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </>
   );
 }
