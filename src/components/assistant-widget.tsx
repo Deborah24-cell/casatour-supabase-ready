@@ -35,7 +35,7 @@ export function AssistantWidget() {
       <button
         type="button"
         onClick={() => setOuvert((v) => !v)}
-        className={`fixed bottom-5 right-5 flex items-center gap-2 rounded-full bg-vert px-4 py-3 text-sm font-semibold text-sable shadow-lg shadow-vert/25 transition hover:bg-vert-600 ${
+        className={`fixed right-5 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] flex items-center gap-2 rounded-full lg:bottom-5 bg-vert px-4 py-3 text-sm font-semibold text-sable shadow-lg shadow-vert/25 transition hover:bg-vert-600 ${
           pathname === "/" ? "z-30" : "z-50"
         }`}
         aria-expanded={ouvert}
@@ -58,7 +58,7 @@ export function AssistantWidget() {
       {ouvert && (
         <div
           id="assistant-panel"
-          className="fixed bottom-20 right-4 z-50 flex h-[min(30rem,75vh)] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-encre/10 bg-sable shadow-2xl"
+          className="fixed right-4 z-50 flex bottom-[calc(8.75rem+env(safe-area-inset-bottom))] lg:bottom-20 h-[min(30rem,75vh)] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-encre/10 bg-sable shadow-2xl"
         >
           <div className="flex items-start justify-between gap-3 border-b border-encre/10 bg-vert px-4 py-3.5 text-sable">
             <div>
