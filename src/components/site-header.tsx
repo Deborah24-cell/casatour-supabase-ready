@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useLangue } from "@/lib/i18n";
 import { LangueSelect } from "@/components/langue-select";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LogoutButton } from "@/components/logout-button";
+import { useEstConnecte } from "@/lib/use-session";
 
 type Lien = { href: string; label: string; icone: string; court?: string };
 
@@ -52,8 +54,12 @@ const secondaires = [
   { href: "/tableau-de-bord", label: "Tableau de bord pro" },
 ];
 
-// Tablette et téléphone : accueil, vidéos, destinations, guides et boutique (la carte reste sur ordinateur).
-const barreMobile: Lien[] = liens.slice(0, 5);
+// Une fois connecté, « Accueil » devient « Communauté ».
+const lienCommunaute: Lien = {
+  href: "/communaute",
+  label: "Communauté",
+  icone: "M8.5 11a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5zM2.5 19.5v-1.2a4.6 4.6 0 0 1 4.6-4.6h2.8a4.6 4.6 0 0 1 4.6 4.6v1.2M16.5 10.8a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6zM16.6 13.7h.5a4.4 4.4 0 0 1 4.4 4.4v1.4",
+};
 
 function Icone({ d, taille, epais }: { d: string; taille: number; epais: number }) {
   return (
@@ -94,16 +100,14 @@ function Logo({ hauteur, onClick }: { hauteur: string; onClick?: () => void }) {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const router = useRouter();
   const [ouvert, setOuvert] = useState(false);
   const { t } = useLangue();
+  // Une fois connecté, « Se connecter » laisse la place à « Mon espace » et « Déconnexion ».
+  const connecte = useEstConnecte();
   const actif = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  // Tous les boutons du header mènent à la connexion, sauf « Accueil ».
-  const versConnexion = (e: { preventDefault: () => void }) => {
-    e.preventDefault();
-    setOuvert(false);
-    router.push("/connexion");
-  };
+  // Connecté : la première entrée devient « Communauté » (desktop et barre mobile).
+  const liensAffiches: Lien[] = connecte ? [lienCommunaute, ...liens.slice(1)] : liens;
+  const barreMobileAffichee = liensAffiches.slice(0, 5);
 
   return (
     <>
@@ -116,7 +120,7 @@ export function SiteHeader() {
             aria-label={t("Navigation principale")}
             className="flex items-center gap-0.5 rounded-full border border-ivoire/15 bg-ivoire/5 p-1"
           >
-            {liens.map((lien) => {
+            {liensAffiches.map((lien) => {
               const estActif = actif(lien.href);
               return (
                 <Link
@@ -124,8 +128,6 @@ export function SiteHeader() {
                   href={lien.href}
                   aria-current={estActif ? "page" : undefined}
                   title={t(lien.label)}
-                  onClick={lien.href === "/" ? undefined : versConnexion}
-                  onAuxClick={lien.href === "/" ? undefined : versConnexion}
                   className={`whitespace-nowrap rounded-full px-2 py-2 text-[0.68rem] font-semibold transition-colors xl:px-3 xl:text-[0.78rem] ${
                     estActif
                       ? "bg-cuivre text-white"
@@ -141,18 +143,25 @@ export function SiteHeader() {
           <div className="flex shrink-0 items-center gap-2.5">
             <ThemeToggle />
             <LangueSelect sombre />
-            <Link
-              href="/connexion"
-              className="hidden whitespace-nowrap text-[0.8125rem] font-semibold text-sable/75 transition-colors hover:text-white xl:block"
-            >
-              {t("Se connecter")}
-            </Link>
-            <Link
-              href="/pro"
-              onClick={versConnexion}
-              onAuxClick={versConnexion}
-              className="btn btn-primary whitespace-nowrap"
-            >
+            {connecte ? (
+              <>
+                <Link
+                  href="/tableau-de-bord"
+                  className="hidden whitespace-nowrap text-[0.8125rem] font-semibold text-sable/75 transition-colors hover:text-white xl:block"
+                >
+                  {t("Mon espace")}
+                </Link>
+                <LogoutButton className="hidden whitespace-nowrap text-[0.8125rem] font-semibold text-sable/60 transition-colors hover:text-white xl:block" />
+              </>
+            ) : (
+              <Link
+                href="/connexion"
+                className="hidden whitespace-nowrap text-[0.8125rem] font-semibold text-sable/75 transition-colors hover:text-white xl:block"
+              >
+                {t("Se connecter")}
+              </Link>
+            )}
+            <Link href="/pro" className="btn btn-primary whitespace-nowrap">
               {t("Devenir pro")}
             </Link>
           </div>
@@ -192,8 +201,7 @@ export function SiteHeader() {
                 <Link
                   key={lien.href}
                   href={lien.href}
-                  onClick={versConnexion}
-                  onAuxClick={versConnexion}
+                  onClick={() => setOuvert(false)}
                   className="rounded-xl px-3 py-2.5 text-sm font-semibold text-sable/80 hover:bg-ivoire/10 hover:text-white"
                 >
                   {t(lien.label)}
@@ -204,19 +212,27 @@ export function SiteHeader() {
                 <LangueSelect sombre />
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <Link
-                  href="/connexion"
-                  onClick={() => setOuvert(false)}
-                  className="btn border border-sable/30 text-sable hover:bg-ivoire/10"
-                >
-                  {t("Se connecter")}
-                </Link>
-                <Link
-                  href="/pro"
-                  onClick={versConnexion}
-                  onAuxClick={versConnexion}
-                  className="btn btn-primary"
-                >
+                {connecte ? (
+                  <>
+                    <Link
+                      href="/tableau-de-bord"
+                      onClick={() => setOuvert(false)}
+                      className="btn border border-sable/30 text-sable hover:bg-ivoire/10"
+                    >
+                      {t("Mon espace")}
+                    </Link>
+                    <LogoutButton className="btn border border-sable/30 text-sable hover:bg-ivoire/10" />
+                  </>
+                ) : (
+                  <Link
+                    href="/connexion"
+                    onClick={() => setOuvert(false)}
+                    className="btn border border-sable/30 text-sable hover:bg-ivoire/10"
+                  >
+                    {t("Se connecter")}
+                  </Link>
+                )}
+                <Link href="/pro" onClick={() => setOuvert(false)} className="btn btn-primary">
                   {t("Devenir pro")}
                 </Link>
               </div>
@@ -231,14 +247,12 @@ export function SiteHeader() {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-ivoire/12 bg-marine/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_30px_-24px_rgba(8,24,42,0.75)] backdrop-blur-xl lg:hidden"
       >
         <ul className="mx-auto flex max-w-xl items-stretch">
-          {barreMobile.map((lien) => {
+          {barreMobileAffichee.map((lien) => {
             const estActif = actif(lien.href);
             return (
               <li key={lien.href} className="min-w-0 flex-1">
                 <Link
                   href={lien.href}
-                  onClick={lien.href === "/" ? undefined : versConnexion}
-                  onAuxClick={lien.href === "/" ? undefined : versConnexion}
                   aria-current={estActif ? "page" : undefined}
                   className={`flex w-full min-w-0 flex-col items-center gap-1 px-0.5 py-2 text-[0.5625rem] font-semibold transition-colors ${
                     estActif ? "text-cuivre-400" : "text-sable/55 hover:text-white"

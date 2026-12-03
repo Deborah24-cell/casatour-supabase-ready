@@ -17,6 +17,7 @@ import {
 } from "@/lib/data";
 import { activites, plats, temoignages, videos } from "@/lib/content";
 import { useLangue } from "@/lib/i18n";
+import { useEstConnecte } from "@/lib/use-session";
 
 const envies = [
   {
@@ -88,19 +89,28 @@ const chiffres = [
   { value: 4, label: "langues disponibles", icon: "language" as const },
 ];
 
+/** Le cookie de session existe déjà : on laisse la navigation se faire. */
+function sessionPresente() {
+  return typeof document !== "undefined" && document.cookie.includes("-auth-token");
+}
+
 export default function Home() {
   const { t } = useLangue();
   const router = useRouter();
+  const connecte = useEstConnecte();
 
-  // Sur l'accueil, toute action mène à la connexion : le visiteur doit avoir un compte.
+  // Un visiteur non connecté est envoyé vers la connexion. Un membre connecté
+  // navigue normalement, sinon chaque clic le ramenait sur /connexion.
   // Gère aussi les clics du milieu et Ctrl/⌘/Maj/Alt + clic, qui ouvrent sinon un onglet.
   const versConnexion = (event: MouseEvent<HTMLElement>) => {
+    if (connecte || sessionPresente()) return;
     if (!(event.target as HTMLElement).closest("a, button")) return;
     event.preventDefault();
     event.stopPropagation();
     router.push("/connexion");
   };
   const soumissionVersConnexion = (event: FormEvent<HTMLElement>) => {
+    if (connecte || sessionPresente()) return;
     event.preventDefault();
     event.stopPropagation();
     router.push("/connexion");

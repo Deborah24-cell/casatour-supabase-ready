@@ -2,12 +2,30 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 
-const routesPrivees = ["/admin", "/tableau-de-bord", "/espace", "/reservation", "/communaute"];
+/**
+ * Pages consultables sans compte : l'accueil (vitrine), la connexion,
+ * l'inscription, le mot de passe oublié, ainsi que les pages légales,
+ * d'aide et de contact. Tout le reste demande une session.
+ */
+const routesPubliques = [
+  "/",
+  "/connexion",
+  "/inscription",
+  "/mot-de-passe",
+  "/legal",
+  "/aide",
+  "/contact",
+];
 
-function estRoutePrivee(pathname: string) {
-  return routesPrivees.some(
-    (route) => pathname === route || pathname.startsWith(`${route}/`),
+function estRoutePublique(pathname: string) {
+  if (pathname.startsWith("/auth/")) return true;
+  return routesPubliques.some(
+    (route) => pathname === route || (route !== "/" && pathname.startsWith(`${route}/`)),
   );
+}
+
+function estPageDeConnexion(pathname: string) {
+  return pathname === "/connexion" || pathname === "/inscription";
 }
 
 export async function middleware(request: NextRequest) {
@@ -28,13 +46,25 @@ export async function middleware(request: NextRequest) {
     },
   });
 
+  // getUser() vérifie le jeton auprès de Supabase et rafraîchit la session :
+  // la connexion tient donc d'une page à l'autre sans redemander d'identifiants.
   const { data: { user } } = await supabase.auth.getUser();
-  if (estRoutePrivee(request.nextUrl.pathname) && !user) {
-    const destination = `${request.nextUrl.pathname}${request.nextUrl.search}`;
+  const { pathname, search } = request.nextUrl;
+
+  // Déjà connecté : inutile de repasser par le formulaire, on ouvre la communauté.
+  if (user && estPageDeConnexion(pathname)) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = "/communaute";
+    redirectUrl.search = "";
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  // Visiteur sans session sur une page protégée : direction la connexion.
+  if (!user && !estRoutePublique(pathname)) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/connexion";
     redirectUrl.search = "";
-    redirectUrl.searchParams.set("redirect", destination);
+    redirectUrl.searchParams.set("redirect", `${pathname}${search}`);
     return NextResponse.redirect(redirectUrl);
   }
 
@@ -42,11 +72,8 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
+  // Toutes les pages, sauf les fichiers statiques et les routes API techniques.
   matcher: [
-    "/admin/:path*",
-    "/tableau-de-bord/:path*",
-    "/espace/:path*",
-    "/reservation/:path*",
-    "/communaute/:path*",
+    "/((?!_next/static|_next/image|images|api|favicon.ico|icon.png|robots.txt|sitemap.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|css|js|txt|xml|woff2?)$).*)",
   ],
 };
