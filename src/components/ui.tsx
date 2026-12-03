@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 export function Etoiles({ note, taille = 12 }: { note: number; taille?: number }) {
   return (
     <span className="inline-flex items-center gap-1">
-      <svg width={taille} height={taille} viewBox="0 0 24 24" fill="#C2722A" aria-hidden="true">
+      <svg width={taille} height={taille} viewBox="0 0 24 24" fill="#A66A43" aria-hidden="true">
         <path d="M12 2.8l2.8 6 6.5.9-4.7 4.5 1.1 6.5L12 17.6 6.3 20.7l1.1-6.5L2.7 9.7l6.5-.9L12 2.8z" />
       </svg>
       <span className="font-semibold">{note.toFixed(1)}</span>

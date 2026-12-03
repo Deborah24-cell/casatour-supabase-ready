@@ -33,7 +33,7 @@ export function DestinationCard({
           {t(destination.categorie)}
         </span>
         <span className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-vert/85 px-2.5 py-1 text-[0.6875rem] font-semibold text-sable backdrop-blur">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="#D18D4C" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="#BC835C" aria-hidden="true">
             <path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5 6.1 20.7l1.2-6.6L2.5 9.5l6.6-.9L12 2.5z" />
           </svg>
           {destination.note.toFixed(1)}

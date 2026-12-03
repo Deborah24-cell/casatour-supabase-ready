@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-sable: #faf6ee;
-  --color-sable-100: #f4ecde;
-  --color-sable-200: #e9dcc7;
-  --color-sable-300: #d9c6a9;
-  --color-vert: #0e3a2c;
-  --color-vert-700: #0a2c21;
-  --color-vert-600: #16543f;
-  --color-vert-400: #3f7c61;
-  --color-sauge: #e3ede3;
-  --color-sauge-200: #cfe0d1;
-  --color-ocre: #c2722a;
-  --color-ocre-400: #d18d4c;
-  --color-ocre-100: #f6e7d3;
-  --color-lagune: #1b5c68;
-  --color-encre: #16221d;
+  --color-sable: #f4ebdd;
+  --color-sable-100: #efe3d1;
+  --color-sable-200: #e5d6c0;
+  --color-sable-300: #d8c4a8;
+  --color-vert: #102a43;
+  --color-vert-700: #0b1e31;
+  --color-vert-600: #1b3d5c;
+  --color-vert-400: #4a6b88;
+  --color-sauge: #efe7da;
+  --color-sauge-200: #e3d6c4;
+  --color-ocre: #a66a43;
+  --color-ocre-400: #bc835c;
+  --color-ocre-100: #f0e1d3;
+  --color-lagune: #2c5573;
+  --color-encre: #14222f;
   --color-surface: #ffffff;
 }
 
@@ -96,12 +96,12 @@
   }
 
   .btn-ocre {
-    background-color: #a85a1b;
+    background-color: var(--color-ocre);
     color: #fff;
   }
 
   .btn-ocre:hover {
-    background-color: #8f4a17;
+    background-color: #8f5735;
   }
 
   .btn-ghost {
@@ -242,7 +242,7 @@
 
 .leaflet-container {
   font-family: var(--font-sans);
-  background: #eaf0e4;
+  background: #efe9df;
 }
 
 .leaflet-control-attribution {
@@ -271,7 +271,7 @@
   font-size: 0.6rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #7a7a72;
+  color: #79746c;
 }
 
 .ct-popup a {
@@ -356,22 +356,22 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 .dark {
-  --color-surface: #16231a;
-  --color-sable: #0f1a14;
-  --color-sable-100: #162319;
-  --color-sable-200: #223326;
-  --color-sable-300: #304535;
-  --color-vert: #e6f0e4;
-  --color-vert-700: #cfe3cc;
-  --color-vert-600: #b8d6b4;
-  --color-vert-400: #7fb38a;
-  --color-sauge: #1a2a20;
-  --color-sauge-200: #223326;
-  --color-ocre: #e0a05c;
-  --color-ocre-400: #e8b87a;
-  --color-ocre-100: #3a2614;
-  --color-lagune: #7ab8c4;
-  --color-encre: #e6f0e4;
+  --color-surface: #0e1b27;
+  --color-sable: #0b1622;
+  --color-sable-100: #12222f;
+  --color-sable-200: #1b3040;
+  --color-sable-300: #274356;
+  --color-vert: #dce7f2;
+  --color-vert-700: #c6d7e7;
+  --color-vert-600: #b0c7db;
+  --color-vert-400: #7c9ab4;
+  --color-sauge: #162532;
+  --color-sauge-200: #1d3140;
+  --color-ocre: #c78659;
+  --color-ocre-400: #d49a70;
+  --color-ocre-100: #3a2a1d;
+  --color-lagune: #7fb3cb;
+  --color-encre: #e4ecf3;
 }
 
 .dark body,
@@ -380,7 +380,7 @@
 }
 
 .dark .leaflet-container {
-  background: #16231a;
+  background: #0e1b27;
 }
 
 .dark .field::placeholder {
