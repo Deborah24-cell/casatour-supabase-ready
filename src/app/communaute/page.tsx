@@ -20,40 +20,6 @@ const sujets = [
   { tag: "#CarnetDeVoyage", posts: 19 },
 ];
 
-const navigation = [
-  {
-    label: "Fil d’actualité",
-    href: "/communaute",
-    actif: true,
-    icone: "M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-9.5z",
-  },
-  {
-    label: "Explorer",
-    href: "/destinations",
-    icone: "M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5 5-2z",
-  },
-  {
-    label: "Guides & pros",
-    href: "/guides",
-    icone: "M12 3l8 4v6c0 4.4-3.4 7.3-8 8-4.6-.7-8-3.6-8-8V7l8-4z",
-  },
-  {
-    label: "Activités",
-    href: "/guides?type=activite",
-    icone: "M4 18l5-5 3 3 7-7M15 9h5v5",
-  },
-  {
-    label: "Vidéothèque",
-    href: "/videos",
-    icone: "M4 6h11v12H4zM15 10l5-3v10l-5-3",
-  },
-  {
-    label: "Mon espace",
-    href: "/espace",
-    icone: "M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20.5a7.5 7.5 0 0115 0",
-  },
-];
-
 export default async function CommunautePage({
   searchParams,
 }: {
@@ -99,81 +65,13 @@ export default async function CommunautePage({
   return (
     <div className="bg-sable-50 pb-10">
       <div className="container-x pt-5">
-        <nav aria-label="Fil d'Ariane" className="mb-4 text-[0.625rem] text-encre/40">
-          <Link href="/" className="transition-colors hover:text-vert">
-            Accueil
-          </Link>
-          <span className="px-2 text-encre/25">/</span>
-          <span className="text-encre/60">Communauté</span>
-        </nav>
-
-        <div className="grid gap-5 lg:grid-cols-[15.5rem_minmax(0,40rem)] lg:justify-center xl:grid-cols-[15.5rem_minmax(0,1fr)_19rem] xl:justify-start xl:gap-6">
-          {/* Rail de navigation */}
-          <aside className="hidden min-w-0 space-y-3 lg:sticky lg:top-24 lg:block lg:self-start">
-            <div className="overflow-hidden rounded-xl border border-encre/10 bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
-              <div className="h-16 bg-vert">
-                <div className="h-full w-full bg-[radial-gradient(circle_at_20%_20%,rgba(201,162,77,0.35),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(246,241,231,0.16),transparent_50%)]" />
-              </div>
-              <div className="-mt-6 px-4 pb-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ocre-100 text-sm font-semibold text-ocre ring-4 ring-white">
-                  VS
-                </span>
-                <p className="mt-2 text-[0.8125rem] font-semibold text-vert">Vous</p>
-                <p className="text-[0.625rem] text-encre/45">Voyageur · Casamance</p>
-                <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-encre/8 pt-3 text-[0.625rem]">
-                  <div>
-                    <dt className="text-encre/40">Publications</dt>
-                    <dd className="font-semibold text-vert">4</dd>
-                  </div>
-                  <div>
-                    <dt className="text-encre/40">Abonnements</dt>
-                    <dd className="font-semibold text-vert">6</dd>
-                  </div>
-                </dl>
-                <Link
-                  href="/espace/voyageur"
-                  className="mt-3 block rounded-md border border-vert/20 px-2.5 py-1.5 text-center text-[0.6875rem] font-semibold text-vert transition hover:bg-vert hover:text-sable"
-                >
-                  Mon espace voyageur
-                </Link>
-              </div>
-            </div>
-
-            <nav
-              aria-label="Navigation de la communauté"
-              className="rounded-xl border border-encre/10 bg-surface p-1.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
-            >
-              <ul>
-                {navigation.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      aria-current={item.actif ? "page" : undefined}
-                      className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[0.75rem] transition ${
-                        item.actif
-                          ? "bg-vert/5 font-semibold text-vert"
-                          : "font-medium text-encre/60 hover:bg-sable-100 hover:text-encre"
-                      }`}
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-                        <path d={item.icone} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <p className="px-2 text-[0.5625rem] leading-relaxed text-encre/35">
-              CasaTour · Casamance, Sénégal
-              <br />
-              Version de démonstration
-            </p>
-          </aside>
-
+        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_19rem] xl:items-start xl:gap-6">
           {/* Fil central */}
-          <div role="region" aria-label="Fil d’actualité" className="min-w-0">
+          <div
+            role="region"
+            aria-label="Fil d’actualité"
+            className="mx-auto w-full min-w-0 max-w-[40rem] xl:mx-0"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h1 className="font-display text-2xl leading-tight text-vert">Communauté</h1>
@@ -185,26 +83,6 @@ export default async function CommunautePage({
                 Créer une publication
               </Link>
             </div>
-
-            <nav
-              aria-label="Navigation rapide"
-              className="mt-3 flex gap-1 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
-            >
-              {navigation.slice(0, 5).map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  aria-current={item.actif ? "page" : undefined}
-                  className={`whitespace-nowrap rounded-md border px-2.5 py-1.5 text-[0.6875rem] font-semibold transition ${
-                    item.actif
-                      ? "border-vert bg-vert text-sable"
-                      : "border-encre/12 bg-surface text-encre/55 hover:border-vert/30 hover:text-vert"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
 
             <div className="mt-4 -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <Link
@@ -258,13 +136,13 @@ export default async function CommunautePage({
               <ul className="divide-y divide-encre/8">
                 {aSuivre.map((pro) => (
                   <li key={pro.slug} className="flex items-center gap-2.5 px-4 py-2.5">
-                                          <Link
-                        href={`/communaute/${pro.slug}`}
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sauge text-[0.625rem] font-semibold text-vert transition hover:bg-vert hover:text-sable"
-                        aria-label={`Profil de ${pro.nom}`}
-                      >
-                        {pro.initiales}
-                      </Link>
+                    <Link
+                      href={`/communaute/${pro.slug}`}
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sauge text-[0.625rem] font-semibold text-vert transition hover:bg-vert hover:text-sable"
+                      aria-label={`Profil de ${pro.nom}`}
+                    >
+                      {pro.initiales}
+                    </Link>
                     <div className="min-w-0 flex-1">
                       <Link
                         href={`/communaute/${pro.slug}`}
