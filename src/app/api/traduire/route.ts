@@ -24,9 +24,18 @@ const globalCache = globalThis as typeof globalThis & {
 const cache = (globalCache.__casatourTraductions ??= new Map<string, string>());
 const requetes = (globalCache.__casatourTraductionsRequetes ??= new Map<string, number[]>());
 
+const MAX_ADRESSES = 5000;
+const MAX_TRADUCTIONS = 5000;
+
 function tropDeRequetes(ip: string) {
   const maintenant = Date.now();
   const fenetre = 5 * 60 * 1000;
+  // Purge des adresses inactives : la Map ne doit pas croître sans limite.
+  if (requetes.size > MAX_ADRESSES) {
+    for (const [adresse, horodatages] of requetes) {
+      if (!horodatages.some((t) => maintenant - t < fenetre)) requetes.delete(adresse);
+    }
+  }
   const recentes = (requetes.get(ip) ?? []).filter((t) => maintenant - t < fenetre);
   if (recentes.length >= 2000) return true;
   recentes.push(maintenant);
@@ -145,7 +154,15 @@ export async function POST(request: Request) {
         const traduction = traductions[j];
         const plausible =
           !traduction || texte.length < 15 || traduction.length >= texte.length * 0.35;
-        if (traduction && plausible) cache.set(`${langue}\u0000${texte}`, traduction);
+        if (traduction && plausible) {
+          cache.set(`${langue}\u0000${texte}`, traduction);
+          // Cache borné : on oublie les traductions les plus anciennes.
+          while (cache.size > MAX_TRADUCTIONS) {
+            const plusAncienne = cache.keys().next().value;
+            if (plusAncienne === undefined) break;
+            cache.delete(plusAncienne);
+          }
+        }
       });
     });
     if (i + 2 < lots.length) await new Promise((resolve) => setTimeout(resolve, 150));

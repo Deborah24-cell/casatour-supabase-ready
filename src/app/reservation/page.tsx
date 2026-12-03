@@ -140,7 +140,7 @@ export default async function ReservationPage({
               prix={cible.prix}
               unite={cible.unite}
               offreSlug={activite?.slug ?? destination?.slug}
-              prestataireSlug={guidePrincipal?.slug ?? destination?.slug}
+              prestataireSlug={guidePrincipal?.slug ?? destination?.prestataireSlug}
             />
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { fcfa } from "@/lib/data";
 import { createClient } from "@/lib/supabase/browser";
@@ -22,9 +22,25 @@ export function BookingForm({
 }) {
   const router = useRouter();
   const [personnes, setPersonnes] = useState(2);
+  const [aujourdhui, setAujourdhui] = useState("");
+  const [arrivee, setArrivee] = useState("");
+  const [depart, setDepart] = useState("");
+  const [sansPrestataire, setSansPrestataire] = useState(false);
   const [envoye, setEnvoye] = useState(false);
   const [chargement, setChargement] = useState(false);
   const [erreur, setErreur] = useState("");
+
+  // Dates calculées côté navigateur : éviter les valeurs figées qui deviennent passées.
+  useEffect(() => {
+    const jour = (decalage: number) => {
+      const date = new Date();
+      date.setDate(date.getDate() + decalage);
+      return date.toISOString().slice(0, 10);
+    };
+    setAujourdhui(jour(0));
+    setArrivee(jour(7));
+    setDepart(jour(9));
+  }, []);
 
   async function soumettre(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -42,14 +58,14 @@ export function BookingForm({
       return;
     }
 
-    const arrivee = String(form.get("arrivee") ?? "");
-    const depart = String(form.get("depart") ?? "");
     if (depart < arrivee) {
       setErreur("La date de départ doit être postérieure ou égale à la date d’arrivée.");
       return;
     }
 
-    // La demande est rattachée au prestataire actif propriétaire de l'offre, s'il existe.
+    // La demande est rattachée au prestataire actif propriétaire de l'offre s'il existe.
+    // Sinon elle est enregistrée sans destinataire : l'administration l'attribue, ce qui
+    // évite de bloquer la réservation tant que le catalogue n'est pas administrable.
     let prestataireId: string | null = null;
     if (prestataireSlug) {
       const { data } = await supabase
@@ -59,12 +75,6 @@ export function BookingForm({
         .eq("statut", "actif")
         .maybeSingle();
       prestataireId = (data as { id: string } | null)?.id ?? null;
-      if (!prestataireId) {
-        setErreur(
-          "Cette offre n’est pas encore reliée à un professionnel actif. L’administration doit d’abord publier sa fiche.",
-        );
-        return;
-      }
     }
 
     const payload: Record<string, unknown> = {
@@ -79,6 +89,7 @@ export function BookingForm({
       message: String(form.get("message") ?? "").trim() || null,
     };
     if (prestataireId) payload.prestataire_id = prestataireId;
+    setSansPrestataire(!prestataireId);
 
     setChargement(true);
     const { error } = await supabase.from("reservation_requests").insert(payload);
@@ -97,9 +108,11 @@ export function BookingForm({
     return (
       <div className="rounded-xl bg-sauge p-4">
         <p className="text-sm font-bold text-vert">Demande enregistrée</p>
-        <p className="mt-2 text-[0.8125rem] leading-relaxed text-vert-600">
-          Votre demande a bien été transmise. Aucun paiement n’a été effectué.
-        </p>
+                <p className="mt-2 text-[0.8125rem] leading-relaxed text-vert-600">
+            {sansPrestataire
+              ? "Votre demande est enregistrée : l’équipe CasaTour l’attribue au professionnel de cette offre. Aucun paiement n’a été effectué."
+              : "Votre demande a bien été transmise. Aucun paiement n’a été effectué."}
+          </p>
         <button
           type="button"
           onClick={() => setEnvoye(false)}
@@ -131,7 +144,12 @@ export function BookingForm({
             type="date"
             required
             className="field"
-            defaultValue="2026-12-12"
+            value={arrivee}
+            min={aujourdhui || undefined}
+            onChange={(e) => {
+              setArrivee(e.target.value);
+              if (depart && e.target.value > depart) setDepart(e.target.value);
+            }}
           />
         </div>
         <div>
@@ -144,7 +162,9 @@ export function BookingForm({
             type="date"
             required
             className="field"
-            defaultValue="2026-12-14"
+            value={depart}
+            min={arrivee || aujourdhui || undefined}
+            onChange={(e) => setDepart(e.target.value)}
           />
         </div>
       </div>

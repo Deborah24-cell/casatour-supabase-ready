@@ -32,9 +32,16 @@ type MessageEntrant = { role: "user" | "assistant"; content: string };
 const historique = new Map<string, number[]>();
 const FENETRE = 10 * 60 * 1000;
 const MAX = 20;
+// Plafond d'adresses mémorisées : sans purge, la Map grossirait indéfiniment.
+const MAX_ADRESSES = 5000;
 
 function autorise(ip: string) {
   const maintenant = Date.now();
+  if (historique.size > MAX_ADRESSES) {
+    for (const [adresse, horodatages] of historique) {
+      if (!horodatages.some((t) => maintenant - t < FENETRE)) historique.delete(adresse);
+    }
+  }
   const recent = (historique.get(ip) ?? []).filter((t) => maintenant - t < FENETRE);
   if (recent.length >= MAX) {
     historique.set(ip, recent);

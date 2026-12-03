@@ -25,6 +25,7 @@ export function OrderForm({
   const [envoye, setEnvoye] = useState(false);
   const [chargement, setChargement] = useState(false);
   const [erreur, setErreur] = useState("");
+  const [sansPrestataire, setSansPrestataire] = useState(false);
   const frais = livraison === "Dakar" ? 2500 : livraison === "Régions" ? 4500 : 0;
 
   async function soumettre(e: React.FormEvent<HTMLFormElement>) {
@@ -42,7 +43,8 @@ export function OrderForm({
       return;
     }
 
-    // La commande est rattachée à l'artisan actif propriétaire du produit.
+    // La commande est rattachée à l'artisan actif propriétaire du produit s'il existe.
+    // Sinon elle reste sans destinataire et l'administration l'attribue.
     let prestataireId: string | null = null;
     if (prestataireSlug) {
       const { data } = await supabase
@@ -53,12 +55,6 @@ export function OrderForm({
         .eq("statut", "actif")
         .maybeSingle();
       prestataireId = (data as { id: string } | null)?.id ?? null;
-      if (!prestataireId) {
-        setErreur(
-          "Ce produit n’est pas encore relié à un artisan actif. L’administration doit d’abord publier sa fiche.",
-        );
-        return;
-      }
     }
 
     const payload: Record<string, unknown> = {
@@ -71,6 +67,7 @@ export function OrderForm({
       mode,
     };
     if (prestataireId) payload.prestataire_id = prestataireId;
+    setSansPrestataire(!prestataireId);
 
     setChargement(true);
     const { error } = await supabase.from("product_orders").insert(payload);
@@ -99,6 +96,12 @@ export function OrderForm({
           {mode === "immediate"
             ? "L’artisan reçoit la commande dans son espace et peut la confirmer. Aucun paiement n’est débité à cette étape."
             : "L’artisan examine la faisabilité de la pièce personnalisée. Sa réponse arrive dans votre espace voyageur, rubrique Commandes."}
+          {sansPrestataire && (
+            <>
+              {" "}
+              L’équipe CasaTour attribue la commande à l’artisan de ce produit, qui la confirme ensuite.
+            </>
+          )}
         </p>
         <button
           type="button"

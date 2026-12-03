@@ -29,6 +29,8 @@ export type Destination = {
   note: number;
   avis: number;
   aPartirDe: number;
+  /** Slug de la fiche prestataire capable de traiter une demande sur cette destination. */
+  prestataireSlug: string;
   coordonnees: { lat: number; lng: number };
   activites: string[];
   lieuxADecouvrir?: string[];
@@ -37,6 +39,7 @@ export type Destination = {
 export const destinations: Destination[] = [
   {
     slug: "cap-skirring",
+    prestataireSlug: "villa-des-palmiers",
     zone: "basse",
     nom: "Cap Skirring",
     sousTitre: "La plage qui a fait la réputation de la Casamance",
@@ -65,6 +68,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "ile-de-carabane",
+    prestataireSlug: "campement-le-bolong",
     zone: "basse",
     nom: "Île de Carabane",
     sousTitre: "Une île sans voiture, entre rizières et mangrove",
@@ -93,6 +97,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "oussouye",
+    prestataireSlug: "malick-sane",
     zone: "moyenne",
     nom: "Oussouye",
     sousTitre: "Le royaume diola et ses forêts sacrées",
@@ -121,6 +126,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "mlomp",
+    prestataireSlug: "fatou-coly",
     zone: "moyenne",
     nom: "Mlomp",
     sousTitre: "Les cases à impluvium, architecture du XVIIIe siècle",
@@ -149,6 +155,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "ziguinchor",
+    prestataireSlug: "awa-diatta",
     zone: "basse",
     nom: "Ziguinchor",
     sousTitre: "La capitale tranquille de la Basse-Casamance",
@@ -177,6 +184,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "kafountine",
+    prestataireSlug: "bokk-artisanat",
     zone: "basse",
     nom: "Kafountine",
     sousTitre: "Villages de pêcheurs et plages sans fin",
@@ -205,6 +213,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "elinkine",
+    prestataireSlug: "campement-le-bolong",
     zone: "basse",
     nom: "Elinkine",
     sousTitre: "Le point de départ des bolongs",
@@ -233,6 +242,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "enampor",
+    prestataireSlug: "malick-sane",
     zone: "moyenne",
     nom: "Enampor",
     sousTitre: "Un village fortifié en bord de mangrove",
@@ -261,6 +271,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "sedhiou",
+    prestataireSlug: "awa-diatta",
     zone: "moyenne",
     nom: "Sédhiou",
     sousTitre: "La verdoyante, entre rizières et fleuve",
@@ -300,6 +311,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "kolda",
+    prestataireSlug: "malick-sane",
     zone: "haute",
     nom: "Kolda",
     sousTitre: "Le Fouladou, entre savane et fleuve",

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/browser";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -20,6 +20,16 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
   const [chargement, setChargement] = useState(false);
   const [erreur, setErreur] = useState("");
   const [message, setMessage] = useState("");
+
+  // Message en provenance de /auth/callback (lien de confirmation ou de réinitialisation).
+  useEffect(() => {
+    const erreur = new URLSearchParams(window.location.search).get("erreur");
+    if (erreur === "confirmation") {
+      setErreur(
+        "Ce lien de confirmation est invalide ou a expiré. Demandez un nouveau lien, ou connectez-vous si votre adresse est déjà confirmée.",
+      );
+    }
+  }, []);
 
   async function soumettre(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -58,7 +68,7 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
   return <form onSubmit={soumettre} className="space-y-3.5">
     {mode === "inscription" && <div className="grid grid-cols-2 gap-2"><div><label htmlFor="prenom" className="label">Prénom</label><input id="prenom" name="prenom" required className="field" placeholder="Awa" autoComplete="given-name" /></div><div><label htmlFor="nom" className="label">Nom</label><input id="nom" name="nom" required className="field" placeholder="Diatta" autoComplete="family-name" /></div></div>}
     <div><label htmlFor="identifiant" className="label">Adresse e-mail</label><input id="identifiant" name="identifiant" type="email" required className="field" placeholder="vous@exemple.com" autoComplete={mode === "connexion" ? "username" : "email"} /></div>
-    <div><div className="flex items-baseline justify-between"><label htmlFor="mdp" className="label">Mot de passe</label>{mode === "connexion" && <Link href="/aide" className="mb-1 text-[0.6875rem] font-semibold text-ocre hover:text-vert">Mot de passe oublié ?</Link>}</div><div className="relative"><input id="mdp" name="mdp" type={afficherMdp ? "text" : "password"} required minLength={mode === "inscription" ? 12 : undefined} className="field pr-16" placeholder={mode === "inscription" ? "12 caractères minimum" : "Votre mot de passe"} autoComplete={mode === "connexion" ? "current-password" : "new-password"} /><button type="button" onClick={() => setAfficherMdp((v) => !v)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-[0.625rem] font-semibold text-encre/50 hover:text-vert">{afficherMdp ? "Masquer" : "Afficher"}</button></div></div>
+    <div><div className="flex items-baseline justify-between"><label htmlFor="mdp" className="label">Mot de passe</label>{mode === "connexion" && <Link href="/mot-de-passe" className="mb-1 text-[0.6875rem] font-semibold text-ocre hover:text-vert">Mot de passe oublié ?</Link>}</div><div className="relative"><input id="mdp" name="mdp" type={afficherMdp ? "text" : "password"} required minLength={mode === "inscription" ? 12 : undefined} className="field pr-16" placeholder={mode === "inscription" ? "12 caractères minimum" : "Votre mot de passe"} autoComplete={mode === "connexion" ? "current-password" : "new-password"} /><button type="button" onClick={() => setAfficherMdp((v) => !v)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-[0.625rem] font-semibold text-encre/50 hover:text-vert">{afficherMdp ? "Masquer" : "Afficher"}</button></div></div>
     {mode === "inscription" && <label className="flex items-start gap-2 text-[0.6875rem] leading-relaxed text-encre/55"><input type="checkbox" required className="mt-0.5 accent-vert" /><span>J’accepte les <Link href="/legal" className="font-semibold text-vert underline underline-offset-2">conditions générales</Link> et la <Link href="/legal" className="font-semibold text-vert underline underline-offset-2">politique de confidentialité</Link>.</span></label>}
     {erreur && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-[0.6875rem] leading-relaxed text-red-700">{erreur}</p>}
     <button type="submit" disabled={chargement} className="btn btn-primary w-full disabled:cursor-wait disabled:opacity-60">{chargement ? "Patientez…" : mode === "connexion" ? "Se connecter" : "Créer mon compte"}</button>
