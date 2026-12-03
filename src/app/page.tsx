@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import type { FormEvent, MouseEvent } from "react";
 import { SearchBar } from "@/components/search-bar";
 import { DestinationCard } from "@/components/destination-card";
 import { ProductCard, ProfessionalCard } from "@/components/cards";
@@ -88,6 +90,20 @@ const chiffres = [
 
 export default function Home() {
   const { t } = useLangue();
+  const router = useRouter();
+
+  // Sur l'accueil, toute action mène à la connexion : le visiteur doit avoir un compte.
+  const versConnexion = (event: MouseEvent<HTMLElement>) => {
+    if (!(event.target as HTMLElement).closest("a, button")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    router.push("/connexion");
+  };
+  const soumissionVersConnexion = (event: FormEvent<HTMLElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    router.push("/connexion");
+  };
   const compteZone = (zone: "basse" | "moyenne" | "haute") =>
     destinations.filter((destination) => destination.zone === zone).length;
   const prosVedettes = [
@@ -99,7 +115,7 @@ export default function Home() {
   const produitsVedettes = produits.slice(0, 3);
 
   return (
-    <>
+    <div onClickCapture={versConnexion} onSubmitCapture={soumissionVersConnexion}>
       <section className="home-hero-section pt-4 sm:pt-6">
         <div className="container-x">
           <div className="home-hero group relative isolate min-h-[600px] overflow-hidden rounded-[1.5rem] bg-marine shadow-[0_30px_90px_-42px_rgba(10,44,33,0.75)] sm:rounded-[2rem] lg:min-h-[700px]">
@@ -779,6 +795,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -45,12 +45,6 @@ const liens: Lien[] = [
   },
 ];
 
-const profil: Lien = {
-  href: "/espace/voyageur",
-  label: "Profil",
-  icone: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0",
-};
-
 const secondaires = [
   { href: "/communaute", label: "Communauté" },
   { href: "/comptes", label: "Comptes et interfaces" },
@@ -58,8 +52,8 @@ const secondaires = [
   { href: "/tableau-de-bord", label: "Tableau de bord pro" },
 ];
 
-// Tablette et téléphone : accueil, vidéos, destinations, guides, boutique et profil (la carte reste sur ordinateur).
-const barreMobile: Lien[] = [...liens.slice(0, 5), profil];
+// Tablette et téléphone : accueil, vidéos, destinations, guides et boutique (la carte reste sur ordinateur).
+const barreMobile: Lien[] = liens.slice(0, 5);
 
 function Icone({ d, taille, epais }: { d: string; taille: number; epais: number }) {
   return (
@@ -136,14 +130,6 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2.5">
-            <Link
-              href={profil.href}
-              title="Mon espace"
-              aria-label="Mon espace"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-sable/70 transition-colors hover:bg-ivoire/10 hover:text-white"
-            >
-              <Icone d={profil.icone} taille={19} epais={1.6} />
-            </Link>
             <ThemeToggle />
             <LangueSelect sombre />
             <Link
