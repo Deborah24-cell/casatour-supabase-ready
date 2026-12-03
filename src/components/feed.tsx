@@ -607,7 +607,7 @@ export function Feed({ publications }: { publications: Publication[] }) {
       if (videoFichier && video) {
         const extension = videoFichier.name.split(".").pop()?.replace(/[^a-zA-Z0-9]/g, "") || "mp4";
         const chemin = `${user.id}/${crypto.randomUUID()}.${extension}`;
-        const { error } = await supabase.storage.from("communaute").upload(chemin, videoFichier, {
+        const { error } = await supabase.storage.from("communaute").upload(chemin, blob, {
           contentType: videoFichier.type || "video/mp4",
           upsert: false,
         });
@@ -672,7 +672,7 @@ export function Feed({ publications }: { publications: Publication[] }) {
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ocre-100 text-[0.75rem] font-semibold text-ocre">
             VS
           </span>
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <label htmlFor="nouvelle-publication" className="sr-only">
               Partager une expérience
             </label>
@@ -765,7 +765,7 @@ export function Feed({ publications }: { publications: Publication[] }) {
             )}
 
             <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5">
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => photosRef.current?.click()}
