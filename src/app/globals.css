@@ -63,6 +63,12 @@
   p {
     text-wrap: pretty;
   }
+
+  /* Listes déroulantes natives : mêmes surfaces et textes que le reste du site. */
+  select option {
+    background-color: var(--color-surface);
+    color: var(--color-encre);
+  }
 }
 
 @layer components {

@@ -72,7 +72,7 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
             name="cat"
             value={cat}
             onChange={(e) => setCat(e.target.value)}
-            className="w-full min-w-0 appearance-none bg-transparent text-sm text-encre outline-none [color-scheme:light]"
+            className="w-full min-w-0 appearance-none bg-transparent text-sm text-encre outline-none"
           >
             <option value="">{t("Toutes les catégories")}</option>
             {categories.map((categorie) => (

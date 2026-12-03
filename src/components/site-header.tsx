@@ -76,7 +76,7 @@ function Logo({ hauteur, onClick }: { hauteur: string; onClick?: () => void }) {
     <Link
       href="/"
       onClick={onClick}
-      className="group flex shrink-0 items-center rounded-2xl bg-ivoire/95 px-3 py-1.5 shadow-[0_10px_25px_-22px_rgba(8,24,42,0.9)]"
+      className="group flex shrink-0 items-center"
       aria-label="CasaTour, accueil"
     >
       <Image

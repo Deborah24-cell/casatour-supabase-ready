@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { langues, useLangue, type Langue } from "@/lib/i18n";
 
-export function LangueSelect({ sombre = false }: { sombre?: boolean }) {
+export function LangueSelect({ sombre = false, versLeHaut = false }: { sombre?: boolean; versLeHaut?: boolean }) {
   const { langue, changerLangue, t } = useLangue();
   const [ouvert, setOuvert] = useState(false);
   const conteneur = useRef<HTMLDivElement>(null);
@@ -99,7 +99,7 @@ export function LangueSelect({ sombre = false }: { sombre?: boolean }) {
           role="listbox"
           aria-label={t("Changer de langue")}
           className={`absolute right-0 z-50 w-48 rounded-2xl border border-encre/10 bg-surface p-1.5 shadow-[0_20px_45px_-24px_rgba(14,58,44,0.55)] ${
-            sombre ? "bottom-[calc(100%+0.5rem)]" : "top-[calc(100%+0.5rem)]"
+            versLeHaut ? "bottom-[calc(100%+0.5rem)]" : "top-[calc(100%+0.5rem)]"
           }`}
         >
           {langues.map((l) => {
