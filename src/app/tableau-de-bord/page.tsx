@@ -24,5 +24,5 @@ export default async function TableauDeBordPage() {
       .eq("user_id", user.id),
   ]);
 
-  redirect(espacePourProfil(profil, dossiers ?? []));
+  redirect(espacePourProfil(profil, dossiers ?? [], { versEspacePro: true }));
 }

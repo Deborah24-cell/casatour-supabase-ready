@@ -211,7 +211,7 @@ export function permissionsDe(profil: ProfilAcces): Permission[] {
   if (!estModerateur(profil)) return [];
   const accordees = profil?.permissions;
   if (Array.isArray(accordees) && accordees.length > 0) {
-    return accordees.filter(estPermission);
+    return accordees.filter(estPermission).filter((p) => !permissionsPrincipal.includes(p) || permissionsModerateur.includes(p));
   }
   return permissionsModerateur;
 }
@@ -250,10 +250,43 @@ export function dossiersEnCours(dossiers: DossierPro[] = []): DossierPro[] {
   );
 }
 
-/** Espace à ouvrir selon le compte réel, dossiers professionnels compris. */
-export function espacePourProfil(profil: ProfilAcces, dossiers: DossierPro[] = []): string {
+/**
+ * Un administrateur principal qui détient un statut professionnel validé garde
+ * l'accès à son espace professionnel : l'administration ne supprime pas son
+ * activité de guide, d'établissement ou d'artisan. Un sous-administrateur, lui,
+ * reste dans son espace de modération.
+ */
+export function espaceProDisponible(
+  profil: ProfilAcces,
+  dossiers: DossierPro[] = [],
+): boolean {
   const role = normaliserRole(profil?.role);
-  if (role === "administrateur") return "/admin";
+  if (role === "moderateur") return false;
+  if (role === "administrateur") return statutsProActifs(profil, dossiers).length > 0;
+  return (
+    role === "professionnel" ||
+    statutsProActifs(profil, dossiers).length > 0 ||
+    dossiersEnCours(dossiers).length > 0
+  );
+}
+
+/**
+ * Espace à ouvrir selon le compte réel, dossiers professionnels compris.
+ * `versEspacePro` demande explicitement l'espace professionnel : un principal
+ * qui a des statuts validés y entre alors, au lieu d'être renvoyé à la console.
+ */
+export function espacePourProfil(
+  profil: ProfilAcces,
+  dossiers: DossierPro[] = [],
+  options: { versEspacePro?: boolean } = {},
+): string {
+  const role = normaliserRole(profil?.role);
+  if (role === "administrateur") {
+    if (options.versEspacePro && espaceProDisponible(profil, dossiers)) {
+      return "/espace/professionnel";
+    }
+    return "/admin";
+  }
   if (role === "moderateur") return "/espace/moderateur";
   const statuts = statutsProActifs(profil, dossiers);
   // Un dossier refusé ne ferme pas le compte voyageur : seuls les statuts actifs
