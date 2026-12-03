@@ -3,7 +3,15 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LogoutButton } from "@/components/logout-button";
 import { createClient } from "@/lib/supabase/server";
-import { espacePourRole, normaliserRole, roles } from "@/lib/roles";
+import {
+  espacePourProfil,
+  normaliserRole,
+  ordreStatutsPro,
+  roles,
+  statutProDepuisMetier,
+  statutsPro,
+  statutsProActifs,
+} from "@/lib/roles";
 import {
   EspaceBadge,
   EspaceConsole,
@@ -83,9 +91,12 @@ export default async function EspaceProfessionnelPage() {
   const monProfil = profil as Profil | null;
   const role = normaliserRole(monProfil?.role);
   const dossiers = (candidatures ?? []) as Candidature[];
+  const statutsValides = statutsProActifs(monProfil, dossiers);
   // Un candidat encore « voyageur » doit pouvoir suivre l’examen de son dossier.
   const candidatEnAttente = role === "voyageur" && dossiers.length > 0;
-  if (role !== "professionnel" && !candidatEnAttente) redirect(espacePourRole(role));
+  if (role !== "professionnel" && statutsValides.length === 0 && !candidatEnAttente) {
+    redirect(espacePourProfil(monProfil, dossiers));
+  }
   const prenom = monProfil?.prenom?.trim() || user.email?.split("@")[0] || "professionnel";
   const nomComplet =
     [monProfil?.prenom, monProfil?.nom].filter(Boolean).join(" ") ||
@@ -99,13 +110,22 @@ export default async function EspaceProfessionnelPage() {
     .join("");
   const metier = monProfil?.metier;
   const libelleMetier =
-    metier === "guide" ? "Guide touristique" : metier === "artisan" ? "Artisan" : metier === "hebergement" ? "Gérant d’hébergement" : "Professionnel";
+    statutsValides.length === 0
+      ? "Candidat professionnel"
+      : statutsValides.length > 1
+        ? "Statuts multiples"
+        : statutsPro[statutsValides[0]].label;
   const titreDemandes =
-    metier === "guide"
+    statutsValides.length === 1 && statutsValides[0] === "guide"
       ? "Demandes de visites guidées"
-      : metier === "hebergement"
+      : statutsValides.length === 1 && statutsValides[0] === "etablissement"
         ? "Demandes de séjours"
         : "Demandes reçues";
+  const estArtisan =
+    statutsValides.includes("artisan") || (!statutsValides.length && metier === "artisan");
+  const statutsManquants = ordreStatutsPro.filter(
+    (statut) => !statutsValides.includes(statut),
+  );
   const enAttente = dossiers.filter((dossier) => dossier.statut === "en_attente").length;
   const acceptees = dossiers.filter((dossier) => dossier.statut === "acceptee").length;
   const complements = dossiers.filter((dossier) => dossier.statut === "complement").length;
@@ -118,7 +138,8 @@ export default async function EspaceProfessionnelPage() {
       fil="Espace professionnel"
       sections={[
         { href: "#demandes", label: titreDemandes },
-        ...((metier === "artisan" || !metier) ? [{ href: "#commandes", label: "Commandes reçues" }] : []),
+        { href: "#statuts", label: "Mes statuts" },
+        ...(estArtisan ? [{ href: "#commandes", label: "Commandes reçues" }] : []),
         { href: "#candidature", label: "Ma candidature" },
         { href: "#compte", label: "Mon compte" },
       ]}
@@ -193,13 +214,75 @@ export default async function EspaceProfessionnelPage() {
         <PrestataireDemandes />
       </EspacePanel>
 
-      {(metier === "artisan" || !metier) && <EspacePanel
+      {estArtisan && <EspacePanel
         id="commandes"
         titre="Commandes artisanales reçues"
         sousTitre="Les commandes passées depuis vos produits arrivent ici : confirmez-les, refusez-les ou marquez-les livrées."
       >
         <PrestataireCommandes />
       </EspacePanel>}
+
+      <EspacePanel
+        id="statuts"
+        titre="Mes statuts et mes modules"
+        sousTitre="Chaque statut validé ouvre ses propres modules. Un même compte peut en cumuler plusieurs."
+        aside={
+          <Link href="/comptes" className="text-[0.6875rem] font-semibold text-ocre hover:text-vert">
+            Les types de compte
+          </Link>
+        }
+      >
+        {statutsValides.length === 0 ? (
+          <div className="px-4 py-6">
+            <p className="text-[0.8125rem] font-semibold text-vert">
+              Aucun statut professionnel validé pour le moment.
+            </p>
+            <p className="mt-1 text-[0.75rem] leading-relaxed text-encre/50">
+              Votre compte voyageur reste actif : vos réservations, vos commandes et vos échanges
+              fonctionnent normalement. L’espace professionnel s’ouvrira dès l’acceptation d’un
+              dossier par l’administration.
+            </p>
+          </div>
+        ) : (
+          <div className="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
+            {statutsValides.map((statut) => (
+              <div key={statut} className="rounded-xl border border-encre/10 bg-sable-50 p-3.5">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-[0.8125rem] font-semibold text-vert">
+                    {statutsPro[statut].label}
+                  </p>
+                  <EspaceBadge label="Validé" classe="bg-vert text-sable" />
+                </div>
+                <p className="mt-1 text-[0.625rem] leading-relaxed text-encre/50">
+                  {statutsPro[statut].resume}
+                </p>
+                <ul className="mt-2 space-y-1">
+                  {statutsPro[statut].modules.map((module) => (
+                    <li
+                      key={module}
+                      className="flex items-start gap-1.5 text-[0.6875rem] text-encre/60"
+                    >
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-ocre" />
+                      {module}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+        {statutsManquants.length > 0 && (
+          <div className="border-t border-encre/10 px-4 py-3">
+            <p className="text-[0.6875rem] leading-relaxed text-encre/50">
+              Vous proposez une autre activité ? Un statut supplémentaire se demande séparément :{" "}
+              <Link href="/pro" className="font-semibold text-ocre hover:text-vert">
+                déposer un dossier
+              </Link>{" "}
+              pour {statutsManquants.map((statut) => statutsPro[statut].label).join(", ")}.
+            </p>
+          </div>
+        )}
+      </EspacePanel>
 
       <EspacePanel
         id="candidature"
@@ -246,7 +329,11 @@ export default async function EspaceProfessionnelPage() {
                       className="border-b border-encre/8 transition-colors last:border-0 hover:bg-sable-50/70"
                     >
                       <td className="max-w-md px-4 py-3 align-top">
-                        <p className="font-semibold text-vert">{dossier.metier}</p>
+                        <p className="font-semibold text-vert">
+                          {statutProDepuisMetier(dossier.metier)
+                            ? statutsPro[statutProDepuisMetier(dossier.metier)!].label
+                            : dossier.metier}
+                        </p>
                         <p className="mt-0.5 text-[0.6875rem] text-encre/45">{dossier.nom}</p>
                         <p className="mt-1 line-clamp-2 text-[0.6875rem] leading-relaxed text-encre/50">
                           {dossier.experience}
