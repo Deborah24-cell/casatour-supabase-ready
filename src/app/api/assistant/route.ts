@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { destinations, professionnels, produits } from "@/lib/data";
 import { activites } from "@/lib/content";
+import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -53,6 +55,15 @@ function autorise(ip: string) {
 }
 
 export async function POST(request: Request) {
+  // Chaque réponse consomme la clé du propriétaire : seuls les membres connectés
+  // peuvent interroger l'assistant. Sans clés Supabase (installation locale non
+  // configurée), on laisse passer pour ne pas bloquer le développement.
+  if (isSupabaseConfigured()) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return NextResponse.json({ erreur: "session" }, { status: 401 });
+  }
+
   const cle = process.env.OPENAI_API_KEY?.trim();
   if (!cle) {
     console.error("Assistant CasaTour : OPENAI_API_KEY absente ou vide dans .env.local");

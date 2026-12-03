@@ -9,6 +9,8 @@ const ERREURS = {
     "L'assistant IA n'est pas encore activé sur cette installation. Ajoutez une clé OPENAI_API_KEY dans le fichier .env.local du projet, puis redémarrez le serveur.",
   cle: "La clé API de l'assistant a été refusée (invalide, révoquée ou sans crédit). Vérifiez la clé OPENAI_API_KEY dans .env.local, puis redémarrez le serveur.",
   limite: "Trop de questions en peu de temps. Patientez quelques minutes avant de réessayer.",
+  session:
+    "L'assistant est réservé aux membres connectés. Reconnectez-vous depuis la page de connexion, puis revenez poser votre question.",
   defaut: "Je n'arrive pas à joindre l'assistant pour le moment. Réessayez dans un instant.",
 };
 
@@ -49,6 +51,10 @@ export function useAssistant(accueil: string) {
         }
         if (reponse.status === 429) {
           setMessages((m) => [...m, { role: "assistant", texte: ERREURS.limite }]);
+          return;
+        }
+        if (reponse.status === 401) {
+          setMessages((m) => [...m, { role: "assistant", texte: ERREURS.session }]);
           return;
         }
         if (!reponse.ok) {

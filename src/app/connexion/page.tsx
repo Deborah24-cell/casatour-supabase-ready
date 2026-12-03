@@ -8,7 +8,45 @@ export const metadata: Metadata = {
   description: "Accédez à votre compte CasaTour : réservations, carnets de voyage, messages et espace professionnel.",
 };
 
-export default function ConnexionPage() {
+// Nom lisible d'une page protégée, pour expliquer la redirection au visiteur.
+const nomsPages: Record<string, string> = {
+  "/videos": "la vidéothèque",
+  "/galerie": "la galerie",
+  "/carte": "la carte touristique",
+  "/communaute": "la communauté",
+  "/destinations": "les destinations",
+  "/guides": "les guides et séjours",
+  "/boutique": "la boutique",
+  "/reservation": "la réservation",
+  "/tableau-de-bord": "votre tableau de bord",
+  "/assistant": "l'assistant touristique",
+  "/pro": "l'espace professionnel",
+  "/espace": "votre espace personnel",
+  "/admin": "l'administration",
+  "/comptes": "les comptes et interfaces",
+  "/gastronomie": "la gastronomie",
+  "/temoignages": "les témoignages",
+};
+
+/** Chemin interne demandé avant la redirection, en clair pour le message d'accueil. */
+function pageDemandee(redirect: string | string[] | undefined) {
+  const valeur = Array.isArray(redirect) ? redirect[0] : redirect;
+  if (!valeur || !valeur.startsWith("/") || valeur.startsWith("//")) return null;
+  const chemin = valeur.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  const cle = Object.keys(nomsPages).find(
+    (route) => chemin === route || chemin.startsWith(`${route}/`),
+  );
+  return cle ? nomsPages[cle] : null;
+}
+
+export default async function ConnexionPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ redirect?: string | string[] }>;
+}) {
+  const { redirect } = await searchParams;
+  const demandee = pageDemandee(redirect);
+
   return (
     <section className="container-x py-8 sm:py-12">
       <div className="grid overflow-hidden rounded-3xl border border-encre/10 bg-surface shadow-sm lg:grid-cols-[1fr_1.05fr]">
@@ -52,6 +90,17 @@ export default function ConnexionPage() {
           <p className="mt-2 text-[0.8125rem] leading-relaxed text-encre/55">
             Connectez-vous avec votre adresse e-mail.
           </p>
+
+          {demandee && (
+            <p
+              role="status"
+              className="mt-4 rounded-xl border border-vert/15 bg-sauge px-4 py-3 text-[0.75rem] leading-relaxed text-vert-600"
+            >
+              <span className="font-semibold text-vert">{demandee}</span> demande un compte
+              CasaTour. Après la connexion, vous arrivez dans la communauté : ouvrez ensuite{" "}
+              {demandee} depuis le menu.
+            </p>
+          )}
 
           <div className="mt-7">
             <AuthForm mode="connexion" />
