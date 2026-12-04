@@ -101,6 +101,25 @@ export function BookingForm({
       );
       return;
     }
+    // Envoi de l'e-mail de confirmation (fire-and-forget)
+    const { data: { user: u } } = await supabase.auth.getUser();
+    if (u?.email) {
+      const prenom = u.user_metadata?.prenom || u.email.split("@")[0];
+      fetch("/api/emails", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "confirmation_reservation",
+          clientEmail: u.email,
+          clientNom: prenom,
+          offre,
+          destination: offre,
+          dateArrivee: arrivee,
+          dateDepart: depart,
+          voyageurs: personnes,
+        }),
+      }).catch(() => {});
+    }
     setEnvoye(true);
   }
 

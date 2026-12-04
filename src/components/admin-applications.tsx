@@ -55,6 +55,7 @@ export function AdminApplications() {
 
   async function changerStatut(id: string, statut: Statut) {
     setErreur("");
+    const candidature = candidatures.find((c) => c.id === id);
     const { error } = await supabase.from("professional_applications").update({ statut }).eq("id", id);
     if (error) {
       setErreur("La décision n’a pas été enregistrée. Vérifiez que les politiques RLS ont été exécutées.");
@@ -63,6 +64,26 @@ export function AdminApplications() {
     setCandidatures((items) => items.map((item) => (item.id === id ? { ...item, statut } : item)));
     setMessage(`Candidature ${libelles[statut].label.toLowerCase()}.`);
     window.setTimeout(() => setMessage(""), 5000);
+    // Envoi de l'e-mail de notification (fire-and-forget)
+    if (candidature && (statut === "acceptee" || statut === "refusee")) {
+      const sujet = statut === "acceptee"
+        ? "Candidature acceptée — CasaTour"
+        : "Candidature refusée — CasaTour";
+      const messageEmail = statut === "acceptee"
+        ? `Votre candidature pour le statut ${candidature.metier} à ${candidature.ville} a été acceptée. Vous pouvez maintenant accéder à votre espace professionnel.`
+        : `Votre candidature pour le statut ${candidature.metier} à ${candidature.ville} a été refusée. N'hésitez pas à nous contacter pour plus d'informations.`;
+      fetch("/api/emails", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "statut_demande",
+          clientEmail: candidature.email,
+          clientNom: candidature.nom,
+          sujet,
+          message: messageEmail,
+        }),
+      }).catch(() => {});
+    }
   }
 
   if (chargement) {

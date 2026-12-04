@@ -1,0 +1,173 @@
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+const EXPEDITEUR = process.env.RESEND_FROM_EMAIL || "CasaTour <onboarding@resend.dev>";
+
+export interface EmailReservation {
+  clientEmail: string;
+  clientNom: string;
+  offre: string;
+  destination: string;
+  dateArrivee: string;
+  dateDepart: string;
+  voyageurs: number;
+}
+
+export interface EmailCandidaturePro {
+  clientEmail: string;
+  clientNom: string;
+  metier: string;
+  ville: string;
+}
+
+export interface EmailStatut {
+  clientEmail: string;
+  clientNom: string;
+  sujet: string;
+  message: string;
+}
+
+/**
+ * Envoie un e-mail de bienvenue après inscription.
+ */
+export async function envoyerEmailBienvenue(email: string, prenom: string) {
+  if (!process.env.RESEND_API_KEY) {
+    console.warn("[Resend] RESEND_API_KEY non configurée, e-mail ignoré.");
+    return null;
+  }
+  try {
+    const { data, error } = await resend.emails.send({
+      from: EXPEDITEUR,
+      to: email,
+      subject: "Bienvenue sur CasaTour !",
+      html: `
+        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+          <h1 style="color: #102a43;">Bienvenue sur CasaTour, ${prenom} !</h1>
+          <p>Merci de vous être inscrit(e). Votre compte est maintenant actif.</p>
+          <p>Explorez les destinations de la Casamance, réservez vos séjours et découvrez les artisans locaux.</p>
+          <p style="margin-top: 24px;">
+            <a href="${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}" style="background: #a66a43; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none;">Découvrir CasaTour</a>
+          </p>
+          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe CasaTour</p>
+        </div>
+      `,
+    });
+    if (error) {
+      console.error("[Resend] Erreur envoi bienvenue:", error);
+      return null;
+    }
+    return data;
+  } catch (err) {
+    console.error("[Resend] Exception bienvenue:", err);
+    return null;
+  }
+}
+
+/**
+ * Envoie un e-mail de confirmation de réservation.
+ */
+export async function envoyerEmailConfirmationReservation(params: EmailReservation) {
+  if (!process.env.RESEND_API_KEY) {
+    console.warn("[Resend] RESEND_API_KEY non configurée, e-mail ignoré.");
+    return null;
+  }
+  try {
+    const { data, error } = await resend.emails.send({
+      from: EXPEDITEUR,
+      to: params.clientEmail,
+      subject: `Confirmation de votre réservation — ${params.offre}`,
+      html: `
+        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+          <h1 style="color: #102a43;">Réservation confirmée</h1>
+          <p>Bonjour ${params.clientNom},</p>
+          <p>Votre demande de réservation a bien été enregistrée :</p>
+          <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
+            <tr><td style="padding: 8px; font-weight: bold;">Offre</td><td style="padding: 8px;">${params.offre}</td></tr>
+            <tr><td style="padding: 8px; font-weight: bold;">Destination</td><td style="padding: 8px;">${params.destination}</td></tr>
+            <tr><td style="padding: 8px; font-weight: bold;">Arrivée</td><td style="padding: 8px;">${params.dateArrivee}</td></tr>
+            <tr><td style="padding: 8px; font-weight: bold;">Départ</td><td style="padding: 8px;">${params.dateDepart}</td></tr>
+            <tr><td style="padding: 8px; font-weight: bold;">Voyageurs</td><td style="padding: 8px;">${params.voyageurs}</td></tr>
+          </table>
+          <p>Vous recevrez une notification dès qu'un professionnel répond à votre demande.</p>
+          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe CasaTour</p>
+        </div>
+      `,
+    });
+    if (error) {
+      console.error("[Resend] Erreur confirmation réservation:", error);
+      return null;
+    }
+    return data;
+  } catch (err) {
+    console.error("[Resend] Exception confirmation réservation:", err);
+    return null;
+  }
+}
+
+/**
+ * Envoie un e-mail lors de la soumission d'une candidature professionnelle.
+ */
+export async function envoyerEmailCandidaturePro(params: EmailCandidaturePro) {
+  if (!process.env.RESEND_API_KEY) {
+    console.warn("[Resend] RESEND_API_KEY non configurée, e-mail ignoré.");
+    return null;
+  }
+  try {
+    const { data, error } = await resend.emails.send({
+      from: EXPEDITEUR,
+      to: params.clientEmail,
+      subject: "Candidature professionnelle reçue — CasaTour",
+      html: `
+        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+          <h1 style="color: #102a43;">Candidature reçue</h1>
+          <p>Bonjour ${params.clientNom},</p>
+          <p>Votre candidature pour le statut <strong>${params.metier}</strong> à ${params.ville} a bien été enregistrée.</p>
+          <p>Notre équipe l'examinera dans les plus brefs délais. Vous serez notifié(e) par e-mail de la décision.</p>
+          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe CasaTour</p>
+        </div>
+      `,
+    });
+    if (error) {
+      console.error("[Resend] Erreur candidature pro:", error);
+      return null;
+    }
+    return data;
+  } catch (err) {
+    console.error("[Resend] Exception candidature pro:", err);
+    return null;
+  }
+}
+
+/**
+ * Envoie un e-mail pour notifier le statut d'une demande (acceptée ou refusée).
+ */
+export async function envoyerEmailStatutDemande(params: EmailStatut) {
+  if (!process.env.RESEND_API_KEY) {
+    console.warn("[Resend] RESEND_API_KEY non configurée, e-mail ignoré.");
+    return null;
+  }
+  try {
+    const { data, error } = await resend.emails.send({
+      from: EXPEDITEUR,
+      to: params.clientEmail,
+      subject: params.sujet,
+      html: `
+        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+          <h1 style="color: #102a43;">${params.sujet}</h1>
+          <p>Bonjour ${params.clientNom},</p>
+          <p>${params.message}</p>
+          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe CasaTour</p>
+        </div>
+      `,
+    });
+    if (error) {
+      console.error("[Resend] Erreur statut demande:", error);
+      return null;
+    }
+    return data;
+  } catch (err) {
+    console.error("[Resend] Exception statut demande:", err);
+    return null;
+  }
+}

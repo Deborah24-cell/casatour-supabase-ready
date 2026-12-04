@@ -65,7 +65,18 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
         });
     setChargement(false);
     if (resultat.error) { setErreur("Impossible de terminer l’opération. Vérifiez vos informations et réessayez."); return; }
-    if (mode === "inscription" && !resultat.data.session) { setMessage("Compte créé. Consultez votre e-mail pour confirmer votre adresse avant de vous connecter."); setEnvoye(true); return; }
+    if (mode === "inscription" && !resultat.data.session) {
+      // Envoi de l'e-mail de bienvenue (fire-and-forget)
+      const prenom = String(donnees.get("prenom") ?? "").trim();
+      fetch("/api/emails", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "bienvenue", email, prenom }),
+      }).catch(() => {});
+      setMessage("Compte créé. Consultez votre e-mail pour confirmer votre adresse avant de vous connecter.");
+      setEnvoye(true);
+      return;
+    }
     router.push(destination); router.refresh();
   }
 
