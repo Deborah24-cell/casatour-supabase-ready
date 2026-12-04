@@ -159,6 +159,16 @@ export default async function AdminPage() {
     { label: "Candidatures", valeur: candidaturesEnAttente.count ?? "—", note: "À examiner", icone: "M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM17 4.5a3.5 3.5 0 010 7", accent: "bg-sauge text-vert" },
   ];
 
+  const totalReservations = reservationsTotal.count ?? 0;
+  const totalPending = (reservationsEnAttente.count ?? 0) + (candidaturesEnAttente.count ?? 0);
+  const volumeBarres = [
+    { label: "Réservations", value: totalReservations, color: "from-marine to-marine-400" },
+    { label: "Aujourd’hui", value: reservationsJour.count ?? 0, color: "from-cuivre to-cuivre-400" },
+    { label: "À traiter", value: totalPending, color: "from-rose-700 to-cuivre" },
+    { label: "Professionnels", value: totalProfessionnels.count ?? 0, color: "from-marine-600 to-lagune" },
+  ];
+  const maxVolume = Math.max(...volumeBarres.map((bar) => bar.value), 1);
+
   return (
     <AdminShell
       nom={nomAdmin}
@@ -169,23 +179,21 @@ export default async function AdminPage() {
     >
       <AdminRealtimeRefresher />
       {/* En-tête */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold leading-tight tracking-tight text-encre sm:text-3xl">
-            Tableau de bord
-          </h1>
-          <p className="mt-1 text-[0.875rem] text-encre/50">
-            Pilotage de la plateforme CasaTour : réservations, candidatures, communauté et finances.
-          </p>
+      <section className="relative overflow-hidden rounded-[1.6rem] bg-marine px-5 py-6 text-sable shadow-[0_18px_40px_-24px_rgba(16,42,67,0.75)] sm:px-7 sm:py-7">
+        <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full border-[28px] border-cuivre/15" />
+        <div className="pointer-events-none absolute -bottom-24 right-28 h-40 w-40 rounded-full bg-cuivre/10 blur-2xl" />
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-[0.64rem] font-bold uppercase tracking-[0.22em] text-cuivre-400">Pilotage CasaTour</p>
+            <h1 className="mt-2 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">Bonjour, {profile?.prenom || "administrateur"}</h1>
+            <p className="mt-2 max-w-2xl text-[0.82rem] leading-relaxed text-sable/60">Voici l’état de la plateforme aujourd’hui. Suivez les demandes prioritaires, les performances du catalogue et l’activité de la communauté.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-[0.7rem] font-semibold text-sable"><span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_0_4px_rgba(52,211,153,0.12)]" /> Système opérationnel</span>
+            <span className="rounded-full bg-cuivre px-3 py-2 text-[0.7rem] font-bold text-white">{reservationsJour.count ?? 0} aujourd’hui</span>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-encre/10 bg-surface px-3 py-1.5 text-[0.75rem] font-medium text-encre/60 shadow-sm">
-            <span className="h-2 w-2 rounded-full bg-vert" aria-hidden="true" />
-            Accès administrateur
-          </span>
-          <span className="text-[0.75rem] text-encre/40">{reservationsJour.count ?? 0} réservation(s) aujourd’hui</span>
-        </div>
-      </div>
+      </section>
 
       {/* Stats cards */}
       <section id="vue" aria-label="Indicateurs clés" className="scroll-mt-24">
@@ -193,14 +201,15 @@ export default async function AdminPage() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="group relative overflow-hidden rounded-2xl border border-encre/8 bg-surface p-4 shadow-[0_2px_8px_rgba(16,42,67,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,42,67,0.08)] sm:p-5"
+              className="group relative overflow-hidden rounded-2xl border border-encre/8 bg-surface p-4 shadow-[0_8px_24px_-18px_rgba(16,42,67,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-cuivre/25 hover:shadow-[0_18px_30px_-18px_rgba(16,42,67,0.32)] sm:p-5"
             >
+              <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cuivre/70 via-cuivre to-marine/60 opacity-80" />
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-encre/40">
                     {stat.label}
                   </p>
-                  <p className="mt-2 text-2xl font-bold leading-none tracking-tight text-encre sm:text-3xl">
+                  <p className="mt-2 text-2xl font-bold leading-none tracking-tight text-marine sm:text-3xl">
                     {stat.valeur}
                   </p>
                   <p className="mt-1.5 text-[0.6875rem] text-encre/40">{stat.note}</p>
@@ -220,31 +229,29 @@ export default async function AdminPage() {
 
       {/* Graphiques + activité récente */}
       <section id="statistiques" className="scroll-mt-24 grid gap-4 lg:grid-cols-3">
-        <div className="rounded-2xl border border-encre/8 bg-surface p-5 shadow-[0_2px_8px_rgba(16,42,67,0.04)] lg:col-span-2">
+        <div className="rounded-2xl border border-encre/8 bg-surface p-5 shadow-[0_8px_24px_-18px_rgba(16,42,67,0.28)] lg:col-span-2">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-[0.9375rem] font-semibold text-encre">Évolution des réservations</h2>
-              <p className="mt-0.5 text-[0.75rem] text-encre/45">Volume confirmé sur la période récente</p>
+              <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ocre">Indicateurs réels</p>
+              <h2 className="mt-1 text-[1rem] font-bold text-encre">Activité de la plateforme</h2>
+              <p className="mt-0.5 text-[0.75rem] text-encre/45">Comparaison des volumes issus de Supabase</p>
             </div>
-            <span className="rounded-full bg-sable-100 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.08em] text-encre/45">
-              Supabase
-            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-sauge px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.08em] text-vert"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Live</span>
           </div>
-          <div className="mt-6 flex h-44 items-end gap-2">
-            {[40, 65, 50, 80, 55, 90, 70, 85, 60, 95, 75, 88].map((h, i) => (
-              <div key={i} className="flex flex-1 flex-col items-center gap-1">
-                <div
-                  className="w-full rounded-t-md bg-gradient-to-t from-marine to-cuivre transition-all duration-500 hover:from-marine-600 hover:to-cuivre-400"
-                  style={{ height: `${h}%` }}
-                />
-                <span className="text-[0.5625rem] text-encre/35">{["J","F","M","A","M","J","J","A","S","O","N","D"][i]}</span>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
+            {volumeBarres.map((bar) => (
+              <div key={bar.label}>
+                <div className="mb-2 flex items-center justify-between gap-2 text-[0.72rem]"><span className="font-semibold text-encre/65">{bar.label}</span><span className="font-bold text-marine">{bar.value}</span></div>
+                <div className="h-3 overflow-hidden rounded-full bg-sable-100"><div className={`h-full rounded-full bg-gradient-to-r ${bar.color} transition-all duration-700`} style={{ width: `${Math.max((bar.value / maxVolume) * 100, bar.value > 0 ? 8 : 0)}%` }} /></div>
               </div>
             ))}
           </div>
+          <p className="mt-6 border-t border-encre/8 pt-4 text-[0.68rem] text-encre/40">Les volumes se mettent à jour depuis les tables Supabase utilisées par la console.</p>
         </div>
 
-        <div className="rounded-2xl border border-encre/8 bg-surface p-5 shadow-[0_2px_8px_rgba(16,42,67,0.04)]">
-          <h2 className="text-[0.9375rem] font-semibold text-encre">Activité récente</h2>
+        <div className="rounded-2xl border border-encre/8 bg-surface p-5 shadow-[0_8px_24px_-18px_rgba(16,42,67,0.28)]">
+          <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ocre">Journal</p>
+          <h2 className="mt-1 text-[1rem] font-bold text-encre">Activité récente</h2>
           <p className="mt-0.5 text-[0.75rem] text-encre/45">Dernières actions administrateur</p>
           <ul className="mt-4 space-y-3">
             {journal.length === 0 ? (
