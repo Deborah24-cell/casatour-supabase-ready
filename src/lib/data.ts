@@ -554,6 +554,7 @@ export const produits: Produit[] = [
 
 export type Publication = {
   id: string;
+  userId?: string;
   auteur: string;
   role: string;
   initiales: string;

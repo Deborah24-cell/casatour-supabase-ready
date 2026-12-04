@@ -49,6 +49,7 @@ const liens: Lien[] = [
 
 const secondaires = [
   { href: "/communaute", label: "Communauté" },
+  { href: "/reels", label: "Reels" },
   { href: "/comptes", label: "Comptes et interfaces" },
   { href: "/assistant", label: "Assistant touristique" },
   { href: "/tableau-de-bord", label: "Tableau de bord pro" },
@@ -147,9 +148,14 @@ export function SiteHeader() {
               <>
                 <Link
                   href="/tableau-de-bord"
-                  className="hidden whitespace-nowrap text-[0.8125rem] font-semibold text-sable/75 transition-colors hover:text-white xl:block"
+                  aria-label={t("Mon espace")}
+                  title={t("Mon espace")}
+                  className="hidden h-9 w-9 items-center justify-center rounded-full border border-sable/25 text-sable transition-colors hover:bg-ivoire/10 hover:text-white xl:flex"
                 >
-                  {t("Mon espace")}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.7" />
+                    <path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                  </svg>
                 </Link>
                 <LogoutButton className="hidden whitespace-nowrap text-[0.8125rem] font-semibold text-sable/60 transition-colors hover:text-white xl:block" />
               </>
@@ -217,8 +223,13 @@ export function SiteHeader() {
                     <Link
                       href="/tableau-de-bord"
                       onClick={() => setOuvert(false)}
+                      aria-label={t("Mon espace")}
                       className="btn border border-sable/30 text-sable hover:bg-ivoire/10"
                     >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="mr-1.5 inline-block align-[-2px]">
+                        <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.7" />
+                        <path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                      </svg>
                       {t("Mon espace")}
                     </Link>
                     <LogoutButton className="btn border border-sable/30 text-sable hover:bg-ivoire/10" />

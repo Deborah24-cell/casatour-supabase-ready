@@ -154,7 +154,17 @@ function Commentaires({
   );
 }
 
-function PostCard({ post, onChange }: { post: PostLocal; onChange: (p: PostLocal) => void }) {
+function PostCard({
+  post,
+  onChange,
+  peutSupprimer,
+  onSupprimer,
+}: {
+  post: PostLocal;
+  onChange: (p: PostLocal) => void;
+  peutSupprimer?: boolean;
+  onSupprimer?: (post: PostLocal) => void;
+}) {
   const [palette, setPalette] = useState(false);
   const [filOuvert, setFilOuvert] = useState(false);
   const [copie, setCopie] = useState(false);
@@ -248,6 +258,19 @@ function PostCard({ post, onChange }: { post: PostLocal; onChange: (p: PostLocal
             {post.visibilite ?? "Public"}
           </p>
         </div>
+        {peutSupprimer && (
+          <button
+            type="button"
+            onClick={() => onSupprimer?.(post)}
+            className="rounded-md p-1.5 text-encre/35 transition hover:bg-red-50 hover:text-red-600"
+            aria-label="Supprimer la publication"
+            title="Supprimer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2m3 0-1 13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        )}
         <button
           type="button"
           className="rounded-md p-1.5 text-encre/35 transition hover:bg-sable-100 hover:text-vert"
@@ -411,6 +434,8 @@ export function Feed({ publications }: { publications: Publication[] }) {
   const [lieuOuvert, setLieuOuvert] = useState(false);
   const [mediaErreur, setMediaErreur] = useState("");
   const [compte, setCompte] = useState<{ auteur: string; initiales: string } | null>(null);
+  const [utilisateurId, setUtilisateurId] = useState<string | null>(null);
+  const [estAdmin, setEstAdmin] = useState(false);
   const [envoi, setEnvoi] = useState(false);
   const [statut, setStatut] = useState<{ type: "succes" | "erreur" | "info"; texte: string } | null>(
     null,
@@ -426,11 +451,13 @@ export function Feed({ publications }: { publications: Publication[] }) {
     supabase.auth.getUser().then(async ({ data }) => {
       const utilisateur = data.user;
       if (!utilisateur || annule) return;
+      setUtilisateurId(utilisateur.id);
       const { data: profil } = await supabase
         .from("profiles")
-        .select("prenom, nom")
+        .select("prenom, nom, role")
         .eq("id", utilisateur.id)
         .maybeSingle();
+      if (profil?.role === "administrateur" && !annule) setEstAdmin(true);
       const nomComplet = [profil?.prenom, profil?.nom].filter(Boolean).join(" ").trim();
       const auteur = nomComplet || utilisateur.email?.split("@")[0] || "Vous";
       if (!annule) {
@@ -487,6 +514,50 @@ export function Feed({ publications }: { publications: Publication[] }) {
 
   function mettreAJour(post: PostLocal) {
     setPosts((liste) => liste.map((p) => (p.id === post.id ? post : p)));
+  }
+
+  function cheminStorage(url: string) {
+    try {
+      const u = new URL(url);
+      const marqueur = "/communaute/";
+      const idx = u.pathname.indexOf(marqueur);
+      if (idx === -1) return null;
+      return u.pathname.slice(idx + marqueur.length);
+    } catch {
+      return null;
+    }
+  }
+
+  async function supprimerPublication(post: PostLocal) {
+    if (!window.confirm("Supprimer cette publication ? Cette action est définitive.")) return;
+    if (!supabaseActif || post.id.startsWith("local-")) {
+      setPosts((liste) => liste.filter((p) => p.id !== post.id));
+      return;
+    }
+    const supabase = creerClientSupabase();
+    const { error } = await supabase.from("community_posts").delete().eq("id", post.id);
+    if (error) {
+      setStatut({ type: "erreur", texte: `Suppression impossible : ${error.message}` });
+      return;
+    }
+    const chemins: string[] = [];
+    for (const url of post.images ?? []) {
+      const c = cheminStorage(url);
+      if (c) chemins.push(c);
+    }
+    if (post.video) {
+      const c = cheminStorage(post.video);
+      if (c) chemins.push(c);
+    }
+    if (post.image && !(post.images ?? []).includes(post.image)) {
+      const c = cheminStorage(post.image);
+      if (c) chemins.push(c);
+    }
+    if (chemins.length > 0) {
+      await supabase.storage.from("communaute").remove(chemins);
+    }
+    setPosts((liste) => liste.filter((p) => p.id !== post.id));
+    setStatut({ type: "succes", texte: "Publication supprimée." });
   }
 
   async function ajouterPhotos(e: React.ChangeEvent<HTMLInputElement>) {
@@ -847,7 +918,20 @@ export function Feed({ publications }: { publications: Publication[] }) {
       </form>
 
       {posts.map((post) => (
-        <PostCard key={post.id} post={post} onChange={mettreAJour} />
+        <PostCard
+          key={post.id}
+          post={post}
+          onChange={mettreAJour}
+          peutSupprimer={
+            post.id.startsWith("local-") ||
+            Boolean(
+              utilisateurId &&
+              post.userId &&
+              (post.userId === utilisateurId || estAdmin),
+            )
+          }
+          onSupprimer={supprimerPublication}
+        />
       ))}
     </div>
   );

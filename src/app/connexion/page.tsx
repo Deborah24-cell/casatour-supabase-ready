@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 // Nom lisible d'une page protégée, pour expliquer la redirection au visiteur.
 const nomsPages: Record<string, string> = {
   "/videos": "la vidéothèque",
-  "/galerie": "la galerie",
+    "/galerie": "la galerie",
+  "/reels": "les Reels",
   "/carte": "la carte touristique",
   "/communaute": "la communauté",
   "/destinations": "les destinations",
@@ -97,8 +98,8 @@ export default async function ConnexionPage({
               className="mt-4 rounded-xl border border-vert/15 bg-sauge px-4 py-3 text-[0.75rem] leading-relaxed text-vert-600"
             >
               <span className="font-semibold text-vert">{demandee}</span> demande un compte
-              CasaTour. Après la connexion, vous arrivez dans la communauté : ouvrez ensuite{" "}
-              {demandee} depuis le menu.
+              CasaTour. Connectez-vous pour y accéder ; vous serez redirigé vers cette
+              page après la connexion.
             </p>
           )}
 

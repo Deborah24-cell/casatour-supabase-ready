@@ -46,10 +46,21 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  // getUser() vérifie le jeton auprès de Supabase et rafraîchit la session :
-  // la connexion tient donc d'une page à l'autre sans redemander d'identifiants.
-  const { data: { user } } = await supabase.auth.getUser();
   const { pathname, search } = request.nextUrl;
+
+  // Optimisation : on ne vérifie la session (getUser, qui rafraîchit les cookies)
+  // que sur les routes protégées et les pages d'authentification. Sur les pages
+  // publiques (accueil, légal, aide, contact…), on évite l'appel réseau tout en
+  // conservant la protection réelle des routes privées. La session se rafraîchit
+  // à la prochaine page protégée visitée.
+  const routeProtegeeOuAuth =
+    !estRoutePublique(pathname) || estPageDeConnexion(pathname);
+
+  let user: { id: string } | null = null;
+  if (routeProtegeeOuAuth) {
+    const { data } = await supabase.auth.getUser();
+    user = data.user;
+  }
 
   // Déjà connecté : inutile de repasser par le formulaire, on ouvre la communauté.
   if (user && estPageDeConnexion(pathname)) {

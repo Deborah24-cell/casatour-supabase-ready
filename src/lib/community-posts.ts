@@ -12,6 +12,7 @@ type LignePublication = {
   visibilite: string | null;
   images: string[] | null;
   video_url: string | null;
+  user_id: string;
   created_at: string;
 };
 
@@ -33,9 +34,9 @@ export async function chargerPublications(): Promise<Publication[]> {
 
   try {
     const supabase = await createClient();
-    const { data, error } = await supabase
+        const { data, error } = await supabase
       .from("community_posts")
-      .select("id, auteur, role, initiales, texte, lieu, visibilite, images, video_url, created_at")
+      .select("id, user_id, auteur, role, initiales, texte, lieu, visibilite, images, video_url, created_at")
       .order("created_at", { ascending: false })
       .limit(50);
 
@@ -43,6 +44,7 @@ export async function chargerPublications(): Promise<Publication[]> {
 
     return (data as LignePublication[]).map((ligne) => ({
       id: ligne.id,
+      userId: ligne.user_id,
       auteur: ligne.auteur,
       role: ligne.role ?? "Membre CasaTour",
       initiales: ligne.initiales ?? ligne.auteur.slice(0, 2).toUpperCase(),
