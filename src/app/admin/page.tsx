@@ -7,6 +7,7 @@ import { AdminApplications } from "@/components/admin-applications";
 import { AdminReservations } from "@/components/admin-reservations";
 import { AdminShell } from "@/components/admin-shell";
 import { AdminEquipe } from "@/components/admin-equipe";
+import { AdminRealtimeRefresher } from "@/components/admin-realtime-refresher";
 import { AdminPilotage, type Commission, type EntreeJournal } from "@/components/admin-pilotage";
 import {
   MAX_SOUS_ADMIN,
@@ -166,6 +167,7 @@ export default async function AdminPage() {
       dateJour={dateJour}
       espacePro={espacePro}
     >
+      <AdminRealtimeRefresher />
       {/* En-tête */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
