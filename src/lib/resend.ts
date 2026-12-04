@@ -1,6 +1,8 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = process.env.RESEND_API_KEY
+  ? new Resend(process.env.RESEND_API_KEY)
+  : null;
 
 const EXPEDITEUR = process.env.RESEND_FROM_EMAIL || "CasaTour <onboarding@resend.dev>";
 
@@ -32,7 +34,7 @@ export interface EmailStatut {
  * Envoie un e-mail de bienvenue après inscription.
  */
 export async function envoyerEmailBienvenue(email: string, prenom: string) {
-  if (!process.env.RESEND_API_KEY) {
+  if (!resend) {
     console.warn("[Resend] RESEND_API_KEY non configurée, e-mail ignoré.");
     return null;
   }
@@ -68,7 +70,7 @@ export async function envoyerEmailBienvenue(email: string, prenom: string) {
  * Envoie un e-mail de confirmation de réservation.
  */
 export async function envoyerEmailConfirmationReservation(params: EmailReservation) {
-  if (!process.env.RESEND_API_KEY) {
+  if (!resend) {
     console.warn("[Resend] RESEND_API_KEY non configurée, e-mail ignoré.");
     return null;
   }
@@ -109,7 +111,7 @@ export async function envoyerEmailConfirmationReservation(params: EmailReservati
  * Envoie un e-mail lors de la soumission d'une candidature professionnelle.
  */
 export async function envoyerEmailCandidaturePro(params: EmailCandidaturePro) {
-  if (!process.env.RESEND_API_KEY) {
+  if (!resend) {
     console.warn("[Resend] RESEND_API_KEY non configurée, e-mail ignoré.");
     return null;
   }
@@ -143,7 +145,7 @@ export async function envoyerEmailCandidaturePro(params: EmailCandidaturePro) {
  * Envoie un e-mail pour notifier le statut d'une demande (acceptée ou refusée).
  */
 export async function envoyerEmailStatutDemande(params: EmailStatut) {
-  if (!process.env.RESEND_API_KEY) {
+  if (!resend) {
     console.warn("[Resend] RESEND_API_KEY non configurée, e-mail ignoré.");
     return null;
   }
