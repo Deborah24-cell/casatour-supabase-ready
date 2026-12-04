@@ -40,6 +40,52 @@ export interface EmailStatut {
   message: string;
 }
 
+export interface EmailNotification {
+  clientEmail: string;
+  titre: string;
+  contenu: string | null;
+  lien: string;
+}
+
+/**
+ * Envoie une notification du centre de notifications.
+ */
+export async function envoyerEmailNotification(params: EmailNotification) {
+  if (!resend) {
+    console.warn("[Resend] RESEND_API_KEY non configurée, e-mail ignoré.");
+    return null;
+  }
+
+  const titre = params.titre.replace(/[\r\n]/g, " ").slice(0, 200);
+  const contenu = params.contenu ? echapperHtml(params.contenu) : "";
+
+  try {
+    const { data, error } = await resend.emails.send({
+      from: EXPEDITEUR,
+      to: params.clientEmail,
+      subject: titre,
+      html: `
+        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+          <h1 style="color: #102a43;">${echapperHtml(titre)}</h1>
+          ${contenu ? `<p>${contenu}</p>` : ""}
+          <p style="margin-top: 24px;">
+            <a href="${echapperHtml(params.lien)}" style="background: #a66a43; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none;">Voir la notification</a>
+          </p>
+          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe KasaConnect</p>
+        </div>
+      `,
+    });
+    if (error) {
+      console.error("[Resend] Erreur envoi notification:", error);
+      return null;
+    }
+    return data;
+  } catch (err) {
+    console.error("[Resend] Exception envoi notification:", err);
+    return null;
+  }
+}
+
 /**
  * Envoie un e-mail de bienvenue après inscription.
  */

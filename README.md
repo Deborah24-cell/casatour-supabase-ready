@@ -158,7 +158,14 @@ Après exécution de la migration :
 - le bucket public `culture` reçoit les visuels de la rubrique ;
 - les tables `messages`, `notifications` et `conversations` rejoignent la publication `supabase_realtime`. Si l’ajout échoue car elles y sont déjà, la migration l’ignore.
 
-Les notifications in-app et la messagerie fonctionnent sans service externe. Les canaux **e-mail** et **push** sont enregistrés dans les préférences mais aucun fournisseur n’est configuré pour ces nouveaux événements : ils restent donc inactifs. Les notifications de sécurité et d’administration ne peuvent pas être désactivées.
+Les notifications in-app et la messagerie fonctionnent sans service externe. Les notifications par e-mail peuvent être envoyées par Resend si l’utilisateur a activé l’e-mail pour la catégorie concernée. Pour les activer :
+
+1. Créez une clé API Resend et vérifiez le domaine d’expédition dans Resend (par exemple `kasaconnect.com`).
+2. Dans les variables d’environnement de l’hébergeur, configurez `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `SUPABASE_SERVICE_ROLE_KEY` et un `NOTIFICATION_WEBHOOK_SECRET` aléatoire. Gardez ces secrets côté serveur ; ne les préfixez pas par `NEXT_PUBLIC_`.
+3. Configurez un Database Webhook Supabase sur `public.notifications`, événements **INSERT** et **UPDATE**, méthode **POST**, URL `https://<votre-domaine>/api/webhooks/notification-email`, et ajoutez l’en-tête `x-notification-webhook-secret` avec la même valeur que `NOTIFICATION_WEBHOOK_SECRET`. Le webhook envoie le payload JSON standard.
+4. Redéployez l’application, activez l’e-mail dans `/notifications` et vérifiez l’envoi avec un compte de test.
+
+Le webhook n’envoie un e-mail que pour une nouvelle notification ou une notification de message actualisée, si la préférence e-mail de la catégorie est activée. Les canaux **push** restent inactifs tant qu’un fournisseur push n’est pas configuré.
 
 Les boutons de prise de contact s’appuient sur l’annuaire de `/messagerie`, qui ne liste que des comptes réels et joignables (`professionnel`, `moderateur`, `administrateur`, ou voyageur ayant activé `profiles.contact_autorise`). Un voyageur peut régler cette préférence depuis la liste des conversations. Les fiches `/guides/[slug]` ouvrent directement une conversation si le slug est relié à un `prestataires.profile_id` actif ; les fiches de démonstration sans compte associé renvoient à l’annuaire et l’indiquent clairement.
 
