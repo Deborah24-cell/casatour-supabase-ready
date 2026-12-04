@@ -1,143 +1,117 @@
 "use client";
 
-import "leaflet/dist/leaflet.css";
-import type { Map as CarteLeaflet, Marker } from "leaflet";
+import "mapbox-gl/dist/mapbox-gl.css";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import Map, { Marker, Popup, NavigationControl } from "react-map-gl/mapbox";
 import { fcfa, type Destination } from "@/lib/data";
 import { useLangue } from "@/lib/i18n";
 
-type ModuleLeaflet = typeof import("leaflet");
+const TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? "";
 
 export function MapCasamance({ destinations }: { destinations: Destination[] }) {
-  const { t, langue } = useLangue();
+  const { t } = useLangue();
   const [actif, setActif] = useState(destinations[0]?.slug ?? "");
-  const conteneur = useRef<HTMLDivElement>(null);
-  const carte = useRef<CarteLeaflet | null>(null);
-  const leaflet = useRef<ModuleLeaflet | null>(null);
-  const marqueurs = useRef<Record<string, Marker>>({});
+  const [popup, setPopup] = useState<string | null>(null);
 
   const selection = destinations.find((d) => d.slug === actif) ?? destinations[0];
   const categories = Array.from(new Set(destinations.map((d) => d.categorie)));
 
-  // Création de la carte une seule fois.
-  useEffect(() => {
-    let annule = false;
-
-    (async () => {
-      const L = (await import("leaflet")).default;
-      if (annule || !conteneur.current) return;
-      leaflet.current = L;
-
-      const map = L.map(conteneur.current, {
-        scrollWheelZoom: false,
-        zoomControl: true,
-        attributionControl: true,
-      });
-      carte.current = map;
-
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 18,
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>',
-      }).addTo(map);
-
-      const creerIcone = (estActif: boolean) =>
-        L.divIcon({
-          className: "ct-marker",
-          html: `<span class="ct-marker__dot${estActif ? " ct-marker__dot--actif" : ""}"></span>`,
-          iconSize: [22, 22],
-          iconAnchor: [11, 11],
-          popupAnchor: [0, -12],
-        });
-
-      for (const destination of destinations) {
-        const marqueur = L.marker(
-          [destination.coordonnees.lat, destination.coordonnees.lng],
-          {
-            icon: creerIcone(destination.slug === destinations[0]?.slug),
-            title: destination.nom,
-            riseOnHover: true,
-            keyboard: true,
-          },
-        ).addTo(map);
-
-        marqueur.bindTooltip(destination.nom, {
-          direction: "top",
-          offset: [0, -10],
-          opacity: 0.95,
-        });
-        marqueur.on("click", () => setActif(destination.slug));
-        marqueurs.current[destination.slug] = marqueur;
-      }
-
-      const limites = L.latLngBounds(
-        destinations.map((d) => [d.coordonnees.lat, d.coordonnees.lng] as [number, number]),
-      );
-      map.fitBounds(limites, { padding: [45, 45] });
-
-      const observateur = new ResizeObserver(() => map.invalidateSize());
-      observateur.observe(conteneur.current);
-      map.on("unload", () => observateur.disconnect());
-
-      window.setTimeout(() => map.invalidateSize(), 120);
-    })();
-
-    return () => {
-      annule = true;
-      carte.current?.remove();
-      carte.current = null;
-      marqueurs.current = {};
+  // Calcul du centre et du zoom initial à partir des coordonnées
+  const { longitude, latitude, zoom } = useMemo(() => {
+    if (destinations.length === 0) {
+      return { longitude: -16.5, latitude: 12.6, zoom: 8 };
+    }
+    const lngs = destinations.map((d) => d.coordonnees.lng);
+    const lats = destinations.map((d) => d.coordonnees.lat);
+    const minLng = Math.min(...lngs);
+    const maxLng = Math.max(...lngs);
+    const minLat = Math.min(...lats);
+    const maxLat = Math.max(...lats);
+    return {
+      longitude: (minLng + maxLng) / 2,
+      latitude: (minLat + maxLat) / 2,
+      zoom: 8,
     };
   }, [destinations]);
 
-  // Sélection : recentre la carte et applique le style du point actif.
-  useEffect(() => {
-    const map = carte.current;
-    const L = leaflet.current;
-    const destination = destinations.find((d) => d.slug === actif);
-    const marqueur = marqueurs.current[actif];
-    if (!map || !L || !destination || !marqueur) return;
+  const handleMarkerClick = useCallback((slug: string) => {
+    setActif(slug);
+    setPopup(slug);
+  }, []);
 
-    for (const [slug, m] of Object.entries(marqueurs.current)) {
-      m.setIcon(
-        L.divIcon({
-          className: "ct-marker",
-          html: `<span class="ct-marker__dot${slug === actif ? " ct-marker__dot--actif" : ""}"></span>`,
-          iconSize: [22, 22],
-          iconAnchor: [11, 11],
-          popupAnchor: [0, -12],
-        }),
-      );
-    }
-
-    marqueur.setZIndexOffset(500);
-    map.flyTo([destination.coordonnees.lat, destination.coordonnees.lng], 10, { duration: 0.7 });
-    window.setTimeout(() => marqueur.openPopup(), 350);
-  }, [actif, destinations]);
-
-  // Contenu des bulles traduit quand la langue change.
-  useEffect(() => {
-    for (const destination of destinations) {
-      const marqueur = marqueurs.current[destination.slug];
-      if (!marqueur) continue;
-      marqueur.bindPopup(
-        `<div class="ct-popup"><strong>${destination.nom}</strong><span>${t(destination.categorie)}</span><a href="/destinations/${destination.slug}">${t("Voir la fiche")} →</a></div>`,
-        { closeButton: true },
-      );
-    }
-  }, [langue, destinations, t]);
+  if (!TOKEN) {
+    return (
+      <div className="rounded-2xl border border-dashed border-encre/15 bg-surface p-6 text-center text-[0.8125rem] text-encre/50">
+        Mapbox n&apos;est pas configuré. Ajoutez NEXT_PUBLIC_MAPBOX_TOKEN dans .env.local.
+      </div>
+    );
+  }
 
   return (
     <div className="grid gap-5 lg:grid-cols-[1.65fr_1fr]">
       <div className="relative overflow-hidden rounded-3xl border border-encre/10 bg-sauge shadow-sm">
-        <div
-          ref={conteneur}
-          className="h-[26rem] w-full sm:h-[30rem] lg:h-full lg:min-h-[32rem]"
-          role="application"
-          aria-label={t("Sur la carte")}
-        />
-        <span className="pointer-events-none absolute bottom-3 left-3 z-[400] max-w-[calc(100%-1.5rem)] rounded-full bg-surface/90 px-3 py-1 text-[0.625rem] text-encre/60 backdrop-blur">
+        <Map
+          mapboxAccessToken={TOKEN}
+          initialViewState={{ longitude, latitude, zoom }}
+          style={{ width: "100%", height: "100%", minHeight: "32rem" }}
+          mapStyle="mapbox://styles/mapbox/outdoors-v12"
+          attributionControl={true}
+        >
+          <NavigationControl position="top-right" />
+          {destinations.map((destination) => (
+            <Marker
+              key={destination.slug}
+              longitude={destination.coordonnees.lng}
+              latitude={destination.coordonnees.lat}
+              anchor="bottom"
+              onClick={(e) => {
+                e.originalEvent.stopPropagation();
+                handleMarkerClick(destination.slug);
+              }}
+            >
+              <button
+                type="button"
+                className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-surface shadow-md transition-transform hover:scale-110 ${
+                  destination.slug === actif
+                    ? "bg-ocre text-surface"
+                    : "bg-vert text-surface"
+                }`}
+                aria-label={destination.nom}
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                </svg>
+              </button>
+            </Marker>
+          ))}
+          {popup && (() => {
+            const d = destinations.find((x) => x.slug === popup);
+            if (!d) return null;
+            return (
+              <Popup
+                longitude={d.coordonnees.lng}
+                latitude={d.coordonnees.lat}
+                anchor="bottom"
+                offset={12}
+                onClose={() => setPopup(null)}
+                closeButton
+              >
+                <div className="ct-popup">
+                  <strong>{d.nom}</strong>
+                  <span className="block text-[0.6875rem] text-encre/50">{t(d.categorie)}</span>
+                  <Link
+                    href={`/destinations/${d.slug}`}
+                    className="mt-1 block text-[0.75rem] font-semibold text-ocre hover:text-vert"
+                  >
+                    {t("Voir la fiche")} →
+                  </Link>
+                </div>
+              </Popup>
+            );
+          })()}
+        </Map>
+        <span className="pointer-events-none absolute bottom-3 left-3 z-[1] max-w-[calc(100%-1.5rem)] rounded-full bg-surface/90 px-3 py-1 text-[0.625rem] text-encre/60 backdrop-blur">
           {t("Carte interactive · positions réelles · cliquez sur un point")}
         </span>
       </div>
