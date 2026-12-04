@@ -20,10 +20,10 @@ type Reservation = {
 
 const libelles: Record<Statut, { label: string; classe: string }> = {
   en_attente: { label: "En attente", classe: "bg-ocre-100 text-ocre" },
-  acceptee: { label: "Acceptée", classe: "bg-sauge text-vert-600" },
-  refusee: { label: "Refusée", classe: "bg-encre/8 text-encre/50" },
-  annulee: { label: "Annulée", classe: "bg-red-50 text-red-700" },
-  payee: { label: "Payée", classe: "bg-marine text-sable" },
+  acceptee: { label: "Acceptée", classe: "bg-vert/10 text-vert" },
+  refusee: { label: "Refusée", classe: "bg-red-50 text-red-700" },
+  annulee: { label: "Annulée", classe: "bg-encre/8 text-encre/50" },
+  payee: { label: "Payée", classe: "bg-marine/10 text-marine" },
 };
 
 export function AdminReservations() {
@@ -75,7 +75,7 @@ export function AdminReservations() {
                 <td className="px-3 py-3 align-top"><p className="font-semibold text-vert">{reservation.offre_nom}</p><p className="mt-0.5 text-[0.625rem] text-encre/40">{reservation.personnes} personne{reservation.personnes > 1 ? "s" : ""} · réf. {reservation.id.slice(0, 8)}</p></td>
                 <td className="whitespace-nowrap px-3 py-3 align-top text-[0.6875rem] text-encre/55">{new Date(reservation.date_arrivee).toLocaleDateString("fr-FR")} – {new Date(reservation.date_depart).toLocaleDateString("fr-FR")}</td>
                 <td className="whitespace-nowrap px-3 py-3 align-top font-semibold text-vert">{fcfa(reservation.prix_unitaire * reservation.personnes)}</td>
-                <td className="px-3 py-3 align-top"><span className={`inline-flex whitespace-nowrap rounded px-1.5 py-0.5 text-[0.5rem] font-semibold uppercase tracking-[0.06em] ${statut.classe}`}>{statut.label}</span></td>
+                <td className="px-3 py-3 align-top"><span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold ${statut.classe}`}>{statut.label}</span></td>
                 <td className="px-3 py-3 text-right align-top"><select value={reservation.statut} onChange={(event) => void changerStatut(reservation.id, event.target.value as Statut)} aria-label={`Statut de la réservation ${reservation.offre_nom}`} className="rounded border border-encre/15 bg-surface px-2 py-1.5 text-[0.6875rem] text-encre/70 outline-none transition-colors hover:border-vert/40 focus:border-vert/50"><option value="en_attente">En attente</option><option value="acceptee">Acceptée</option><option value="refusee">Refusée</option><option value="annulee">Annulée</option><option value="payee">Payée</option></select></td>
               </tr>;
             })}

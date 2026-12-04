@@ -17,10 +17,10 @@ type Candidature = {
 };
 
 const libelles: Record<Statut, { label: string; classe: string }> = {
-  en_attente: { label: "À examiner", classe: "bg-sauge text-vert-600" },
-  acceptee: { label: "Acceptée", classe: "bg-marine text-sable" },
-  refusee: { label: "Refusée", classe: "bg-encre/8 text-encre/50" },
-  complement: { label: "Complément demandé", classe: "bg-ocre-100 text-ocre" },
+  en_attente: { label: "À examiner", classe: "bg-ocre-100 text-ocre" },
+  acceptee: { label: "Acceptée", classe: "bg-vert/10 text-vert" },
+  refusee: { label: "Refusée", classe: "bg-red-50 text-red-700" },
+  complement: { label: "Complément", classe: "bg-sable-200 text-encre/60" },
 };
 
 function dateCourte(valeur: string) {
@@ -138,7 +138,7 @@ export function AdminApplications() {
                   </td>
                   <td className="px-3 py-3 align-top">
                     <span
-                      className={`inline-flex whitespace-nowrap rounded px-1.5 py-0.5 text-[0.5rem] font-semibold uppercase tracking-[0.06em] ${statut.classe}`}
+                      className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[0.625rem] font-semibold ${statut.classe}`}
                     >
                       {statut.label}
                     </span>
