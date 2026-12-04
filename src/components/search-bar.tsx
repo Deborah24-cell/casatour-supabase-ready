@@ -68,19 +68,31 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
           <span className="mb-1 block text-[0.625rem] font-bold uppercase tracking-[0.12em] text-vert/65">
             {t("Type de découverte")}
           </span>
-          <select
-            name="cat"
-            value={cat}
-            onChange={(e) => setCat(e.target.value)}
-            className="w-full min-w-0 appearance-none bg-transparent text-sm text-encre outline-none"
-          >
-            <option value="">{t("Toutes les catégories")}</option>
-            {categories.map((categorie) => (
-              <option key={categorie} value={categorie}>
-                {t(categorie)}
-              </option>
-            ))}
-          </select>
+          <div className="relative flex min-w-0 items-center">
+            <select
+              name="cat"
+              value={cat}
+              onChange={(e) => setCat(e.target.value)}
+              className="w-full min-w-0 cursor-pointer appearance-none bg-transparent pr-6 text-sm text-encre outline-none"
+            >
+              <option value="">{t("Toutes les catégories")}</option>
+              {categories.map((categorie) => (
+                <option key={categorie} value={categorie}>
+                  {t(categorie)}
+                </option>
+              ))}
+            </select>
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 text-vert/70"
+            >
+              <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </span>
       </label>
 
