@@ -55,6 +55,7 @@ create policy "L'administration modère les Reels"
 
 -- Empêcher la modification de expires_at / created_at par l'utilisateur.
 revoke update on public.community_reels from anon, authenticated;
+grant select on public.community_reels to anon;
 grant select, insert, delete on public.community_reels to authenticated;
 grant all on public.community_reels to service_role;
 
