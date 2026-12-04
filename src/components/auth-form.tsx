@@ -15,6 +15,19 @@ function destinationInterne(valeur: string | null) {
   return valeur;
 }
 
+function messageErreurAuth(error: { code?: string; message?: string }) {
+  if (error.code === "email_address_not_authorized") {
+    return "Supabase refuse cette adresse avec son service e-mail de test. Configurez un SMTP personnalisé pour autoriser les adresses des visiteurs.";
+  }
+  if (error.code === "over_email_send_rate_limit") {
+    return "La limite d’e-mails Supabase est atteinte. Réessayez plus tard ou configurez un SMTP personnalisé.";
+  }
+  if (error.code === "email_exists" || error.message?.toLowerCase().includes("already registered")) {
+    return "Cette adresse possède déjà un compte. Utilisez la connexion ou demandez un nouveau lien de confirmation.";
+  }
+  return "Impossible de terminer l’opération. Vérifiez vos informations et réessayez.";
+}
+
 export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
   const router = useRouter();
   const [envoye, setEnvoye] = useState(false);
@@ -66,7 +79,7 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
           },
         });
     setChargement(false);
-    if (resultat.error) { setErreur("Impossible de terminer l’opération. Vérifiez vos informations et réessayez."); return; }
+    if (resultat.error) { setErreur(messageErreurAuth(resultat.error)); return; }
     if (mode === "inscription" && !resultat.data.session) {
       // Notification de bienvenue facultative ; la confirmation du compte est envoyée par Supabase.
       const prenom = String(donnees.get("prenom") ?? "").trim();
@@ -101,7 +114,7 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
     });
     setRenvoiEnCours(false);
     if (error) {
-      setErreur("Le renvoi n’a pas abouti. Vérifiez l’adresse, les spams et la configuration e-mail de Supabase.");
+      setErreur(messageErreurAuth(error));
       return;
     }
     setMessage("Un nouveau lien de confirmation vient d’être demandé. Vérifiez votre boîte de réception et vos spams.");
