@@ -16,6 +16,22 @@ function destinationInterne(valeur: string | null) {
 }
 
 function messageErreurAuth(error: { code?: string; message?: string }) {
+  const message = error.message?.toLowerCase() ?? "";
+  if (error.code === "invalid_credentials" || message.includes("invalid login credentials")) {
+    return "Adresse e-mail ou mot de passe incorrect. Si vous venez de créer votre compte, confirmez d’abord votre adresse e-mail.";
+  }
+  if (error.code === "email_not_confirmed" || message.includes("email not confirmed")) {
+    return "Votre adresse e-mail n’est pas encore confirmée. Consultez l’e-mail envoyé par Supabase ou utilisez l’option de renvoi du lien de confirmation.";
+  }
+  if (error.code === "user_not_found" || message.includes("user not found")) {
+    return "Aucun compte ne correspond à cette adresse e-mail. Vérifiez l’adresse ou créez un compte.";
+  }
+  if (error.code === "too_many_requests" || error.code === "over_request_rate_limit" || message.includes("rate limit")) {
+    return "Trop de tentatives de connexion. Attendez quelques minutes avant de réessayer.";
+  }
+  if (message.includes("failed to fetch") || message.includes("network")) {
+    return "Le service de connexion est momentanément inaccessible. Vérifiez votre connexion Internet et la configuration Supabase du site.";
+  }
   if (error.code === "email_address_not_authorized") {
     return "Supabase refuse cette adresse avec son service e-mail de test. Configurez un SMTP personnalisé pour autoriser les adresses des visiteurs.";
   }
