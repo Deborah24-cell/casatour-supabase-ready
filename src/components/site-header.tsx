@@ -9,6 +9,7 @@ import { LangueSelect } from "@/components/langue-select";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LogoutButton } from "@/components/logout-button";
 import { useEstConnecte } from "@/lib/use-session";
+import { NotificationBell } from "@/components/notification-bell";
 
 type Lien = { href: string; label: string; icone: string; court?: string };
 
@@ -41,6 +42,11 @@ const liens: Lien[] = [
     icone: "M5 8h14l-1 12.5H6zM9 8V6.5a3 3 0 0 1 6 0V8",
   },
   {
+    href: "/culture",
+    label: "Culture",
+    icone: "M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6",
+  },
+  {
     href: "/carte",
     label: "Carte",
     icone: "M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5zM9 4v13M15 6.5v13",
@@ -51,9 +57,15 @@ const secondaires = [
   { href: "/communaute", label: "Communauté" },
   { href: "/reels", label: "Reels" },
   { href: "/carte", label: "Carte interactive" },
+  { href: "/culture", label: "Culture" },
   { href: "/comptes", label: "Comptes et interfaces" },
   { href: "/assistant", label: "Assistant touristique" },
   { href: "/tableau-de-bord", label: "Tableau de bord pro" },
+];
+
+const liensPrives = [
+  { href: "/messagerie", label: "Messagerie" },
+  { href: "/notifications", label: "Notifications" },
 ];
 
 // Une fois connecté, « Accueil » devient « Communauté ».
@@ -143,6 +155,25 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2.5">
+            {connecte && (
+              <Link
+                href="/messagerie"
+                aria-label={t("Messagerie")}
+                title={t("Messagerie")}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-sable/25 text-sable transition-colors hover:bg-ivoire/10 hover:text-white"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M21 12a8 8 0 01-8 8H5l-2 2V12a8 8 0 018-8h2a8 8 0 018 8z"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            )}
+            {connecte && <NotificationBell />}
             <ThemeToggle />
             <LangueSelect sombre />
             {connecte ? (
@@ -181,6 +212,25 @@ export function SiteHeader() {
           <Logo hauteur="h-9" onClick={() => setOuvert(false)} />
 
           <div className="flex items-center gap-2">
+            {connecte && (
+              <Link
+                href="/messagerie"
+                aria-label={t("Messagerie")}
+                title={t("Messagerie")}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-sable/25 text-sable transition-colors hover:bg-ivoire/10 hover:text-white"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M21 12a8 8 0 01-8 8H5l-2 2V12a8 8 0 018-8h2a8 8 0 018 8z"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            )}
+            {connecte && <NotificationBell />}
             <ThemeToggle />
             {connecte ? (
               <Link
@@ -224,7 +274,7 @@ export function SiteHeader() {
         {ouvert && (
           <div id="menu-mobile" className="border-t border-ivoire/12 bg-marine shadow-xl">
             <nav className="container-x flex flex-col gap-1 py-4" aria-label={t("Navigation mobile")}>
-              {secondaires.map((lien) => (
+              {[...secondaires, ...(connecte ? liensPrives : [])].map((lien) => (
                 <Link
                   key={lien.href}
                   href={lien.href}

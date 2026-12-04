@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LogoutButton } from "@/components/logout-button";
 
 const navigation = [
@@ -18,6 +19,7 @@ const navigation = [
   { href: "#communaute", label: "Communauté", group: "Contenu", icone: "M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2v-1" },
   { href: "#reels", label: "Reels", group: "Contenu", icone: "M8 5v14l11-7z" },
   { href: "#signalements", label: "Signalements", group: "Contenu", icone: "M12 9v2m0 4h.01M5 19h14a2 2 0 001.732-3L13.732 4a2 2 0 00-3.464 0L3.268 16a2 2 0 001.732 3z" },
+  { href: "/admin/culture", label: "Culture", group: "Contenu", icone: "M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6" },
   { href: "#parametres", label: "Paramètres", group: "Système", icone: "M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" },
 ];
 
@@ -30,12 +32,16 @@ function Icon({ path, size = 17 }: { path: string; size?: number }) {
 }
 
 function Navigation({ close, mobile = false }: { close?: () => void; mobile?: boolean }) {
+  const pathname = usePathname();
+  const base = pathname === "/admin" ? "" : "/admin";
   let previousGroup = "";
   return (
     <nav aria-label="Navigation d'administration" className={mobile ? "overflow-y-auto px-3 py-4" : "flex-1 overflow-y-auto px-3 py-5"}>
       {navigation.map((item, index) => {
         const showGroup = item.group !== previousGroup;
         previousGroup = item.group;
+        const cible = item.href.startsWith("/") ? item.href : `${base}${item.href}`;
+        const actif = item.href.startsWith("/") ? pathname === cible : index === 0 && pathname === "/admin";
         return (
           <div key={item.href}>
             {showGroup && (
@@ -44,19 +50,19 @@ function Navigation({ close, mobile = false }: { close?: () => void; mobile?: bo
               </p>
             )}
             <a
-              href={item.href}
+              href={cible}
               onClick={close}
               className={`group mb-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.78rem] font-semibold transition-all duration-200 ${
-                index === 0
+                actif
                   ? "bg-cuivre text-white shadow-[0_8px_20px_rgba(166,106,67,0.22)]"
                   : "text-sable/65 hover:bg-white/[0.07] hover:text-sable"
               }`}
             >
-              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${index === 0 ? "bg-white/15" : "bg-white/[0.05] group-hover:bg-cuivre/20"}`}>
+              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${actif ? "bg-white/15" : "bg-white/[0.05] group-hover:bg-cuivre/20"}`}>
                 <Icon path={item.icone} size={15} />
               </span>
               <span className="truncate">{item.label}</span>
-              {index === 0 && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-white" />}
+              {actif && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-white" />}
             </a>
           </div>
         );

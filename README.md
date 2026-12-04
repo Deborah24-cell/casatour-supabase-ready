@@ -26,6 +26,7 @@ Exécutez ensuite les scripts SQL dans cet ordre, depuis **Supabase > SQL Editor
 10. `supabase/migrations/0010_justificatifs_candidatures.sql` — justificatifs privés des candidatures ;
 11. `supabase/migrations/0011_categories_et_pieces_professionnels.sql` — catégories professionnelles, statut des pièces et suivi administratif ;
 12. `supabase/migrations/0012_durcissement_fiche_prestataire.sql` — restriction de la création de fiche prestataire aux candidatures acceptées.
+13. `supabase/migrations/0012_messagerie_notifications_culture.sql` — conversations privées, pièces jointes, blocage, préférences de notification et tables Culture.
 
 Chaque script est idempotent et peut être relancé. Pour un nouveau projet, il faut donc exécuter tous ces fichiers, pas seulement `schema.sql`.
 
@@ -126,6 +127,36 @@ Les publications du fil sont persistées dans `public.community_posts` et leurs 
 - Avec `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`, un utilisateur connecté peut publier du texte, jusqu’à quatre photos et une vidéo : les fichiers sont envoyés dans `communaute/<user_id>/…`, la ligne est insérée dans la table, puis le fil recharge les publications au chargement de la page.
 - Sans ces variables, le fil reste en mode démonstration et les publications ne survivent pas au rechargement.
 - Les stories du fil ouvrent directement le média partagé (image, vidéo ou audio) en plein écran, avec progression et navigation, au lieu de renvoyer vers la publication.
+
+## Messagerie, notifications et Culture
+
+La migration `0012` ajoute :
+
+- les conversations privées entre deux comptes (`conversations`, `conversation_participants`, `message_attachments`), le blocage (`user_blocks`) et les signalements (`message_reports`) ;
+- les catégories, l’accusé de lecture et les préférences de notification (`notification_preferences`) ;
+- les tables `cultural_categories`, `cultural_contents`, `cultural_media`, `cultural_events` et `cultural_sources`.
+
+Pages concernées : `/messagerie`, `/notifications`, `/culture`, `/culture/contribuer`, `/culture/[slug]`, `/culture/evenements/[slug]` et `/admin/culture`. Une contribution est enregistrée en attente et n’est publiée qu’après validation dans `/admin/culture`. La rubrique Culture est publique ; la messagerie, les notifications et l’administration demandent une session. L’administration Culture accepte les rôles `administrateur` et `moderateur`.
+
+Après exécution de la migration :
+
+- le bucket privé `messagerie` autorise images, PDF et audio (25 Mo) ; les URL signées expirent après une heure ;
+- le bucket public `culture` reçoit les visuels de la rubrique ;
+- les tables `messages`, `notifications` et `conversations` rejoignent la publication `supabase_realtime`. Si l’ajout échoue car elles y sont déjà, la migration l’ignore.
+
+Les notifications in-app et la messagerie fonctionnent sans service externe. Les canaux **e-mail** et **push** sont enregistrés dans les préférences mais aucun fournisseur n’est configuré pour ces nouveaux événements : ils restent donc inactifs. Les notifications de sécurité et d’administration ne peuvent pas être désactivées.
+
+Les boutons de prise de contact s’appuient sur l’annuaire de `/messagerie`, qui ne liste que des comptes réels et joignables (`professionnel`, `moderateur`, `administrateur`, ou voyageur ayant activé `profiles.contact_autorise`). Les fiches de démonstration statiques ne sont pas encore reliées à un compte et n’affichent donc pas de bouton de message.
+
+### Vérifications après migration
+
+```sql
+select count(*) from public.cultural_categories;
+select table_name from information_schema.tables
+ where table_schema = 'public' and table_name like 'conversation%';
+```
+
+Puis, avec deux comptes : ouvrir `/messagerie`, démarrer une conversation, envoyer un message avec pièce jointe, vérifier la cloche et le marquage lu, puis publier une fiche depuis `/admin/culture` et la consulter sur `/culture`.
 
 ## État du jalon
 

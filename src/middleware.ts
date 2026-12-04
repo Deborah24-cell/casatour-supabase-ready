@@ -15,6 +15,7 @@ const routesPubliques = [
   "/legal",
   "/aide",
   "/contact",
+  "/culture",
 ];
 
 function estRoutePublique(pathname: string) {
