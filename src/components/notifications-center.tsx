@@ -63,7 +63,8 @@ export function NotificationsCenter() {
         .eq("user_id", id),
     ]);
 
-    if (error) setErreur("Les notifications n’ont pas pu être chargées.");
+      if (error) setErreur(`Les notifications n’ont pas pu être chargées. ${error.message}`);
+      else setErreur("");
     setNotifications((data ?? []) as Notification[]);
     const map: Record<string, Preference> = {};
     for (const pref of (prefs ?? []) as Preference[]) map[pref.categorie] = pref;
@@ -94,25 +95,37 @@ export function NotificationsCenter() {
     setNotifications((items) =>
       items.map((item) => (item.id === notification.id ? { ...item, lu } : item)),
     );
-    await supabase
+    const { error } = await supabase
       .from("notifications")
       .update({ lu, read_at: lu ? new Date().toISOString() : null })
       .eq("id", notification.id);
+    if (error) {
+      setErreur(`Le statut de lecture n’a pas pu être enregistré. ${error.message}`);
+      void charger();
+    }
   }
 
   async function toutMarquerLu() {
     if (!userId) return;
     setNotifications((items) => items.map((item) => ({ ...item, lu: true })));
-    await supabase
+    const { error } = await supabase
       .from("notifications")
       .update({ lu: true, read_at: new Date().toISOString() })
       .eq("user_id", userId)
       .eq("lu", false);
+    if (error) {
+      setErreur(`Les notifications n’ont pas pu être marquées comme lues. ${error.message}`);
+      void charger();
+    }
   }
 
   async function supprimer(notification: Notification) {
     setNotifications((items) => items.filter((item) => item.id !== notification.id));
-    await supabase.from("notifications").delete().eq("id", notification.id);
+    const { error } = await supabase.from("notifications").delete().eq("id", notification.id);
+    if (error) {
+      setErreur(`La notification n’a pas pu être supprimée. ${error.message}`);
+      void charger();
+    }
   }
 
   async function basculerPreference(

@@ -26,8 +26,8 @@ Exécutez ensuite les scripts SQL dans cet ordre, depuis **Supabase > SQL Editor
 10. `supabase/migrations/0010_justificatifs_candidatures.sql` — justificatifs privés des candidatures ;
 11. `supabase/migrations/0011_categories_et_pieces_professionnels.sql` — catégories professionnelles, statut des pièces et suivi administratif ;
 12. `supabase/migrations/0012_durcissement_fiche_prestataire.sql` — restriction de la création de fiche prestataire aux candidatures acceptées.
-13. `supabase/migrations/0012_messagerie_notifications_culture.sql` — conversations privées, pièces jointes, blocage, préférences de notification et tables Culture.
-14. `supabase/migrations/0013_reels_prives_et_moderation_medias.sql` — bucket Reels privé (URL signées), nettoyage et modération des médias.
+13. `supabase/migrations/0013_reels_prives_et_moderation_medias.sql` — bucket Reels privé (URL signées), nettoyage et modération des médias.
+14. `supabase/migrations/0014_messagerie_notifications_culture.sql` — conversations privées, pièces jointes, blocage, préférences de notification et tables Culture.
 
 Chaque script est idempotent et peut être relancé. Pour un nouveau projet, il faut donc exécuter tous ces fichiers, pas seulement `schema.sql`.
 
@@ -144,7 +144,7 @@ Nettoyage physique : `POST` ou `GET /api/reels/cleanup` supprime les fichiers et
 
 ## Messagerie, notifications et Culture
 
-La migration `0012` ajoute :
+La migration `0014` ajoute :
 
 - les conversations privées entre deux comptes (`conversations`, `conversation_participants`, `message_attachments`), le blocage (`user_blocks`) et les signalements (`message_reports`) ;
 - les catégories, l’accusé de lecture et les préférences de notification (`notification_preferences`) ;
@@ -160,7 +160,7 @@ Après exécution de la migration :
 
 Les notifications in-app et la messagerie fonctionnent sans service externe. Les canaux **e-mail** et **push** sont enregistrés dans les préférences mais aucun fournisseur n’est configuré pour ces nouveaux événements : ils restent donc inactifs. Les notifications de sécurité et d’administration ne peuvent pas être désactivées.
 
-Les boutons de prise de contact s’appuient sur l’annuaire de `/messagerie`, qui ne liste que des comptes réels et joignables (`professionnel`, `moderateur`, `administrateur`, ou voyageur ayant activé `profiles.contact_autorise`). Les fiches de démonstration statiques ne sont pas encore reliées à un compte et n’affichent donc pas de bouton de message.
+Les boutons de prise de contact s’appuient sur l’annuaire de `/messagerie`, qui ne liste que des comptes réels et joignables (`professionnel`, `moderateur`, `administrateur`, ou voyageur ayant activé `profiles.contact_autorise`). Un voyageur peut régler cette préférence depuis la liste des conversations. Les fiches `/guides/[slug]` ouvrent directement une conversation si le slug est relié à un `prestataires.profile_id` actif ; les fiches de démonstration sans compte associé renvoient à l’annuaire et l’indiquent clairement.
 
 ### Vérifications après migration
 

@@ -21,11 +21,11 @@ export default async function AdminCulturePage() {
 
   const { data: profil } = await supabase
     .from("profiles")
-    .select("prenom, nom, role")
+    .select("prenom, nom, role, est_actif")
     .eq("id", user.id)
     .maybeSingle();
 
-  if (!estModerateur(profil)) {
+  if (!estModerateur(profil) || profil?.est_actif === false) {
     return (
       <section className="mx-auto max-w-3xl px-6 py-20">
         <p className="text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-encre/40">

@@ -6,6 +6,8 @@ import { OrderForm } from "@/components/order-form";
 import { ProductCard } from "@/components/cards";
 import { Etoiles, Pastille } from "@/components/ui";
 import { fcfa, produits, professionnels } from "@/lib/data";
+import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export function generateStaticParams() {
   return produits.map((produit) => ({ slug: produit.slug }));
@@ -36,6 +38,17 @@ export default async function ProduitPage({
 
   const artisan = professionnels.find((p) => p.nom === produit.artisan);
   const similaires = produits.filter((p) => p.slug !== produit.slug).slice(0, 3);
+  let profileId: string | null = null;
+  if (artisan && isSupabaseConfigured()) {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from("prestataires")
+      .select("profile_id")
+      .eq("slug", artisan.slug)
+      .eq("statut", "actif")
+      .maybeSingle();
+    profileId = data?.profile_id ?? null;
+  }
 
   return (
     <>
@@ -113,6 +126,14 @@ export default async function ProduitPage({
                 prestataireSlug={artisan?.slug}
               />
             </div>
+            {profileId && (
+              <Link
+                href={`/messagerie?destinataire=${profileId}&offre=${encodeURIComponent(produit.slug)}`}
+                className="mt-3 inline-flex text-[0.75rem] font-semibold text-ocre underline underline-offset-2 hover:text-vert"
+              >
+                Une question sur ce produit ? Écrire à l’artisan →
+              </Link>
+            )}
 
             <div className="mt-4 grid gap-2 text-[0.6875rem] leading-relaxed text-encre/50 sm:grid-cols-2">
               <p className="flex items-start gap-2">

@@ -225,7 +225,7 @@ export default async function CulturePage({
           {!tablesDisponibles ? (
             <p className="mt-5 rounded-xl border border-dashed border-encre/15 bg-surface px-4 py-4 text-[0.75rem] leading-relaxed text-encre/50">
               Les tables Culture ne sont pas encore créées sur ce projet Supabase. Exécutez la
-              migration <code>0012</code> pour activer les fiches et l’agenda. Les repères
+              migration <code>0014</code> pour activer les fiches et l’agenda. Les repères
               éditoriaux ci-dessous restent consultables.
             </p>
           ) : contenusFiltres.length === 0 ? (
@@ -536,7 +536,7 @@ export default async function CulturePage({
 
           {!tablesDisponibles ? (
             <p className="mt-5 rounded-xl border border-dashed border-encre/15 bg-surface px-4 py-4 text-[0.75rem] text-encre/50">
-              L’agenda sera alimenté dès que la migration <code>0012</code> sera exécutée.
+              L’agenda sera alimenté dès que la migration <code>0014</code> sera exécutée.
             </p>
           ) : evenementsFiltres.length === 0 ? (
             <div className="mt-5 rounded-xl border border-dashed border-encre/15 bg-surface px-5 py-8 text-center">

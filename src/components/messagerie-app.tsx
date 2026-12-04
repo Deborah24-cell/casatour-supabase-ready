@@ -36,10 +36,12 @@ export function MessagerieApp({
   moiId,
   moiNom,
   conversationInitiale = null,
+  erreurContactInitiale = null,
 }: {
   moiId: string;
   moiNom: string;
   conversationInitiale?: string | null;
+  erreurContactInitiale?: string | null;
 }) {
   const supabase = useMemo(() => createClient(), []);
   const [conversations, setConversations] = useState<ConversationResume[]>([]);
@@ -57,6 +59,9 @@ export function MessagerieApp({
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState("");
   const [info, setInfo] = useState("");
+  const [contactAutorise, setContactAutorise] = useState<boolean | null>(null);
+  const [moiRole, setMoiRole] = useState<string | null>(null);
+  const [modificationContact, setModificationContact] = useState(false);
   const [nouveau, setNouveau] = useState(false);
   const [annuaire, setAnnuaire] = useState<MembreAnnuaire[]>([]);
   const [rechercheAnnuaire, setRechercheAnnuaire] = useState("");
@@ -75,7 +80,7 @@ export function MessagerieApp({
       const { data, error } = await supabase.rpc("mes_conversations");
       if (error) {
         setErreur(
-          "La messagerie n’est pas encore disponible sur ce projet : la migration 0012 doit être exécutée dans Supabase.",
+          "La messagerie n’est pas encore disponible sur ce projet : la migration 0014 doit être exécutée dans Supabase.",
         );
         setChargementListe(false);
         return;
@@ -136,11 +141,20 @@ export function MessagerieApp({
   useEffect(() => {
     void chargerListe(true);
     void supabase.rpc("signaler_presence");
+    void supabase
+      .from("profiles")
+      .select("contact_autorise, role")
+      .eq("id", moiId)
+      .maybeSingle()
+      .then(({ data }) => {
+        setContactAutorise(data?.contact_autorise ?? false);
+        setMoiRole(data?.role ?? null);
+      });
     const battement = window.setInterval(() => {
       if (document.visibilityState === "visible") void supabase.rpc("signaler_presence");
     }, 60000);
     return () => window.clearInterval(battement);
-  }, [supabase, chargerListe]);
+  }, [supabase, chargerListe, moiId]);
 
   // Blocages du compte connecté.
   useEffect(() => {
@@ -440,6 +454,23 @@ export function MessagerieApp({
     setInfo(error ? "Le signalement n’a pas pu être enregistré." : "Signalement transmis à la modération.");
   }
 
+  async function basculerContactAutorise() {
+    if (contactAutorise === null || modificationContact) return;
+    setModificationContact(true);
+    setErreur("");
+    const autoriser = !contactAutorise;
+    const { error } = await supabase.rpc("regler_contact_autorise", {
+      p_autorise: autoriser,
+    });
+    setModificationContact(false);
+    if (error) {
+      setErreur(`Le réglage de prise de contact n’a pas pu être enregistré. ${error.message}`);
+      return;
+    }
+    setContactAutorise(autoriser);
+    setInfo(autoriser ? "Les membres peuvent maintenant initier une conversation avec vous." : "Les nouvelles prises de contact sont désactivées.");
+  }
+
   return (
     <div className="container-x py-5 lg:py-7">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -461,6 +492,11 @@ export function MessagerieApp({
       {erreur && (
         <p role="alert" className="mt-3 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-[0.75rem] text-red-700">
           {erreur}
+        </p>
+      )}
+      {erreurContactInitiale && (
+        <p role="alert" className="mt-3 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-[0.75rem] text-red-700">
+          La conversation n’a pas pu être démarrée : {erreurContactInitiale}
         </p>
       )}
       {info && !erreur && (
@@ -581,7 +617,22 @@ export function MessagerieApp({
           </div>
 
           <div className="border-t border-encre/10 px-3 py-2 text-[0.5625rem] leading-relaxed text-encre/35">
-            {moiNom} · {conversations.filter((c) => c.non_lus > 0).length} conversation(s) non lue(s)
+            <p>{moiNom} · {conversations.filter((c) => c.non_lus > 0).length} conversation(s) non lue(s)</p>
+            {moiRole === "voyageur" && (
+              <button
+                type="button"
+                onClick={() => void basculerContactAutorise()}
+                disabled={contactAutorise === null || modificationContact}
+                aria-pressed={contactAutorise ?? false}
+                className="mt-1 text-left font-semibold text-ocre underline underline-offset-2 hover:text-vert disabled:opacity-50"
+              >
+                {modificationContact
+                  ? "Enregistrement…"
+                  : contactAutorise
+                    ? "Désactiver les nouvelles prises de contact"
+                    : "Autoriser les membres à vous contacter"}
+              </button>
+            )}
           </div>
         </aside>
 
@@ -1051,8 +1102,8 @@ export function MessagerieApp({
                   <p className="py-6 text-center text-[0.6875rem] text-encre/45">Recherche…</p>
                 ) : annuaire.length === 0 ? (
                   <p className="px-2 py-6 text-center text-[0.6875rem] leading-relaxed text-encre/45">
-                    Aucun membre joignable ne correspond. Les voyageurs n’apparaissent que s’ils ont
-                    autorisé la prise de contact.
+                    Aucun membre joignable ne correspond. Certains membres limitent les nouvelles
+                    prises de contact depuis leurs préférences.
                   </p>
                 ) : (
                   <ul className="divide-y divide-encre/8">

@@ -56,7 +56,7 @@ export function CultureContributionForm({ categories }: { categories: Categorie[
 
       if (error || !data) {
         setErreur(
-          "La contribution n’a pas pu être enregistrée. Vérifiez que la migration 0012 est exécutée. " +
+          "La contribution n’a pas pu être enregistrée. Vérifiez que la migration 0014 est exécutée. " +
             (error?.message ?? ""),
         );
         setEnvoi(false);
@@ -68,7 +68,7 @@ export function CultureContributionForm({ categories }: { categories: Categorie[
         .map((ligne) => ligne.trim())
         .filter(Boolean);
       if (lignesSources.length > 0) {
-        await supabase.from("cultural_sources").insert(
+        const { error: erreurSources } = await supabase.from("cultural_sources").insert(
           lignesSources.map((ligne) => {
             const [source_title, source_url, author_or_organization] = ligne
               .split("|")
@@ -81,6 +81,13 @@ export function CultureContributionForm({ categories }: { categories: Categorie[
             };
           }),
         );
+        if (erreurSources) {
+          setErreur(
+            `La fiche est enregistrée en attente, mais ses sources n’ont pas pu être jointes. Ne soumettez pas une seconde fiche; contactez l’administration pour compléter la contribution. ${erreurSources.message}`,
+          );
+          setEnvoi(false);
+          return;
+        }
       }
     } else {
       const date = String(donnees.get("start_date") ?? "");

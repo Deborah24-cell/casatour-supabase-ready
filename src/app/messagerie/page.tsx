@@ -12,15 +12,35 @@ export const metadata: Metadata = {
 export default async function MessageriePage({
   searchParams,
 }: {
-  searchParams: Promise<{ conversation?: string }>;
+  searchParams: Promise<{ conversation?: string; destinataire?: string; offre?: string }>;
 }) {
-  const { conversation } = await searchParams;
+  const { conversation, destinataire, offre } = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) redirect("/connexion?redirect=/messagerie");
+  const chemin = destinataire
+    ? `/messagerie?destinataire=${encodeURIComponent(destinataire)}${offre ? `&offre=${encodeURIComponent(offre)}` : ""}`
+    : "/messagerie";
+  if (!user) redirect(`/connexion?redirect=${encodeURIComponent(chemin)}`);
+
+  let erreurContactInitiale: string | null = null;
+  if (!conversation && destinataire) {
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(destinataire)) {
+      erreurContactInitiale = "Le profil demandé n’est pas valide.";
+    } else {
+      const { data: nouvelleConversation, error } = await supabase.rpc(
+        "demarrer_conversation",
+        { p_autre: destinataire, p_offre_ref: offre?.slice(0, 120) ?? null },
+      );
+      if (error) {
+        erreurContactInitiale = error.message;
+      } else if (typeof nouvelleConversation === "string") {
+        redirect(`/messagerie?conversation=${encodeURIComponent(nouvelleConversation)}`);
+      }
+    }
+  }
 
   const { data: profil } = await supabase
     .from("profiles")
@@ -35,7 +55,12 @@ export default async function MessageriePage({
 
   return (
     <div className="bg-sable-50/70">
-      <MessagerieApp moiId={user.id} moiNom={nom} conversationInitiale={conversation ?? null} />
+      <MessagerieApp
+        moiId={user.id}
+        moiNom={nom}
+        conversationInitiale={conversation ?? null}
+        erreurContactInitiale={erreurContactInitiale}
+      />
     </div>
   );
 }

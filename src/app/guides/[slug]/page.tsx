@@ -7,6 +7,8 @@ import { ProductCard } from "@/components/cards";
 import { Etoiles, Pastille, Verification } from "@/components/ui";
 import { activites } from "@/lib/content";
 import { fcfa, professionnels, produits } from "@/lib/data";
+import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export function generateStaticParams() {
   return professionnels.map((pro) => ({ slug: pro.slug }));
@@ -40,6 +42,18 @@ export default async function ProfilPro({
   const { slug } = await params;
   const pro = professionnels.find((p) => p.slug === slug);
   if (!pro) notFound();
+
+  let profileId: string | null = null;
+  if (isSupabaseConfigured()) {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from("prestataires")
+      .select("profile_id")
+      .eq("slug", pro.slug)
+      .eq("statut", "actif")
+      .maybeSingle();
+    profileId = data?.profile_id ?? null;
+  }
 
   const sesActivites = activites.filter((a) => a.guide.includes(pro.nom));
   const sesProduits = produits.filter((p) => p.artisan === pro.nom);
@@ -119,14 +133,23 @@ export default async function ProfilPro({
               <Link href="#reserver" className="btn btn-ocre">
                 Envoyer une demande
               </Link>
-              <Link href="/connexion" className="btn btn-ghost">
-                Contacter par messagerie
+              <Link
+                href={
+                  profileId
+                    ? `/messagerie?destinataire=${profileId}&offre=${encodeURIComponent(pro.slug)}`
+                    : "/messagerie"
+                }
+                className="btn btn-ghost"
+              >
+                {profileId ? "Contacter par messagerie" : "Ouvrir la messagerie"}
               </Link>
             </div>
-            <p className="mt-3 text-[0.625rem] text-encre/40">
-              La messagerie privée et l&apos;envoi de pièces jointes seront activés avec
-              l&apos;authentification.
-            </p>
+            {!profileId && (
+              <p className="mt-3 text-[0.625rem] text-encre/40">
+                Ce profil de démonstration n’est pas encore relié à un compte membre. Vous pouvez
+                néanmoins contacter les profils disponibles depuis la messagerie.
+              </p>
+            )}
           </div>
         </div>
       </div>

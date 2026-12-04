@@ -1,6 +1,6 @@
 -- =====================================================================
--- KasaConnect — 0012 : messagerie directe, notifications et Culture
--- À exécuter après 0011 dans Supabase → SQL Editor → Run.
+-- KasaConnect — 0014 : messagerie directe, notifications et Culture
+-- À exécuter après 0013 dans Supabase → SQL Editor → Run.
 -- Idempotent : peut être relancé sans erreur ni perte de données.
 --
 -- Cette migration NE remplace PAS la messagerie existante des demandes et
@@ -162,7 +162,7 @@ alter table public.message_reports enable row level security;
 
 drop policy if exists "Les participants lisent leur conversation" on public.conversations;
 create policy "Les participants lisent leur conversation" on public.conversations
-  for select to authenticated using (public.est_participant(id) or public.is_admin());
+  for select to authenticated using (public.est_participant(id));
 
 drop policy if exists "Les participants lisent les membres" on public.conversation_participants;
 create policy "Les participants lisent les membres" on public.conversation_participants
@@ -172,9 +172,10 @@ drop policy if exists "Chacun lit ses messages" on public.messages;
 create policy "Chacun lit ses messages" on public.messages
   for select to authenticated using (
     (conversation_id is not null and public.est_participant(conversation_id))
-    or expediteur_id = auth.uid()
-    or destinataire_id = auth.uid()
-    or public.is_admin()
+    or (
+      conversation_id is null
+      and (expediteur_id = auth.uid() or destinataire_id = auth.uid())
+    )
   );
 
 drop policy if exists "Les participants lisent les pieces jointes" on public.message_attachments;
@@ -185,9 +186,10 @@ create policy "Les participants lisent les pieces jointes" on public.message_att
       where m.id = message_id
         and (
           (m.conversation_id is not null and public.est_participant(m.conversation_id))
-          or m.expediteur_id = auth.uid()
-          or m.destinataire_id = auth.uid()
-          or public.is_admin()
+          or (
+            m.conversation_id is null
+            and (m.expediteur_id = auth.uid() or m.destinataire_id = auth.uid())
+          )
         )
     )
   );
@@ -197,8 +199,6 @@ create policy "Chacun voit ses blocages" on public.user_blocks
   for select to authenticated using (blocker_id = auth.uid());
 
 drop policy if exists "Chacun signale un message" on public.message_reports;
-create policy "Chacun signale un message" on public.message_reports
-  for insert to authenticated with check (reporter_id = auth.uid());
 drop policy if exists "Chacun lit ses signalements" on public.message_reports;
 create policy "Chacun lit ses signalements" on public.message_reports
   for select to authenticated using (reporter_id = auth.uid() or public.is_admin());
@@ -207,7 +207,7 @@ create policy "Chacun lit ses signalements" on public.message_reports
 grant select on public.conversations, public.conversation_participants,
   public.message_attachments, public.user_blocks, public.message_reports,
   public.messages to authenticated;
-grant insert on public.message_reports to authenticated;
+revoke insert on public.message_reports from authenticated;
 grant all on public.conversations, public.conversation_participants,
   public.message_attachments, public.user_blocks, public.message_reports
   to service_role;
@@ -243,6 +243,11 @@ as $$
     and p.id <> auth.uid()
     and p.est_actif
     and (p.role <> 'voyageur' or p.contact_autorise)
+    and not exists (
+      select 1 from public.user_blocks b
+      where (b.blocker_id = auth.uid() and b.blocked_id = p.id)
+         or (b.blocker_id = p.id and b.blocked_id = auth.uid())
+    )
     and (
       btrim(coalesce(p_recherche, '')) = ''
       or coalesce(p.prenom, '') ilike '%' || btrim(p_recherche) || '%'
@@ -272,7 +277,17 @@ as $$
     p.role::text, p.metier, p.avatar_url,
     pr.ville, pr.description,
     exists (select 1 from public.prestataires p2 where p2.profile_id = p.id and p2.statut = 'actif'),
-    p.derniere_connexion
+    case
+      when exists (
+        select 1
+        from public.conversation_participants moi
+        join public.conversation_participants autre
+          on autre.conversation_id = moi.conversation_id
+        where moi.user_id = auth.uid()
+          and autre.user_id = p.id
+      ) then p.derniere_connexion
+      else null
+    end
   from public.profiles p
   left join lateral (
     select p3.ville, p3.description from public.prestataires p3
@@ -300,12 +315,19 @@ declare
   v_moi uuid := auth.uid();
   v_id uuid;
   v_actif boolean;
+  v_role text;
+  v_contact_autorise boolean;
 begin
   if v_moi is null then raise exception 'Connexion requise'; end if;
   if p_autre is null or p_autre = v_moi then raise exception 'Destinataire invalide'; end if;
 
-  select est_actif into v_actif from public.profiles where id = p_autre;
+  select est_actif, role::text, contact_autorise
+    into v_actif, v_role, v_contact_autorise
+  from public.profiles where id = p_autre;
   if v_actif is not true then raise exception 'Ce compte n''est pas disponible'; end if;
+  if v_role = 'voyageur' and v_contact_autorise is not true then
+    raise exception 'Ce membre n''autorise pas les nouvelles prises de contact';
+  end if;
 
   if exists (
     select 1 from public.user_blocks
@@ -719,8 +741,10 @@ begin
   where id = p_message
     and (
       (conversation_id is not null and public.est_participant(conversation_id))
-      or expediteur_id = auth.uid()
-      or destinataire_id = auth.uid()
+      or (
+        conversation_id is null
+        and (expediteur_id = auth.uid() or destinataire_id = auth.uid())
+      )
     );
 
   if v_cible is null then raise exception 'Message introuvable'; end if;
@@ -790,6 +814,22 @@ as $$
 $$;
 revoke all on function public.signaler_presence() from public, anon;
 grant execute on function public.signaler_presence() to authenticated, service_role;
+
+create or replace function public.regler_contact_autorise(p_autorise boolean)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is null then raise exception 'Connexion requise'; end if;
+  update public.profiles
+  set contact_autorise = p_autorise
+  where id = auth.uid();
+end;
+$$;
+revoke all on function public.regler_contact_autorise(boolean) from public, anon;
+grant execute on function public.regler_contact_autorise(boolean) to authenticated, service_role;
 
 -- =====================================================================
 -- 2. NOTIFICATIONS : CATÉGORIES ET PRÉFÉRENCES
@@ -1093,9 +1133,60 @@ begin
 end;
 $$;
 
+create or replace function public.notifier_decision_candidature()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_titre text;
+begin
+  if new.statut is not distinct from old.statut
+     or new.statut not in ('acceptee', 'refusee', 'complement') then
+    return new;
+  end if;
+
+  v_titre := case new.statut
+    when 'acceptee' then 'Votre candidature professionnelle a été acceptée'
+    when 'refusee' then 'Votre candidature professionnelle a été refusée'
+    else 'Un complément est demandé pour votre candidature'
+  end;
+
+  insert into public.notifications (user_id, type, titre, contenu, lien, categorie, target_url)
+  values (
+    new.user_id, 'candidature', v_titre, new.metier || ' · ' || new.ville,
+    '/espace/professionnel', 'administration', '/espace/professionnel'
+  );
+  return new;
+end;
+$$;
+
+drop trigger if exists professional_applications_notifier_decision on public.professional_applications;
+create trigger professional_applications_notifier_decision
+after update of statut on public.professional_applications
+for each row execute procedure public.notifier_decision_candidature();
+
 -- =====================================================================
 -- 3. CULTURE
 -- =====================================================================
+
+create or replace function public.culture_moderateur_actif()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid()
+      and est_actif
+      and role in ('moderateur', 'administrateur')
+  );
+$$;
+revoke all on function public.culture_moderateur_actif() from public, anon;
+grant execute on function public.culture_moderateur_actif() to authenticated, service_role;
 
 create table if not exists public.cultural_categories (
   id uuid primary key default gen_random_uuid(),
@@ -1209,6 +1300,74 @@ create trigger cultural_events_slug
 before insert or update on public.cultural_events
 for each row execute procedure public.culture_slugifier();
 
+create or replace function public.notifier_statut_contenu_culture()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.status is not distinct from old.status
+     or new.status not in ('publie', 'archive')
+     or new.author_id is null
+     or not public.notification_active(new.author_id, 'culture') then
+    return new;
+  end if;
+
+  insert into public.notifications (user_id, type, titre, contenu, lien, categorie, target_url, data)
+  values (
+    new.author_id,
+    'culture',
+    case when new.status = 'publie' then 'Votre contenu culturel est publié' else 'Votre contenu culturel a été archivé' end,
+    new.title,
+    case when new.status = 'publie' then '/culture/' || new.slug else '/culture/contribuer' end,
+    'culture',
+    case when new.status = 'publie' then '/culture/' || new.slug else '/culture/contribuer' end,
+    jsonb_build_object('content_id', new.id, 'status', new.status)
+  );
+  return new;
+end;
+$$;
+
+drop trigger if exists cultural_contents_notifier_statut on public.cultural_contents;
+create trigger cultural_contents_notifier_statut
+after update of status on public.cultural_contents
+for each row execute procedure public.notifier_statut_contenu_culture();
+
+create or replace function public.notifier_statut_evenement_culture()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.status is not distinct from old.status
+     or new.status not in ('publie', 'archive')
+     or new.organizer_id is null
+     or not public.notification_active(new.organizer_id, 'culture') then
+    return new;
+  end if;
+
+  insert into public.notifications (user_id, type, titre, contenu, lien, categorie, target_url, data)
+  values (
+    new.organizer_id,
+    'culture',
+    case when new.status = 'publie' then 'Votre événement culturel est publié' else 'Votre événement culturel a été archivé' end,
+    new.title,
+    case when new.status = 'publie' then '/culture/evenements/' || new.slug else '/culture/contribuer' end,
+    'culture',
+    case when new.status = 'publie' then '/culture/evenements/' || new.slug else '/culture/contribuer' end,
+    jsonb_build_object('event_id', new.id, 'status', new.status)
+  );
+  return new;
+end;
+$$;
+
+drop trigger if exists cultural_events_notifier_statut on public.cultural_events;
+create trigger cultural_events_notifier_statut
+after update of status on public.cultural_events
+for each row execute procedure public.notifier_statut_evenement_culture();
+
 alter table public.cultural_categories enable row level security;
 alter table public.cultural_contents enable row level security;
 alter table public.cultural_media enable row level security;
@@ -1220,14 +1379,14 @@ create policy "Les categories culturelles sont publiques" on public.cultural_cat
   for select using (true);
 drop policy if exists "L'administration gere les categories" on public.cultural_categories;
 create policy "L'administration gere les categories" on public.cultural_categories
-  for all to authenticated using (public.is_moderator()) with check (public.is_moderator());
+  for all to authenticated using (public.culture_moderateur_actif()) with check (public.culture_moderateur_actif());
 
 drop policy if exists "Les contenus publies sont publics" on public.cultural_contents;
 create policy "Les contenus publies sont publics" on public.cultural_contents
   for select using (
     status = 'publie'
     or author_id = auth.uid()
-    or public.is_moderator()
+    or public.culture_moderateur_actif()
   );
 drop policy if exists "Un auteur propose un contenu" on public.cultural_contents;
 create policy "Un auteur propose un contenu" on public.cultural_contents
@@ -1240,7 +1399,7 @@ create policy "Un auteur modifie son brouillon" on public.cultural_contents
   with check (author_id = auth.uid() and status in ('brouillon', 'en_attente'));
 drop policy if exists "L'administration gere les contenus" on public.cultural_contents;
 create policy "L'administration gere les contenus" on public.cultural_contents
-  for all to authenticated using (public.is_moderator()) with check (public.is_moderator());
+  for all to authenticated using (public.culture_moderateur_actif()) with check (public.culture_moderateur_actif());
 
 drop policy if exists "Les medias suivent leur contenu" on public.cultural_media;
 create policy "Les medias suivent leur contenu" on public.cultural_media
@@ -1248,23 +1407,23 @@ create policy "Les medias suivent leur contenu" on public.cultural_media
     exists (
       select 1 from public.cultural_contents c
       where c.id = content_id
-        and (c.status = 'publie' or c.author_id = auth.uid() or public.is_moderator())
+        and (c.status = 'publie' or c.author_id = auth.uid() or public.culture_moderateur_actif())
     )
   );
 drop policy if exists "L'administration gere les medias" on public.cultural_media;
 create policy "L'administration gere les medias" on public.cultural_media
-  for all to authenticated using (public.is_moderator()) with check (public.is_moderator());
+  for all to authenticated using (public.culture_moderateur_actif()) with check (public.culture_moderateur_actif());
 
 drop policy if exists "Les evenements publies sont publics" on public.cultural_events;
 create policy "Les evenements publies sont publics" on public.cultural_events
   for select using (
     status = 'publie'
     or organizer_id = auth.uid()
-    or public.is_moderator()
+    or public.culture_moderateur_actif()
   );
 drop policy if exists "L'administration gere les evenements" on public.cultural_events;
 create policy "L'administration gere les evenements" on public.cultural_events
-  for all to authenticated using (public.is_moderator()) with check (public.is_moderator());
+  for all to authenticated using (public.culture_moderateur_actif()) with check (public.culture_moderateur_actif());
 
 -- Un acteur culturel connecté peut proposer un événement : il reste en attente
 -- jusqu'à la validation de la modération.
@@ -1279,12 +1438,12 @@ create policy "Les sources des contenus publies sont publiques" on public.cultur
     exists (
       select 1 from public.cultural_contents c
       where c.id = content_id
-        and (c.status = 'publie' or c.author_id = auth.uid() or public.is_moderator())
+        and (c.status = 'publie' or c.author_id = auth.uid() or public.culture_moderateur_actif())
     )
   );
 drop policy if exists "L'administration gere les sources" on public.cultural_sources;
 create policy "L'administration gere les sources" on public.cultural_sources
-  for all to authenticated using (public.is_moderator()) with check (public.is_moderator());
+  for all to authenticated using (public.culture_moderateur_actif()) with check (public.culture_moderateur_actif());
 
 -- Un contributeur peut joindre les sources de sa propre fiche tant qu'elle
 -- n'est pas publiée ; il ne peut pas modifier les sources après validation.
@@ -1385,12 +1544,12 @@ create policy "Les medias culture sont lisibles" on storage.objects
 drop policy if exists "L'administration depose les medias culture" on storage.objects;
 create policy "L'administration depose les medias culture" on storage.objects
   for insert to authenticated
-  with check (bucket_id = 'culture' and public.is_moderator());
+  with check (bucket_id = 'culture' and public.culture_moderateur_actif());
 
 drop policy if exists "L'administration supprime les medias culture" on storage.objects;
 create policy "L'administration supprime les medias culture" on storage.objects
   for delete to authenticated
-  using (bucket_id = 'culture' and public.is_moderator());
+  using (bucket_id = 'culture' and public.culture_moderateur_actif());
 
 -- =====================================================================
 -- 5. TEMPS RÉEL

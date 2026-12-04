@@ -102,7 +102,7 @@ export function AdminCulture() {
 
     if (categoriesResult.error || contenusResult.error || evenementsResult.error) {
       setErreur(
-        "Les tables Culture sont indisponibles. Exécutez la migration 0012 dans Supabase avant d’utiliser cet espace.",
+        "Les tables Culture sont indisponibles. Exécutez la migration 0014 dans Supabase avant d’utiliser cet espace.",
       );
     } else {
       setErreur("");
@@ -153,8 +153,9 @@ export function AdminCulture() {
       .split("\n")
       .map((ligne) => ligne.trim())
       .filter(Boolean);
+    let erreurAssociations = "";
     if (sources.length > 0) {
-      await supabase.from("cultural_sources").insert(
+      const { error: erreurSources } = await supabase.from("cultural_sources").insert(
         sources.map((ligne) => {
           const [source_title, source_url, author_or_organization] = ligne.split("|").map((partie) => partie.trim());
           return {
@@ -165,6 +166,7 @@ export function AdminCulture() {
           };
         }),
       );
+      if (erreurSources) erreurAssociations += ` Sources : ${erreurSources.message}`;
     }
 
     const medias = String(donnees.get("medias") ?? "")
@@ -172,7 +174,7 @@ export function AdminCulture() {
       .map((ligne) => ligne.trim())
       .filter(Boolean);
     if (medias.length > 0) {
-      await supabase.from("cultural_media").insert(
+      const { error: erreurMedias } = await supabase.from("cultural_media").insert(
         medias.map((ligne) => {
           const [type, url] = ligne.split("|").map((partie) => partie.trim());
           const mediaType = ["image", "video", "audio", "document"].includes(type) ? type : "image";
@@ -180,11 +182,14 @@ export function AdminCulture() {
           return { content_id: data.id, media_type: mediaType, media_url: mediaUrl };
         }),
       );
+      if (erreurMedias) erreurAssociations += ` Médias : ${erreurMedias.message}`;
     }
 
     form.reset();
-    setErreur("");
-    setMessage("Contenu enregistré.");
+    setErreur(erreurAssociations
+      ? `Le contenu est enregistré, mais des sources ou médias n’ont pas pu être joints. Vérifiez les associations avant publication.${erreurAssociations}`
+      : "");
+    setMessage(erreurAssociations ? "" : "Contenu enregistré.");
     await charger();
   }
 
