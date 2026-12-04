@@ -20,6 +20,8 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
   const [envoye, setEnvoye] = useState(false);
   const [afficherMdp, setAfficherMdp] = useState(false);
   const [chargement, setChargement] = useState(false);
+  const [renvoiEnCours, setRenvoiEnCours] = useState(false);
+  const [emailEnAttente, setEmailEnAttente] = useState("");
   const [erreur, setErreur] = useState("");
   const [message, setMessage] = useState("");
 
@@ -66,8 +68,9 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
     setChargement(false);
     if (resultat.error) { setErreur("Impossible de terminer l’opération. Vérifiez vos informations et réessayez."); return; }
     if (mode === "inscription" && !resultat.data.session) {
-      // Envoi de l'e-mail de bienvenue (fire-and-forget)
+      // Notification de bienvenue facultative ; la confirmation du compte est envoyée par Supabase.
       const prenom = String(donnees.get("prenom") ?? "").trim();
+      setEmailEnAttente(email);
       fetch("/api/emails", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -80,7 +83,31 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
     router.push(destination); router.refresh();
   }
 
-  if (envoye) return <div className="rounded-2xl bg-sauge p-5"><p className="font-display text-lg text-vert">Vérification nécessaire</p><p className="mt-2 text-[0.8125rem] leading-relaxed text-vert-600">{message}</p><button type="button" onClick={() => setEnvoye(false)} className="mt-4 text-[0.75rem] font-semibold text-vert underline underline-offset-2">Revenir au formulaire</button></div>;
+  async function renvoyerConfirmation() {
+    const email = emailEnAttente.trim();
+    if (!email) {
+      setErreur("Saisissez votre adresse e-mail pour recevoir un nouveau lien.");
+      return;
+    }
+    setErreur("");
+    setRenvoiEnCours(true);
+    const destination = destinationInterne(new URLSearchParams(window.location.search).get("redirect"));
+    const { error } = await createClient().auth.resend({
+      type: "signup",
+      email,
+      options: {
+        emailRedirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(destination)}`,
+      },
+    });
+    setRenvoiEnCours(false);
+    if (error) {
+      setErreur("Le renvoi n’a pas abouti. Vérifiez l’adresse, les spams et la configuration e-mail de Supabase.");
+      return;
+    }
+    setMessage("Un nouveau lien de confirmation vient d’être demandé. Vérifiez votre boîte de réception et vos spams.");
+  }
+
+  if (envoye) return <div className="rounded-2xl bg-sauge p-5"><p className="font-display text-lg text-vert">Vérification nécessaire</p><p className="mt-2 text-[0.8125rem] leading-relaxed text-vert-600">{message}</p><p className="mt-3 text-[0.75rem] leading-relaxed text-vert-600">Le lien est envoyé par Supabase. Pensez à regarder les courriers indésirables.</p><button type="button" onClick={renvoyerConfirmation} disabled={renvoiEnCours} className="mt-4 rounded-lg bg-vert px-3 py-2 text-[0.75rem] font-semibold text-white disabled:opacity-60">{renvoiEnCours ? "Renvoi…" : "Renvoyer le lien de confirmation"}</button><button type="button" onClick={() => setEnvoye(false)} className="ml-3 mt-4 text-[0.75rem] font-semibold text-vert underline underline-offset-2">Revenir au formulaire</button></div>;
 
   return <form onSubmit={soumettre} className="space-y-3.5">
     {mode === "inscription" && <div className="grid grid-cols-2 gap-2"><div><label htmlFor="prenom" className="label">Prénom</label><input id="prenom" name="prenom" required className="field" placeholder="Awa" autoComplete="given-name" /></div><div><label htmlFor="nom" className="label">Nom</label><input id="nom" name="nom" required className="field" placeholder="Diatta" autoComplete="family-name" /></div></div>}

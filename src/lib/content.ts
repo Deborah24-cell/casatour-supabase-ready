@@ -461,7 +461,7 @@ export const plats: Plat[] = [
     nom: "Soupou Kandja",
     sousTitre: "Sauce gombo à l'huile de palme",
     categorie: "Plat",
-    zone: "moyenne",
+    zone: "basse",
     description:
       "Une sauce onctueuse où le gombo est longuement mijoté avec du poisson fumé et de l'huile de palme rouge. On la sert avec le riz, souvent accompagnée de légumes du jardin.",
     ingredients: ["Gombo", "Poisson fumé", "Huile de palme", "Riz"],
@@ -527,7 +527,7 @@ export const plats: Plat[] = [
     nom: "Jus de ditakh",
     sousTitre: "La pulpe du détarium",
     categorie: "Boisson",
-    zone: "moyenne",
+    zone: "basse",
     description:
       "Un fruit d'arbre local, le détarium, donne un jus épais, brun et légèrement acidulé, très apprécié en saison sèche. Il se prépare à la main, en pressant la pulpe.",
     ingredients: ["Fruit de détarium", "Sucre", "Eau"],
@@ -538,7 +538,7 @@ export const plats: Plat[] = [
     nom: "Vin de palme",
     sousTitre: "Le bunuk, récolté à l'aube",
     categorie: "Boisson",
-    zone: "moyenne",
+    zone: "basse",
     description:
       "La sève du palmier à huile est récoltée tôt le matin puis bue fraîche, dans la journée. Une boisson de village, servie lors des travaux collectifs et des fêtes.",
     ingredients: ["Sève de palmier"],

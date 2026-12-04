@@ -98,7 +98,7 @@ export const destinations: Destination[] = [
   {
     slug: "oussouye",
     prestataireSlug: "malick-sane",
-    zone: "moyenne",
+    zone: "basse",
     nom: "Oussouye",
     sousTitre: "Le royaume diola et ses forêts sacrées",
     categorie: "Culture & villages",
@@ -127,7 +127,7 @@ export const destinations: Destination[] = [
   {
     slug: "mlomp",
     prestataireSlug: "fatou-coly",
-    zone: "moyenne",
+    zone: "basse",
     nom: "Mlomp",
     sousTitre: "Les cases à impluvium, architecture du XVIIIe siècle",
     categorie: "Patrimoine",
@@ -243,7 +243,7 @@ export const destinations: Destination[] = [
   {
     slug: "enampor",
     prestataireSlug: "malick-sane",
-    zone: "moyenne",
+    zone: "basse",
     nom: "Enampor",
     sousTitre: "Un village fortifié en bord de mangrove",
     categorie: "Patrimoine",

@@ -14,7 +14,9 @@ export async function POST(request: Request) {
     switch (type) {
       case "bienvenue": {
         const data = await envoyerEmailBienvenue(params.email, params.prenom);
-        return NextResponse.json({ success: true, data });
+        return data
+          ? NextResponse.json({ success: true, data })
+          : NextResponse.json({ success: false, error: "E-mail de bienvenue non envoyé" }, { status: 503 });
       }
       case "confirmation_reservation": {
         const data = await envoyerEmailConfirmationReservation(params);

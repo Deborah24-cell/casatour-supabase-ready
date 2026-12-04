@@ -49,21 +49,21 @@ const territoires = [
     nom: "Basse-Casamance",
     theme: "Océan & mangroves",
     image: "/images/plage.jpg",
-    resume: "Cap Skirring, Carabane, Elinkine : le littoral, les bolongs et les pirogues.",
+    resume: "Ziguinchor, Bignona, Oussouye, Cap Skirring, Carabane, Elinkine, Mlomp et Kafountine : le littoral, les bolongs et les pirogues.",
   },
   {
     zone: "moyenne" as const,
     nom: "Moyenne-Casamance",
     theme: "Culture & forêts",
     image: "/images/impluvium.jpg",
-    resume: "Oussouye, Mlomp, Sédhiou : cases à impluvium, rizières et forêts sacrées.",
+    resume: "Sédhiou, Bounkiling, Goudomp, Marsassoum et Tanaf : fleuves, rizières, mangroves et culture mandingue.",
   },
   {
     zone: "haute" as const,
     nom: "Haute-Casamance",
     theme: "Savane & traditions",
     image: "/images/kolda.jpg",
-    resume: "Kolda et le Fouladou : savane, élevage et marches du fleuve.",
+    resume: "Kolda, Vélingara, Médina Yoro Foulah, Diaobé et Médina Gounass : savane, élevage et traditions du Fouladou.",
   },
 ];
 

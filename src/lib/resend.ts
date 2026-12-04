@@ -49,7 +49,7 @@ export async function envoyerEmailBienvenue(email: string, prenom: string) {
           <p>Merci de vous être inscrit(e). Votre compte est maintenant actif.</p>
           <p>Explorez les destinations de la Casamance, réservez vos séjours et découvrez les artisans locaux.</p>
           <p style="margin-top: 24px;">
-            <a href="${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}" style="background: #a66a43; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none;">Découvrir KasaConnect</a>
+            <a href="${process.env.NEXT_PUBLIC_SITE_URL || "https://kasaconnect-havensyn.netlify.app"}" style="background: #a66a43; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none;">Découvrir KasaConnect</a>
           </p>
           <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe KasaConnect</p>
         </div>
