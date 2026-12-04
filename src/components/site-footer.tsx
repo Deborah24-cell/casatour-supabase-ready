@@ -78,6 +78,24 @@ export function SiteFooter() {
             </p>
             <NewsletterForm />
           </div>
+
+          <div className="mt-8 flex items-center gap-4 rounded-2xl border border-sable/15 bg-white/5 p-4 sm:max-w-sm">
+            <Image
+              src="/images/kasaconnect-app-qr.png"
+              alt={t("QR code pour ouvrir KasaConnect sur mobile")}
+              width={112}
+              height={112}
+              className="h-24 w-24 shrink-0 rounded-lg bg-ivoire p-1"
+            />
+            <div>
+              <p className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-ocre-400">
+                {t("Version mobile")}
+              </p>
+              <p className="mt-2 text-sm leading-6 text-sable/80">
+                {t("Scannez le QR code pour découvrir KasaConnect depuis votre téléphone.")}
+              </p>
+            </div>
+          </div>
         </div>
 
         {colonnes.map((colonne) => (
