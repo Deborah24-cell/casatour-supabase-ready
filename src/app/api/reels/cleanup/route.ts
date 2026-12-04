@@ -1,45 +1,87 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { createClient as createServerClient } from "@/lib/supabase/server";
+import { getSupabaseConfig } from "@/lib/supabase/config";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function POST(request: Request) {
-  const secret = process.env.CRON_SECRET?.trim() || process.env.REELS_CLEANUP_SECRET?.trim();
-  if (secret) {
-    const fourni = request.headers.get("x-cron-secret")?.trim();
-    if (fourni !== secret) return NextResponse.json({ erreur: "non autorise" }, { status: 401 });
-  }
+type ReelRow = { id: string; media_url: string };
 
-  if (!isSupabaseConfigured()) {
-    return NextResponse.json({ erreur: "supabase non configure" }, { status: 503 });
+function cheminStorage(url: string) {
+  try {
+    const u = new URL(url);
+    const marqueur = "/reels/";
+    const idx = u.pathname.indexOf(marqueur);
+    if (idx === -1) return null;
+    return u.pathname.slice(idx + marqueur.length);
+  } catch {
+    return null;
   }
+}
 
-  const supabase = await createClient();
+async function nettoyer(supabase: SupabaseClient) {
   const maintenant = new Date().toISOString();
   const { data: expires, error } = await supabase
     .from("community_reels")
     .select("id, media_url")
     .lt("expires_at", maintenant);
-  if (error) return NextResponse.json({ erreur: error.message }, { status: 500 });
+  if (error) return { erreur: error.message, supprimes: 0 };
 
-  const ids = (expires ?? []).map((r) => r.id);
-  if (ids.length === 0) return NextResponse.json({ supprimes: 0 });
+  const lignes = (expires ?? []) as ReelRow[];
+  const ids = lignes.map((r) => r.id);
+  if (ids.length === 0) return { supprimes: 0 };
 
-  const chemins: string[] = [];
-  for (const row of expires ?? []) {
-    try {
-      const u = new URL(row.media_url);
-      const marqueur = "/reels/";
-      const idx = u.pathname.indexOf(marqueur);
-      if (idx !== -1) chemins.push(u.pathname.slice(idx + marqueur.length));
-    } catch { /* ignore */ }
+  const chemins = lignes
+    .map((r) => cheminStorage(r.media_url))
+    .filter((c): c is string => Boolean(c));
+
+  if (chemins.length > 0) {
+    await supabase.storage.from("reels").remove(chemins);
   }
-  if (chemins.length > 0) await supabase.storage.from("reels").remove(chemins);
 
   const { error: errDelete } = await supabase.from("community_reels").delete().in("id", ids);
-  if (errDelete) return NextResponse.json({ erreur: errDelete.message }, { status: 500 });
+  if (errDelete) return { erreur: errDelete.message, supprimes: 0 };
 
-  return NextResponse.json({ supprimes: ids.length });
+  return { supprimes: ids.length };
+}
+
+export async function POST(request: Request) {
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json({ erreur: "supabase non configure" }, { status: 503 });
+  }
+
+  const { url } = getSupabaseConfig();
+  const cronSecret = process.env.CRON_SECRET?.trim() || process.env.REELS_CLEANUP_SECRET?.trim();
+  const fourni = request.headers.get("x-cron-secret")?.trim();
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+
+  const modeCron = Boolean(cronSecret && fourni === cronSecret && serviceRoleKey);
+
+  if (modeCron && serviceRoleKey) {
+    const supabase = createClient(url, serviceRoleKey, { auth: { persistSession: false } });
+    const resultat = await nettoyer(supabase);
+    if (resultat.erreur) return NextResponse.json({ erreur: resultat.erreur }, { status: 500 });
+    return NextResponse.json({ supprimes: resultat.supprimes, mode: "cron" });
+  }
+
+  // Mode manuel : session administrateur requise.
+  const client = await createServerClient();
+  const { data: { user } } = await client.auth.getUser();
+  if (!user) return NextResponse.json({ erreur: "non autorise" }, { status: 401 });
+
+  const { data: profil } = await client
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (profil?.role !== "administrateur") {
+    return NextResponse.json({ erreur: "acces refuse" }, { status: 403 });
+  }
+
+  const resultat = await nettoyer(client);
+  if (resultat.erreur) return NextResponse.json({ erreur: resultat.erreur }, { status: 500 });
+  return NextResponse.json({ supprimes: resultat.supprimes, mode: "admin" });
 }
