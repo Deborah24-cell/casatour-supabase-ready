@@ -24,7 +24,8 @@ Exécutez ensuite les scripts SQL dans cet ordre, depuis **Supabase > SQL Editor
 8. `supabase/migrations/0008_comptes_et_permissions.sql` — comptes, permissions et décisions professionnelles ;
 9. `supabase/migrations/0009_publications_et_reels.sql` — publications et reels de la communauté ;
 10. `supabase/migrations/0010_justificatifs_candidatures.sql` — justificatifs privés des candidatures ;
-11. `supabase/migrations/0011_categories_et_pieces_professionnels.sql` — catégories professionnelles, statut des pièces et suivi administratif.
+11. `supabase/migrations/0011_categories_et_pieces_professionnels.sql` — catégories professionnelles, statut des pièces et suivi administratif ;
+12. `supabase/migrations/0012_durcissement_fiche_prestataire.sql` — restriction de la création de fiche prestataire aux candidatures acceptées.
 
 Chaque script est idempotent et peut être relancé. Pour un nouveau projet, il faut donc exécuter tous ces fichiers, pas seulement `schema.sql`.
 
