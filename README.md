@@ -10,7 +10,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Renseignez `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` dans `.env.local` avec les valeurs de **Project Settings > API** dans Supabase. Ces deux variables sont publiques par conception (clé publishable), mais aucun fichier d’environnement ne doit être versionné.
+Renseignez `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` dans `.env.local` avec les valeurs de **Project Settings > API** dans Supabase. Ces deux variables sont publiques par conception (clé publishable), mais aucun fichier d'environnement ne doit être versionné.
 
 Exécutez ensuite les scripts SQL dans cet ordre, depuis **Supabase > SQL Editor** :
 
@@ -19,19 +19,23 @@ Exécutez ensuite les scripts SQL dans cet ordre, depuis **Supabase > SQL Editor
 3. `supabase/migrations/0003_commandes_et_messages.sql` — commandes artisanales et messagerie ;
 4. `supabase/migrations/0004_newsletter.sql` — inscriptions à la newsletter ;
 5. `supabase/migrations/0005_durcissement_fonctions_trigger.sql` — renforcement des fonctions et triggers ;
-6. `supabase/migrations/0006_contact_messages.sql` — messages envoyés depuis le centre d’aide et la page contact ;
-7. `supabase/migrations/0007_pilotage_avis.sql` — commissions, journal d’activité et avis liés aux commandes/réservations.
+6. `supabase/migrations/0006_contact_messages.sql` — messages envoyés depuis le centre d'aide et la page contact ;
+7. `supabase/migrations/0007_pilotage_avis.sql` — commissions, journal d'activité et avis liés aux commandes/réservations.
+8. `supabase/migrations/0008_comptes_et_permissions.sql` — comptes, permissions et décisions professionnelles ;
+9. `supabase/migrations/0009_publications_et_reels.sql` — publications et reels de la communauté ;
+10. `supabase/migrations/0010_justificatifs_candidatures.sql` — justificatifs privés des candidatures ;
+11. `supabase/migrations/0011_categories_et_pieces_professionnels.sql` — catégories professionnelles, statut des pièces et suivi administratif.
 
-Chaque script est idempotent et peut être relancé. Pour un nouveau projet, il faut donc exécuter les sept fichiers, pas seulement `schema.sql`.
+Chaque script est idempotent et peut être relancé. Pour un nouveau projet, il faut donc exécuter tous ces fichiers, pas seulement `schema.sql`.
 
 ## Authentification
 
-L’authentification par e-mail utilise Supabase Auth. Le fournisseur Phone est désactivé sur le projet : le formulaire ne propose donc que l’adresse e-mail. Dans Supabase :
+L'authentification par e-mail utilise Supabase Auth. Le fournisseur Phone est désactivé sur le projet : le formulaire ne propose donc que l'adresse e-mail. Dans Supabase :
 
 - activez le fournisseur Email (Phone/SMS pourra être ajouté plus tard avec un fournisseur SMS) ;
-- ajoutez l’URL de redirection `http://localhost:3000/auth/callback` (et l’URL de production `/auth/callback`) dans **Authentication > URL Configuration**.
+- ajoutez l'URL de redirection `http://localhost:3000/auth/callback` (et l'URL de production `/auth/callback`) dans **Authentication > URL Configuration**.
 
-Après création du premier compte, promouvez explicitement l’utilisateur dans le SQL Editor :
+Après création du premier compte, promouvez explicitement l'utilisateur dans le SQL Editor :
 
 ```sql
 update public.profiles set role = 'administrateur' where id = '<UUID_UTILISATEUR>';
@@ -45,26 +49,26 @@ update public.profiles set role = 'moderateur' where id = '<UUID_UTILISATEUR>';
 
 Le rôle ne peut pas être modifié depuis le navigateur par un compte non administrateur : un trigger et les privilèges de colonnes le bloquent.
 
-Le schéma accorde également les droits `SELECT` / `INSERT` / `UPDATE` aux rôles `authenticated` et `service_role` sur `profiles`, `reservation_requests` et `professional_applications`. Sans ces droits, PostgREST refuse la requête avant même d’évaluer les politiques RLS ; les politiques restent la seule barrière d’accès aux lignes.
+Le schéma accorde également les droits `SELECT` / `INSERT` / `UPDATE` aux rôles `authenticated` et `service_role` sur `profiles`, `reservation_requests` et `professional_applications`. Sans ces droits, PostgREST refuse la requête avant même d'évaluer les politiques RLS ; les politiques restent la seule barrière d'accès aux lignes.
 
-Après une connexion ou une confirmation d’e-mail, le chemin interne demandé est conservé. Un visiteur qui ouvre `/reservation?offre=cap-skirring` revient donc sur cette offre après authentification.
+Après une connexion ou une confirmation d'e-mail, le chemin interne demandé est conservé. Un visiteur qui ouvre `/reservation?offre=cap-skirring` revient donc sur cette offre après authentification.
 
 ## Espaces par rôle
 
 Le rôle est lu dans `public.profiles.role`. `/tableau-de-bord` redirige automatiquement chaque compte vers son espace :
 
 - **Voyageur** → `/espace/voyageur` : profil et demandes de réservation personnelles.
-- **Professionnel** → `/espace/professionnel` : candidature, statut du dossier et informations du compte. Une candidature acceptée par l’administration fait passer automatiquement un compte `voyageur` au rôle `professionnel`.
-- **Modérateur** → `/espace/moderateur` : consultation en lecture seule des candidatures professionnelles. La page appelle la fonction `public.candidatures_moderation()`, qui ne retourne que le métier, le nom, la ville, l’expérience, le statut et la date : l’e-mail et le téléphone ne sont jamais transmis. La modification des statuts reste réservée aux administrateurs.
+- **Professionnel** → `/espace/professionnel` : candidature, statut du dossier et informations du compte. Une candidature acceptée par l'administration fait passer automatiquement un compte `voyageur` au rôle `professionnel`.
+- **Modérateur** → `/espace/moderateur` : consultation en lecture seule des candidatures professionnelles. La page appelle la fonction `public.candidatures_moderation()`, qui ne retourne que le métier, le nom, la ville, l'expérience, le statut et la date : l'e-mail et le téléphone ne sont jamais transmis. La modification des statuts reste réservée aux administrateurs.
 - **Administrateur** → `/admin` : réservations, candidatures, modération, commissions et journal.
 
 Tous ces espaces sont protégés par le middleware (`/espace`, `/admin`, `/tableau-de-bord`, `/reservation`). Un visiteur non connecté est redirigé vers `/connexion?redirect=…` avec conservation du chemin et de la recherche.
 
-Les politiques RLS limitent chaque utilisateur à ses propres réservations, candidatures et profil ; les administrateurs voient les demandes. Les modérateurs n’ont **aucun accès direct** à la table `professional_applications` : ils lisent les dossiers par la fonction `security definer` `public.candidatures_moderation()`, qui vérifie `public.is_moderator()` et ne projette que les colonnes non sensibles. Une requête PostgREST directe sur `email` ou `telephone` ne retourne donc aucune ligne pour un modérateur.
+Les politiques RLS limitent chaque utilisateur à ses propres réservations, candidatures et profil ; les administrateurs voient les demandes. Les modérateurs n'ont **aucun accès direct** à la table `professional_applications` : ils lisent les dossiers par la fonction `security definer` `public.candidatures_moderation()`, qui vérifie `public.is_moderator()` et ne projette que les colonnes non sensibles. Une requête PostgREST directe sur `email` ou `telephone` ne retourne donc aucune ligne pour un modérateur.
 
 ## Assistant IA
 
-L’assistant (`/assistant`) appelle une API compatible OpenAI depuis le serveur : la clé reste côté serveur et n’est jamais exposée au navigateur.
+L'assistant (`/assistant`) appelle une API compatible OpenAI depuis le serveur : la clé reste côté serveur et n'est jamais exposée au navigateur.
 
 1. Créez une clé **Groq** sur [console.groq.com/keys](https://console.groq.com/keys) (palier gratuit).
 2. Renseignez `.env.local` :
@@ -77,16 +81,16 @@ OPENAI_MODEL=openai/gpt-oss-120b
 
 3. Redémarrez le serveur (`npm run dev`).
 
-Groq dispose d’un palier gratuit. Les modèles ouverts à votre compte varient : vérifiez la liste avec `GET {OPENAI_BASE_URL}/models`. D’autres fournisseurs compatibles OpenAI fonctionnent aussi :
+Groq dispose d'un palier gratuit. Les modèles ouverts à votre compte varient : vérifiez la liste avec `GET {OPENAI_BASE_URL}/models`. D'autres fournisseurs compatibles OpenAI fonctionnent aussi :
 
 - **Groq** : clé sur [console.groq.com/keys](https://console.groq.com/keys), base `https://api.groq.com/openai/v1`, modèle `openai/gpt-oss-120b` (ou un autre modèle listé par votre compte) ;
 - **Google Gemini** : clé sur [aistudio.google.com/apikey](https://aistudio.google.com/apikey), base `https://generativelanguage.googleapis.com/v1beta/openai/`, modèle `gemini-2.5-flash` ;
 - **OpenRouter** : base `https://openrouter.ai/api/v1`, avec les modèles suffixés `:free` ;
 - **Ollama** en local : base `http://127.0.0.1:11434/v1`, clé factice `ollama`, aucun coût mais installation et ressources locales.
 
-Les paliers gratuits ont des limites de débit et peuvent utiliser les données pour l’entraînement : ne leur envoyez pas de données sensibles. Pour l’API OpenAI officielle, remplacez `OPENAI_BASE_URL` par `https://api.openai.com/v1`.
+Les paliers gratuits ont des limites de débit et peuvent utiliser les données pour l'entraînement : ne leur envoyez pas de données sensibles. Pour l'API OpenAI officielle, remplacez `OPENAI_BASE_URL` par `https://api.openai.com/v1`.
 
-Sans clé, la page et le widget affichent « Configuration requise » et un bandeau explicatif ; toute question reçoit une réponse d’erreur (HTTP 503). Ajoutez la clé dans `.env.local`, puis redémarrez. Ne versionnez jamais `.env.local`.
+Sans clé, la page et le widget affichent « Configuration requise » et un bandeau explicatif ; toute question reçoit une réponse d'erreur (HTTP 503). Ajoutez la clé dans `.env.local`, puis redémarrez. Ne versionnez jamais `.env.local`.
 
 ## Mise à jour (pour les membres de l'équipe)
 
@@ -118,10 +122,10 @@ npm run start
 
 Les publications du fil sont persistées dans `public.community_posts` et leurs photos/vidéos dans le bucket Storage public `communaute` ; les deux sont créés par `supabase/schema.sql` (réexécutez le fichier, il est idempotent).
 
-- Avec `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`, un utilisateur connecté peut publier du texte, jusqu’à quatre photos et une vidéo : les fichiers sont envoyés dans `communaute/<user_id>/…`, la ligne est insérée dans la table, puis le fil recharge les publications au chargement de la page.
+- Avec `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`, un utilisateur connecté peut publier du texte, jusqu'à quatre photos et une vidéo : les fichiers sont envoyés dans `communaute/<user_id>/…`, la ligne est insérée dans la table, puis le fil recharge les publications au chargement de la page.
 - Sans ces variables, le fil reste en mode démonstration et les publications ne survivent pas au rechargement.
 - Les stories du fil ouvrent directement le média partagé (image, vidéo ou audio) en plein écran, avec progression et navigation, au lieu de renvoyer vers la publication.
 
 ## État du jalon
 
-L’authentification, les réservations, les candidatures professionnelles, la promotion automatique en professionnel, les notifications, les commandes artisanales, la messagerie, les messages de contact, les avis, les commissions et le journal admin sont connectés à Supabase lorsque les sept scripts SQL sont exécutés. Les paiements réels et les signalements de communauté restent à finaliser ; aucun paiement réel n’est traité.
+L'authentification, les réservations, les candidatures professionnelles, la promotion automatique en professionnel, les notifications, les commandes artisanales, la messagerie, les messages de contact, les avis, les commissions et le journal admin sont connectés à Supabase lorsque les scripts SQL sont exécutés. Les paiements réels et les signalements de communauté restent à finaliser ; aucun paiement réel n'est traité.
