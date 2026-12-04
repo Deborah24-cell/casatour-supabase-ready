@@ -21,11 +21,11 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "CasaTour — Découvrir, partager et valoriser la Casamance",
-    template: "%s · CasaTour",
+    default: "KasaConnect — Explorez la Casamance, connectez-vous, partagez",
+    template: "%s · KasaConnect",
   },
   description:
-    "CasaTour réunit les destinations, les guides, les hébergements et les artisans de Casamance. Découvrez, réservez et partagez vos expériences.",
+    "Explorez la Casamance, connectez-vous à sa communauté et rencontrez les guides, artisans, hôteliers, habitants et acteurs locaux qui la font vivre.",
   keywords: [
     "Casamance",
     "Sénégal",

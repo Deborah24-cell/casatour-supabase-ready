@@ -129,7 +129,7 @@ export function BookingForm({
         <p className="text-sm font-bold text-vert">Demande enregistrée</p>
                 <p className="mt-2 text-[0.8125rem] leading-relaxed text-vert-600">
             {sansPrestataire
-              ? "Votre demande est enregistrée : l’équipe CasaTour l’attribue au professionnel de cette offre. Aucun paiement n’a été effectué."
+              ? "Votre demande est enregistrée : l’équipe KasaConnect l’attribue au professionnel de cette offre. Aucun paiement n’a été effectué."
               : "Votre demande a bien été transmise. Aucun paiement n’a été effectué."}
           </p>
         <button

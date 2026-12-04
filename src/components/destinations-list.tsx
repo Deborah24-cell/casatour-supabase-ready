@@ -167,7 +167,7 @@ export function DestinationsList({
             </h2>
             <p className="mt-2 max-w-xl text-[0.8125rem] leading-relaxed text-encre/60">
               {t(
-                "Les fiches sont proposées par les professionnels, vérifiées par CasaTour et enrichies avec les habitants. Un statut professionnel donne accès au tableau de bord.",
+                "Les fiches sont proposées par les professionnels, vérifiées par KasaConnect et enrichies avec les habitants. Un statut professionnel donne accès au tableau de bord.",
               )}
             </p>
           </div>

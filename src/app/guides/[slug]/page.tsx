@@ -139,7 +139,7 @@ export default async function ProfilPro({
               {[
                 ["Métier", pro.metier],
                 ["Ville", pro.ville],
-                ["Statut", pro.verifie ? "Vérifié par CasaTour" : "En attente de validation"],
+                ["Statut", pro.verifie ? "Vérifié par KasaConnect" : "En attente de validation"],
                 ["Langues", pro.langues.join(", ")],
                 ["Tarif de référence", `${fcfa(pro.tarif)} / ${pro.unite}`],
                 ["Réservations", `${pro.avis} avis après séjour`],
@@ -260,7 +260,7 @@ export default async function ProfilPro({
             <p className="font-bold text-vert">Statut professionnel</p>
             <p className="mt-1.5">
               Ce profil a fourni ses justificatifs et a été validé par l&apos;administration de
-              CasaTour. Un signalement reste possible depuis la fiche, à tout moment.
+              KasaConnect. Un signalement reste possible depuis la fiche, à tout moment.
             </p>
             <Link href="/aide" className="mt-3 inline-block font-semibold underline underline-offset-2">
               Signaler ce profil

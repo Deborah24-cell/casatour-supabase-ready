@@ -180,7 +180,7 @@ export function PrestataireCommandes() {
                   <tr key={commande.id} className="border-b border-encre/8 last:border-0">
                     <td className="px-4 py-3 align-top">
                       <p className="font-semibold text-vert">
-                        {commande.client_nom || "Voyageur CasaTour"}
+                        {commande.client_nom || "Voyageur KasaConnect"}
                       </p>
                       <p className="mt-0.5 text-[0.625rem] text-encre/45">
                         {commande.client_email || "—"}

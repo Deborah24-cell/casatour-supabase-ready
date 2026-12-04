@@ -11,7 +11,7 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("Erreur CasaTour :", error.message, error.digest ?? "");
+    console.error("Erreur KasaConnect :", error.message, error.digest ?? "");
   }, [error]);
 
   return (

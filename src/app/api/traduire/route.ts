@@ -51,7 +51,7 @@ async function traduireEnLigne(langue: string, texte: string): Promise<string> {
     encodeURIComponent(texte);
 
   const reponse = await fetch(url, {
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; CasaTour/1.0)" },
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; KasaConnect/1.0)" },
     signal: AbortSignal.timeout(12000),
     cache: "no-store",
   });

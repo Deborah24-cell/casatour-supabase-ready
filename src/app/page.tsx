@@ -150,13 +150,13 @@ export default function Home() {
                 Casamance · Sénégal
               </p>
               <h1 className="rise mt-5 max-w-3xl font-display text-[2.5rem] leading-[1.02] tracking-tight text-sable sm:mt-6 sm:text-6xl lg:text-[5rem]">
-                {t("La Casamance se découvre")}
+                {t("Explorez la Casamance")}
                 <br />
                 <span className="italic text-ocre-400">{t("autrement")}</span>.
               </h1>
               <p className="rise rise-1 mt-4 max-w-xl text-sm leading-6 text-sable/90 sm:mt-6 sm:text-base sm:leading-8">
                 {t(
-                  "Destinations, guides, hébergements et artisanat réunis sur une seule plateforme. Préparez votre séjour, réservez auprès des professionnels du territoire et partagez vos expériences.",
+                  "Explorez la Casamance et découvrez des destinations, des expériences touristiques et des rencontres authentiques avec celles et ceux qui font vivre le territoire.",
                 )}
               </p>
               <div className="rise rise-2 mt-6 flex flex-col gap-3 min-[420px]:flex-row sm:mt-8">
@@ -497,10 +497,10 @@ export default function Home() {
 
       <section data-reveal className="home-section container-x mt-20 sm:mt-28">
         <SectionHead
-          eyebrow={t("Guides & hébergements")}
-          titre={t("Des professionnels du territoire")}
+          eyebrow={t("À ceux qui la font vivre")}
+          titre={t("Guides, artisans, hôteliers et acteurs locaux")}
           intro={t(
-            "Chaque statut professionnel est vérifié par CasaTour. Les langues, les tarifs et les conditions sont affichés avant la demande.",
+            "Chaque statut professionnel est vérifié par KasaConnect. Les langues, les tarifs et les conditions sont affichés avant la demande.",
           )}
           action={{ href: "/guides", label: t("Tous les professionnels") }}
         />
@@ -514,7 +514,7 @@ export default function Home() {
       <section data-reveal className="home-section mt-20 bg-sable-100 py-16 sm:mt-28 sm:py-20">
         <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div className="lg:sticky lg:top-28">
-            <p className="eyebrow">{t("La communauté")}</p>
+            <p className="eyebrow">{t("Connectez-vous")}</p>
             <h2 className="mt-3 max-w-md font-display text-3xl leading-[1.1] tracking-tight text-vert sm:text-[2.6rem]">
               {t("Un fil commun, des voix locales")}
             </h2>
@@ -747,7 +747,7 @@ export default function Home() {
 
       <section data-reveal className="home-section container-x mt-20 sm:mt-28">
         <SectionHead
-          eyebrow={t("Ils ont voyagé avec CasaTour")}
+          eyebrow={t("Ils ont voyagé avec KasaConnect")}
           titre={t("Des séjours préparés, des rencontres tenues")}
         />
         <div className="mt-8 grid gap-5 md:grid-cols-3">

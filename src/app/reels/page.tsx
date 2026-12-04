@@ -3,7 +3,7 @@ import { ReelsFeed } from "@/components/reels-feed";
 import { chargerReels } from "@/lib/community-reels-server";
 
 export const metadata: Metadata = {
-  title: "Reels CasaTour",
+  title: "Reels KasaConnect",
   description: "Moments éphémères de la Casamance : photos et vidéos visibles pendant 24 heures.",
 };
 

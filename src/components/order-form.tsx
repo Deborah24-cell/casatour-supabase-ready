@@ -99,7 +99,7 @@ export function OrderForm({
           {sansPrestataire && (
             <>
               {" "}
-              L’équipe CasaTour attribue la commande à l’artisan de ce produit, qui la confirme ensuite.
+              L’équipe KasaConnect attribue la commande à l’artisan de ce produit, qui la confirme ensuite.
             </>
           )}
         </p>

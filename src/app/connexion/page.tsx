@@ -5,7 +5,7 @@ import { AuthForm } from "@/components/auth-form";
 
 export const metadata: Metadata = {
   title: "Se connecter",
-  description: "Accédez à votre compte CasaTour : réservations, carnets de voyage, messages et espace professionnel.",
+  description: "Accédez à votre compte KasaConnect : réservations, carnets de voyage, messages et espace professionnel.",
 };
 
 // Nom lisible d'une page protégée, pour expliquer la redirection au visiteur.
@@ -62,7 +62,7 @@ export default async function ConnexionPage({
           <div className="absolute inset-0 bg-gradient-to-t from-marine-700/90 via-marine/40 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-8 text-sable">
             <p className="text-[0.625rem] font-bold uppercase tracking-[0.22em] text-ocre-400">
-              CasaTour
+              KasaConnect
             </p>
             <p className="mt-3 max-w-sm font-display text-2xl leading-snug">
               « Le voyage commence bien avant la pirogue. »
@@ -84,12 +84,12 @@ export default async function ConnexionPage({
             </svg>
             Retour à l&apos;accueil
           </Link>
-          <p className="eyebrow mt-6">Espace personnel</p>
+          <p className="eyebrow mt-6">Connectez-vous</p>
           <h1 className="mt-3 font-display text-3xl leading-tight text-vert sm:text-4xl">
             Bon retour en Casamance
           </h1>
           <p className="mt-2 text-[0.8125rem] leading-relaxed text-encre/55">
-            Connectez-vous avec votre adresse e-mail.
+            Retrouvez la communauté KasaConnect et poursuivez votre découverte de la Casamance.
           </p>
 
           {demandee && (
@@ -98,7 +98,7 @@ export default async function ConnexionPage({
               className="mt-4 rounded-xl border border-vert/15 bg-sauge px-4 py-3 text-[0.75rem] leading-relaxed text-vert-600"
             >
               <span className="font-semibold text-vert">{demandee}</span> demande un compte
-              CasaTour. Connectez-vous pour y accéder ; vous serez redirigé vers cette
+              KasaConnect. Connectez-vous pour y accéder ; vous serez redirigé vers cette
               page après la connexion.
             </p>
           )}

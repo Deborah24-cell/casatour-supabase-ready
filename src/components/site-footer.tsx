@@ -29,7 +29,7 @@ const colonnes = [
     ],
   },
   {
-    titre: "CasaTour",
+    titre: "KasaConnect",
     liens: [
       { href: "/communaute", label: "Communauté" },
       { href: "/temoignages", label: "Témoignages & avis" },
@@ -51,15 +51,15 @@ export function SiteFooter() {
           <Link
             href="/"
             className="inline-flex"
-            aria-label="CasaTour, accueil"
+            aria-label="KasaConnect, accueil"
           >
             <Image
-              src="/images/logo.png"
-              alt="CasaTour — Casamance, âme de l'Afrique"
+              src="/images/kasaconnect-logo.jpeg"
+              alt="KasaConnect — Connecter. Découvrir. Partager."
               width={900}
-              height={781}
-              sizes="112px"
-              className="h-24 w-auto"
+              height={600}
+              sizes="220px"
+              className="h-28 w-auto rounded-xl object-contain"
             />
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-7 text-sable/75">
@@ -103,7 +103,7 @@ export function SiteFooter() {
 
       <div className="border-t border-sable/15">
         <div className="container-x flex flex-col gap-4 py-6 text-xs text-sable/65 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} CasaTour. {t("Tous droits réservés.")}</p>
+          <p>© {new Date().getFullYear()} KasaConnect. {t("Tous droits réservés.")}</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <LangueSelect sombre versLeHaut />
           </div>

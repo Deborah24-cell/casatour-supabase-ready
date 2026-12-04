@@ -5,7 +5,7 @@ import { creditsPhotos, pageCommons } from "@/lib/photo-credits";
 export const metadata: Metadata = {
   title: "Informations légales",
   description:
-    "Conditions générales, politique de confidentialité et informations légales de la plateforme CasaTour.",
+    "Conditions générales, politique de confidentialité et informations légales de la plateforme KasaConnect.",
 };
 
 const sommaire = [
@@ -23,7 +23,7 @@ const sections = [
     id: "editeur",
     titre: "Éditeur et hébergement",
     contenu: [
-      "CasaTour est une plateforme numérique de promotion touristique et commerciale de la Casamance, éditée au Sénégal. Les coordonnées complètes de l'éditeur, le numéro d'immatriculation et les informations d'hébergement seront renseignés lors de la constitution définitive de la structure.",
+      "KasaConnect est une plateforme numérique de promotion touristique et commerciale de la Casamance, éditée au Sénégal. Les coordonnées complètes de l'éditeur, le numéro d'immatriculation et les informations d'hébergement seront renseignés lors de la constitution définitive de la structure.",
       "Ce document est une version de démonstration destinée à la conception du produit. Il devra être vérifié et complété par un conseil juridique avant toute ouverture commerciale, notamment pour les conditions générales de vente, les contrats professionnels et les obligations fiscales.",
     ],
   },
@@ -31,7 +31,7 @@ const sections = [
     id: "conditions",
     titre: "Conditions d'utilisation",
     contenu: [
-      "L'accès à CasaTour suppose la création d'un compte pour les fonctionnalités de réservation, de commande, de publication et de messagerie. L'utilisateur s'engage à fournir des informations exactes et à ne pas usurper l'identité d'un tiers.",
+      "L'accès à KasaConnect suppose la création d'un compte pour les fonctionnalités de réservation, de commande, de publication et de messagerie. L'utilisateur s'engage à fournir des informations exactes et à ne pas usurper l'identité d'un tiers.",
       "Les contenus publiés doivent respecter les droits des personnes représentées, le droit d'auteur et les règles de la communauté. Les contenus illicites, trompeurs ou contraires aux droits de tiers peuvent être retirés après signalement et examen.",
       "Les statuts professionnels sont soumis à validation. Un compte peut cumuler plusieurs statuts, chacun examiné séparément. La validation peut être retirée en cas de manquement grave, après procédure contradictoire.",
     ],
@@ -50,7 +50,7 @@ const sections = [
     id: "donnees",
     titre: "Données personnelles",
     contenu: [
-      "La conception de CasaTour tient compte de la loi sénégalaise n° 2008-12 du 25 janvier 2008 relative à la protection des données à caractère personnel, ainsi que des obligations relevant de la Commission des Données Personnelles (CDP).",
+      "La conception de KasaConnect tient compte de la loi sénégalaise n° 2008-12 du 25 janvier 2008 relative à la protection des données à caractère personnel, ainsi que des obligations relevant de la Commission des Données Personnelles (CDP).",
       "Les données collectées couvrent l'identification du compte, les coordonnées, les contenus publiés, les réservations, commandes et transactions, les messages, les justificatifs professionnels et les journaux de sécurité. Chaque traitement est associé à une finalité déterminée.",
       "Les coordonnées personnelles et les justificatifs professionnels sont protégés par défaut. Les consentements relatifs à la géolocalisation, à la personnalisation, aux recommandations et aux communications commerciales sont distincts. Le refus d'un traitement facultatif ne bloque pas les fonctionnalités essentielles.",
       "Les données de facturation, de transaction ou de litige peuvent être conservées lorsque la loi l'exige, y compris après la suppression du compte. Les sauvegardes et les prestataires externes sont pris en compte dans les procédures de suppression.",
@@ -61,16 +61,16 @@ const sections = [
     titre: "Vos droits",
     contenu: [
       "Vous pouvez consulter, corriger et télécharger vos données dans un format structuré, gérer vos consentements et demander la suppression de votre compte depuis votre espace confidentialité. Une réponse est apportée dans les délais prévus par la réglementation applicable.",
-      "En cas de difficulté, vous pouvez contacter l'équipe CasaTour depuis le centre d'aide. Vous conservez la possibilité de saisir la Commission des Données Personnelles compétente.",
+      "En cas de difficulté, vous pouvez contacter l'équipe KasaConnect depuis le centre d'aide. Vous conservez la possibilité de saisir la Commission des Données Personnelles compétente.",
     ],
   },
   {
     id: "propriete",
     titre: "Propriété intellectuelle",
     contenu: [
-      "Les contenus publiés par les utilisateurs restent leur propriété. En publiant sur CasaTour, l'utilisateur accorde à la plateforme une licence non exclusive d'affichage et de diffusion, limitée aux fonctionnalités du service et aux paramètres de visibilité choisis.",
+      "Les contenus publiés par les utilisateurs restent leur propriété. En publiant sur KasaConnect, l'utilisateur accorde à la plateforme une licence non exclusive d'affichage et de diffusion, limitée aux fonctionnalités du service et aux paramètres de visibilité choisis.",
       "Les photographies et vidéos doivent être publiées avec l'accord des personnes représentées et le respect du droit à l'image. Les contenus ajoutés à un album collaboratif restent soumis aux droits de leurs auteurs.",
-      "Les marques, textes et éléments graphiques propres à CasaTour ne peuvent être reproduits sans autorisation. Les contributions des guides et des artisans sont créditées sur les fiches correspondantes.",
+      "Les marques, textes et éléments graphiques propres à KasaConnect ne peuvent être reproduits sans autorisation. Les contributions des guides et des artisans sont créditées sur les fiches correspondantes.",
     ],
   },
 ];

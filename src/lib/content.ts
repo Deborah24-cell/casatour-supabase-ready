@@ -213,7 +213,7 @@ export const videos: Video[] = [
   {
     id: "v4",
     titre: "Cap Skirring, hors saison",
-    auteur: "CasaTour",
+    auteur: "KasaConnect",
     role: "Reportage",
     duree: "5 min 20",
     vues: "1,2 k",
@@ -300,7 +300,7 @@ export const faq: { categorie: string; questions: { q: string; r: string }[] }[]
       },
       {
         q: "Les tarifs affichés sont-ils définitifs ?",
-        r: "Les fiches indiquent un prix de départ et l'unité (par personne, par nuit). Le récapitulatif avant paiement détaille le prix de la prestation, les frais du prestataire de paiement, la commission CasaTour et les taxes applicables.",
+        r: "Les fiches indiquent un prix de départ et l'unité (par personne, par nuit). Le récapitulatif avant paiement détaille le prix de la prestation, les frais du prestataire de paiement, la commission KasaConnect et les taxes applicables.",
       },
     ],
   },
@@ -313,7 +313,7 @@ export const faq: { categorie: string; questions: { q: string; r: string }[] }[]
       },
       {
         q: "Comment protéger mon compte ?",
-        r: "Utilisez une phrase de passe d'au moins 12 caractères, unique pour CasaTour. L'authentification à deux facteurs est facultative pour les voyageurs, obligatoire pour les administrateurs et pour les opérations financières sensibles des comptes professionnels.",
+        r: "Utilisez une phrase de passe d'au moins 12 caractères, unique pour KasaConnect. L'authentification à deux facteurs est facultative pour les voyageurs, obligatoire pour les administrateurs et pour les opérations financières sensibles des comptes professionnels.",
       },
       {
         q: "Que deviennent mes données ?",
@@ -329,7 +329,7 @@ export const faq: { categorie: string; questions: { q: string; r: string }[] }[]
         r: "Depuis l'espace professionnel, choisissez votre métier (guide, établissement, artisan) et déposez les justificatifs demandés. L'administration examine la demande et peut l'accepter, la refuser ou demander des compléments. Un même compte peut cumuler plusieurs statuts.",
       },
       {
-        q: "Quelle commission CasaTour s'applique ?",
+        q: "Quelle commission KasaConnect s'applique ?",
         r: "Les taux sont différenciés par catégorie (guides, hébergements, activités, artisanat) et configurables par l'administration. Ils sont affichés sur le récapitulatif de chaque transaction, distinctement des frais du prestataire de paiement et des taxes.",
       },
     ],

@@ -1,6 +1,6 @@
-# CasaTour
+# KasaConnect
 
-CasaTour est une plateforme touristique consacrée à la Casamance : destinations, professionnels locaux, activités, artisanat et communauté.
+KasaConnect est une plateforme touristique consacrée à la Casamance : destinations, professionnels locaux, activités, artisanat et communauté.
 
 ## Installation
 

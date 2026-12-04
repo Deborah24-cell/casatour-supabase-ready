@@ -4,7 +4,7 @@ const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null;
 
-const EXPEDITEUR = process.env.RESEND_FROM_EMAIL || "CasaTour <onboarding@resend.dev>";
+const EXPEDITEUR = process.env.RESEND_FROM_EMAIL || "KasaConnect <onboarding@resend.dev>";
 
 export interface EmailReservation {
   clientEmail: string;
@@ -42,16 +42,16 @@ export async function envoyerEmailBienvenue(email: string, prenom: string) {
     const { data, error } = await resend.emails.send({
       from: EXPEDITEUR,
       to: email,
-      subject: "Bienvenue sur CasaTour !",
+      subject: "Bienvenue sur KasaConnect !",
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-          <h1 style="color: #102a43;">Bienvenue sur CasaTour, ${prenom} !</h1>
+          <h1 style="color: #102a43;">Bienvenue sur KasaConnect, ${prenom} !</h1>
           <p>Merci de vous être inscrit(e). Votre compte est maintenant actif.</p>
           <p>Explorez les destinations de la Casamance, réservez vos séjours et découvrez les artisans locaux.</p>
           <p style="margin-top: 24px;">
-            <a href="${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}" style="background: #a66a43; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none;">Découvrir CasaTour</a>
+            <a href="${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}" style="background: #a66a43; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none;">Découvrir KasaConnect</a>
           </p>
-          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe CasaTour</p>
+          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe KasaConnect</p>
         </div>
       `,
     });
@@ -92,7 +92,7 @@ export async function envoyerEmailConfirmationReservation(params: EmailReservati
             <tr><td style="padding: 8px; font-weight: bold;">Voyageurs</td><td style="padding: 8px;">${params.voyageurs}</td></tr>
           </table>
           <p>Vous recevrez une notification dès qu'un professionnel répond à votre demande.</p>
-          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe CasaTour</p>
+          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe KasaConnect</p>
         </div>
       `,
     });
@@ -119,14 +119,14 @@ export async function envoyerEmailCandidaturePro(params: EmailCandidaturePro) {
     const { data, error } = await resend.emails.send({
       from: EXPEDITEUR,
       to: params.clientEmail,
-      subject: "Candidature professionnelle reçue — CasaTour",
+      subject: "Candidature professionnelle reçue — KasaConnect",
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
           <h1 style="color: #102a43;">Candidature reçue</h1>
           <p>Bonjour ${params.clientNom},</p>
           <p>Votre candidature pour le statut <strong>${params.metier}</strong> à ${params.ville} a bien été enregistrée.</p>
           <p>Notre équipe l'examinera dans les plus brefs délais. Vous serez notifié(e) par e-mail de la décision.</p>
-          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe CasaTour</p>
+          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe KasaConnect</p>
         </div>
       `,
     });
@@ -159,7 +159,7 @@ export async function envoyerEmailStatutDemande(params: EmailStatut) {
           <h1 style="color: #102a43;">${params.sujet}</h1>
           <p>Bonjour ${params.clientNom},</p>
           <p>${params.message}</p>
-          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe CasaTour</p>
+          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe KasaConnect</p>
         </div>
       `,
     });

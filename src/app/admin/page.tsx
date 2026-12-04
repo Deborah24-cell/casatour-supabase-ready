@@ -21,7 +21,7 @@ import {
 export const metadata: Metadata = {
   title: "Administration",
   description:
-    "Console d'administration CasaTour : réservations, candidatures professionnelles, modération et commissions.",
+    "Console d'administration KasaConnect : réservations, candidatures professionnelles, modération et commissions.",
 };
 
 export default async function AdminPage() {
@@ -184,7 +184,7 @@ export default async function AdminPage() {
         <div className="pointer-events-none absolute -bottom-24 right-28 h-40 w-40 rounded-full bg-cuivre/10 blur-2xl" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-[0.64rem] font-bold uppercase tracking-[0.22em] text-cuivre-400">Pilotage CasaTour</p>
+            <p className="text-[0.64rem] font-bold uppercase tracking-[0.22em] text-cuivre-400">Pilotage KasaConnect</p>
             <h1 className="mt-2 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">Bonjour, {profile?.prenom || "administrateur"}</h1>
             <p className="mt-2 max-w-2xl text-[0.82rem] leading-relaxed text-sable/60">Voici l’état de la plateforme aujourd’hui. Suivez les demandes prioritaires, les performances du catalogue et l’activité de la communauté.</p>
           </div>
@@ -277,7 +277,7 @@ export default async function AdminPage() {
           <div>
             <h2 className="text-[0.9375rem] font-semibold text-encre">Réservations enregistrées</h2>
             <p className="mt-0.5 text-[0.75rem] text-encre/45">
-              Demandes envoyées par les voyageurs depuis le formulaire CasaTour.
+              Demandes envoyées par les voyageurs depuis le formulaire KasaConnect.
             </p>
           </div>
           <span className="rounded-full bg-sable-100 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.08em] text-encre/45">

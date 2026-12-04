@@ -1,5 +1,5 @@
 /**
- * Modèle de comptes CasaTour (cahier des charges §2.1, §4.1 à §4.3, §5.2).
+ * Modèle de comptes KasaConnect (cahier des charges §2.1, §4.1 à §4.3, §5.2).
  *
  * Trois niveaux, dans cet ordre :
  *  1. À l'inscription, le compte est TOUJOURS un compte voyageur.

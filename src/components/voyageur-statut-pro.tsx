@@ -58,7 +58,7 @@ export function VoyageurStatutPro({
           <div>
             <p className="text-[0.8125rem] font-semibold text-vert">
               Vous exercez {statutsActifs.length > 1 ? "plusieurs activités" : "une activité"} sur
-              CasaTour.
+              KasaConnect.
             </p>
             <ul className="mt-3 grid gap-2 sm:grid-cols-3">
               {statutsActifs.map((statut) => (

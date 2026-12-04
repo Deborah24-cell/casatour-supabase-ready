@@ -273,7 +273,7 @@ export default async function DestinationPage({
 
           <div className="rounded-2xl bg-sauge p-5">
             <p className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-vert/60">
-              Sur CasaTour
+              Sur KasaConnect
             </p>
             <ul className="mt-3 space-y-2.5 text-[0.75rem] text-vert-600">
               {[

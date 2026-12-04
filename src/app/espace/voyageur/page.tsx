@@ -18,7 +18,7 @@ import { VoyageurStatutPro, type Dossier } from "@/components/voyageur-statut-pr
 
 export const metadata: Metadata = {
   title: "Espace voyageur",
-  description: "Vos réservations, votre profil et les informations de votre compte CasaTour.",
+  description: "Vos réservations, votre profil et les informations de votre compte KasaConnect.",
 };
 
 type Profil = {
@@ -96,7 +96,7 @@ export default async function EspaceVoyageurPage() {
   const nomComplet =
     [monProfil?.prenom, monProfil?.nom].filter(Boolean).join(" ") ||
     user.email ||
-    "Compte CasaTour";
+    "Compte KasaConnect";
   const initiales = nomComplet
     .split(/\s+/)
     .filter(Boolean)
@@ -199,7 +199,7 @@ export default async function EspaceVoyageurPage() {
         <NotificationsList />
       </EspacePanel>
 
-      <EspacePanel id="compte" titre="Mon compte" sousTitre="Informations rattachées à votre session CasaTour.">
+      <EspacePanel id="compte" titre="Mon compte" sousTitre="Informations rattachées à votre session KasaConnect.">
         <dl className="grid grid-cols-1 gap-px bg-encre/8 sm:grid-cols-2">
           {[
             ["Nom", nomComplet],

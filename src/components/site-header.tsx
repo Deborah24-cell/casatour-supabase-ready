@@ -77,23 +77,23 @@ function Icone({ d, taille, epais }: { d: string; taille: number; epais: number 
   );
 }
 
-/** Plaque ivoire qui garde le logo lisible sur le bleu nuit. */
+/** Logo KasaConnect affiché dans la navigation principale. */
 function Logo({ hauteur, onClick }: { hauteur: string; onClick?: () => void }) {
   return (
     <Link
       href="/"
       onClick={onClick}
       className="group flex shrink-0 items-center"
-      aria-label="CasaTour, accueil"
+      aria-label="KasaConnect, accueil"
     >
       <Image
-        src="/images/logo-header.png"
-        alt="CasaTour — Casamance, âme de l'Afrique"
+        src="/images/kasaconnect-logo.jpeg"
+        alt="KasaConnect — Connecter. Découvrir. Partager."
         width={900}
-        height={728}
-        sizes="80px"
+        height={600}
+        sizes="140px"
         priority
-        className={`${hauteur} w-auto transition-transform duration-300 group-hover:-rotate-1`}
+        className={`${hauteur} w-auto rounded-lg object-contain transition-transform duration-300 group-hover:-rotate-1`}
       />
     </Link>
   );

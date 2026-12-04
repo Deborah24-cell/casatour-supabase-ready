@@ -20,7 +20,7 @@ import {
 export const metadata: Metadata = {
   title: "Comptes et interfaces",
   description:
-    "Les types de compte CasaTour : voyageur, guide, établissement, artisan, administrateur principal et modérateurs. Parcours d'inscription, validation des statuts professionnels et droits de chaque interface.",
+    "Les types de compte KasaConnect : voyageur, guide, établissement, artisan, administrateur principal et modérateurs. Parcours d'inscription, validation des statuts professionnels et droits de chaque interface.",
 };
 
 function Coche({ className = "" }: { className?: string }) {
@@ -62,7 +62,7 @@ export default function ComptesPage() {
               Un compte voyageur d&apos;abord. Professionnel ensuite, si vous le souhaitez.
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-sable/70 sm:text-[0.9375rem]">
-              CasaTour distingue six types de compte : voyageur, guide touristique, gérant
+              KasaConnect distingue six types de compte : voyageur, guide touristique, gérant
               d&apos;établissement, artisan, administrateur principal et modérateurs. Chacun dispose de
               son interface, de ses modules et de ses droits. Aucun statut professionnel n&apos;est
               accordé automatiquement.

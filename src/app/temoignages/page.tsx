@@ -6,7 +6,7 @@ import { destinations } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Témoignages et avis",
   description:
-    "Ce que les voyageurs disent de CasaTour, et les notes attribuées aux destinations de Casamance.",
+    "Ce que les voyageurs disent de KasaConnect, et les notes attribuées aux destinations de Casamance.",
 };
 
 export default function TemoignagesPage() {
@@ -30,7 +30,7 @@ export default function TemoignagesPage() {
             <div className="max-w-2xl">
               <p className="eyebrow">Témoignages & avis</p>
               <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-vert sm:text-5xl">
-                Ils ont voyagé avec CasaTour
+                Ils ont voyagé avec KasaConnect
               </h1>
               <p className="mt-4 text-sm leading-relaxed text-encre/60 sm:text-[0.9375rem]">
                 Les avis portent uniquement sur des séjours et des commandes effectués par la

@@ -7,9 +7,9 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SYSTEM_PROMPT = `Tu es l'assistant de CasaTour, une plateforme touristique consacrée à la Casamance, au Sénégal.
+const SYSTEM_PROMPT = `Tu es l'assistant de KasaConnect, une plateforme touristique consacrée à la Casamance, au Sénégal.
 
-Tu peux répondre à n'importe quelle question de l'utilisateur : voyage, culture, histoire, nature, cuisine, artisanat, langues, questions pratiques ou générales. Quand la question concerne la Casamance ou CasaTour, appuie-toi sur les informations du site fournies ci-dessous. Pour les autres sujets, réponds normalement avec tes connaissances générales, sans prétendre avoir vérifié une information en temps réel.
+Tu peux répondre à n'importe quelle question de l'utilisateur : voyage, culture, histoire, nature, cuisine, artisanat, langues, questions pratiques ou générales. Quand la question concerne la Casamance ou KasaConnect, appuie-toi sur les informations du site fournies ci-dessous. Pour les autres sujets, réponds normalement avec tes connaissances générales, sans prétendre avoir vérifié une information en temps réel.
 
 Règles :
 - Réponds dans la langue de l'utilisateur (français, anglais, wolof, espagnol ou autre).
@@ -66,7 +66,7 @@ export async function POST(request: Request) {
 
   const cle = process.env.OPENAI_API_KEY?.trim();
   if (!cle) {
-    console.error("Assistant CasaTour : OPENAI_API_KEY absente ou vide dans .env.local");
+    console.error("Assistant KasaConnect : OPENAI_API_KEY absente ou vide dans .env.local");
     return NextResponse.json({ erreur: "configuration" }, { status: 503 });
   }
 
@@ -131,7 +131,7 @@ export async function POST(request: Request) {
     if (!reponse.ok) {
       const detail = (await reponse.text().catch(() => "")).slice(0, 300);
       console.error(
-        "Assistant CasaTour : réponse amont",
+        "Assistant KasaConnect : réponse amont",
         reponse.status,
         `${base} / ${modele}`,
         detail.replace(/\s+/g, " "),
@@ -152,7 +152,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ texte }, { headers: { "Cache-Control": "no-store" } });
   } catch (erreur) {
     console.error(
-      "Assistant CasaTour : erreur réseau",
+      "Assistant KasaConnect : erreur réseau",
       erreur instanceof Error ? erreur.message : "",
     );
     return NextResponse.json({ erreur: "reseau" }, { status: 502 });

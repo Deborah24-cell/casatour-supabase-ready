@@ -164,7 +164,7 @@ export default async function BoutiquePage({
             </p>
           </div>
           <Link href="/pro" className="btn btn-ocre shrink-0">
-            Vendre sur CasaTour
+            Vendre sur KasaConnect
           </Link>
         </div>
       </section>

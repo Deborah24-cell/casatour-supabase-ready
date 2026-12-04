@@ -18,7 +18,7 @@ export function AssistantWidget() {
   const [saisie, setSaisie] = useState("");
   const { messages, reflechit, envoyer } = useAssistant(
     t(
-      "Bonjour ! Je suis l'assistant CasaTour. Je peux vous aider à préparer un séjour en Casamance : destinations, guides, hébergements, artisanat, réservation. Que cherchez-vous ?",
+      "Bonjour ! Je suis l'assistant KasaConnect. Je peux vous aider à préparer un séjour en Casamance : destinations, guides, hébergements, artisanat, réservation. Que cherchez-vous ?",
     ),
   );
   const listeRef = useRef<HTMLDivElement>(null);
@@ -62,7 +62,7 @@ export function AssistantWidget() {
         >
           <div className="flex items-start justify-between gap-3 border-b border-encre/10 bg-marine px-4 py-3.5 text-sable">
             <div>
-              <p className="font-display text-base leading-none">{t("Assistant CasaTour")}</p>
+              <p className="font-display text-base leading-none">{t("Assistant KasaConnect")}</p>
               <p className="mt-1.5 text-[0.6875rem] text-sable/60">{t("Assistant IA")}</p>
             </div>
             <span className="mt-1 inline-block h-2 w-2 rounded-full bg-ocre-400" />

@@ -25,7 +25,7 @@ import { PrestataireCommandes } from "@/components/prestataire-commandes";
 export const metadata: Metadata = {
   title: "Espace professionnel",
   description:
-    "Votre espace professionnel CasaTour : candidature, statut du dossier et informations du compte.",
+    "Votre espace professionnel KasaConnect : candidature, statut du dossier et informations du compte.",
 };
 
 type Statut = "en_attente" | "acceptee" | "refusee" | "complement";
@@ -357,7 +357,7 @@ export default async function EspaceProfessionnelPage() {
         )}
       </EspacePanel>
 
-      <EspacePanel id="compte" titre="Mon compte" sousTitre="Informations rattachées à votre session CasaTour.">
+      <EspacePanel id="compte" titre="Mon compte" sousTitre="Informations rattachées à votre session KasaConnect.">
         <dl className="grid grid-cols-1 gap-px bg-encre/8 sm:grid-cols-2">
           {[
             ["Nom", nomComplet],

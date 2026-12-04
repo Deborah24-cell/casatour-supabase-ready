@@ -5,7 +5,7 @@ import { espacePourProfil } from "@/lib/roles";
 
 export const metadata: Metadata = {
   title: "Tableau de bord",
-  description: "Redirection vers l’espace CasaTour correspondant à votre compte.",
+  description: "Redirection vers l’espace KasaConnect correspondant à votre compte.",
 };
 
 export default async function TableauDeBordPage() {

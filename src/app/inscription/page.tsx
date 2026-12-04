@@ -6,7 +6,7 @@ import { AuthForm } from "@/components/auth-form";
 export const metadata: Metadata = {
   title: "Créer un compte",
   description:
-    "Créez un compte CasaTour pour réserver, enregistrer des publications, préparer vos carnets de voyage et échanger avec les professionnels.",
+    "Créez un compte KasaConnect pour réserver, enregistrer des publications, préparer vos carnets de voyage et échanger avec les professionnels.",
 };
 
 export default function InscriptionPage() {
@@ -24,7 +24,7 @@ export default function InscriptionPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-marine-700/90 via-marine/40 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-8 text-sable">
             <p className="text-[0.625rem] font-bold uppercase tracking-[0.22em] text-ocre-400">
-              Rejoindre CasaTour
+              Rejoindre KasaConnect
             </p>
             <ul className="mt-4 space-y-3 text-[0.8125rem] leading-relaxed text-sable/80">
               {[

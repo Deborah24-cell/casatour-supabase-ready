@@ -7,7 +7,7 @@ import { chargerPublications } from "@/lib/community-posts";
 import { publications, professionnels } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Communauté CasaTour",
+  title: "Communauté KasaConnect",
   description:
     "Le fil de la Casamance : récits de voyage, adresses, offres de saison et coulisses d'atelier, partagés par les voyageurs et les professionnels.",
 };

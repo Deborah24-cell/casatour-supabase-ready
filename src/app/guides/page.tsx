@@ -50,7 +50,7 @@ export default async function GuidesPage({
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-sable/70 sm:text-[0.9375rem]">
               Guides du delta, campements à taille humaine, circuits et ateliers : chaque profil
-              est validé par CasaTour, chaque tarif est affiché avant la demande.
+              est validé par KasaConnect, chaque tarif est affiché avant la demande.
             </p>
           </div>
         </div>

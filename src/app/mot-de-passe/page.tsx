@@ -5,7 +5,7 @@ import { ResetPasswordForm } from "@/components/reset-password-form";
 export const metadata: Metadata = {
   title: "Mot de passe oublié",
   description:
-    "Recevez un lien pour choisir un nouveau mot de passe CasaTour, puis reconnectez-vous à votre espace.",
+    "Recevez un lien pour choisir un nouveau mot de passe KasaConnect, puis reconnectez-vous à votre espace.",
   robots: { index: false, follow: false },
 };
 

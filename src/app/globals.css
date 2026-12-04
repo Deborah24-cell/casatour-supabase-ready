@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette officielle CasaTour : bleu nuit, cuivre, ivoire. */
+  /* Palette officielle KasaConnect : bleu nuit, cuivre, ivoire. */
   --color-marine: #102a43;
   --color-marine-400: #4a6b88;
   --color-marine-600: #1b3d5c;

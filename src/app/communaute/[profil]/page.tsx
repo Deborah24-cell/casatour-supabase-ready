@@ -18,9 +18,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { profil: slug } = await params;
   const profil = profilSocial(slug);
-  if (!profil) return { title: "Profil introuvable · CasaTour" };
+  if (!profil) return { title: "Profil introuvable · KasaConnect" };
   return {
-    title: `${profil.nom} · Communauté CasaTour`,
+    title: `${profil.nom} · Communauté KasaConnect`,
     description: profil.bio,
   };
 }

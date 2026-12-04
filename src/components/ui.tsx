@@ -98,7 +98,7 @@ export function Verification() {
   return (
     <span
       className="inline-flex items-center gap-1 rounded-full bg-sauge px-2 py-0.5 text-[0.625rem] font-semibold text-vert-600"
-      title="Statut professionnel vérifié par CasaTour"
+      title="Statut professionnel vérifié par KasaConnect"
     >
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path

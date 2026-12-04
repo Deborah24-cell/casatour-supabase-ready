@@ -129,7 +129,7 @@ export default async function ProduitPage({
               </p>
               <p className="flex items-start gap-2">
                 <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-ocre" />
-                Litige : règlement amiable puis médiation CasaTour.
+                Litige : règlement amiable puis médiation KasaConnect.
               </p>
             </div>
           </div>

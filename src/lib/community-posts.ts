@@ -46,7 +46,7 @@ export async function chargerPublications(): Promise<Publication[]> {
       id: ligne.id,
       userId: ligne.user_id,
       auteur: ligne.auteur,
-      role: ligne.role ?? "Membre CasaTour",
+      role: ligne.role ?? "Membre KasaConnect",
       initiales: ligne.initiales ?? ligne.auteur.slice(0, 2).toUpperCase(),
       temps: tempsRelatif(ligne.created_at),
       texte: ligne.texte,

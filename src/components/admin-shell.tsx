@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { LogoutButton } from "@/components/logout-button";
 
@@ -87,11 +88,9 @@ export function AdminShell({
         <aside className="sticky top-0 hidden h-screen w-[17rem] shrink-0 flex-col bg-marine text-sable lg:flex">
           <div className="border-b border-white/10 px-5 py-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-cuivre text-white shadow-lg shadow-cuivre/20">
-                <span className="font-display text-xl font-semibold">C</span>
-              </div>
+              <Image src="/images/kasaconnect-logo.jpeg" alt="KasaConnect" width={120} height={80} className="h-10 w-16 rounded-lg object-cover" priority />
               <div>
-                <p className="font-display text-[1.15rem] font-semibold leading-none tracking-tight">CasaTour</p>
+                <p className="font-display text-[1.15rem] font-semibold leading-none tracking-tight">KasaConnect</p>
                 <p className="mt-1.5 text-[0.58rem] font-bold uppercase tracking-[0.2em] text-sable/45">Console admin</p>
               </div>
             </div>
@@ -123,7 +122,7 @@ export function AdminShell({
             <button type="button" aria-label="Fermer le menu" className="absolute inset-0 bg-marine/70 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
             <aside className="absolute left-0 top-0 flex h-full w-[18rem] flex-col bg-marine text-sable shadow-2xl">
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
-                <div className="flex items-center gap-3"><div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cuivre font-display text-lg font-semibold text-white">C</div><div><p className="font-display font-semibold">CasaTour</p><p className="text-[0.58rem] uppercase tracking-[0.16em] text-sable/45">Console admin</p></div></div>
+                <div className="flex items-center gap-3"><Image src="/images/kasaconnect-logo.jpeg" alt="KasaConnect" width={108} height={72} className="h-9 w-14 rounded-lg object-cover" /><div><p className="font-display font-semibold">KasaConnect</p><p className="text-[0.58rem] uppercase tracking-[0.16em] text-sable/45">Console admin</p></div></div>
                 <button type="button" onClick={() => setMobileOpen(false)} className="rounded-lg p-2 text-sable/60 hover:bg-white/10 hover:text-sable" aria-label="Fermer le menu"><Icon path="M6 6l12 12M18 6L6 18" /></button>
               </div>
               <Navigation close={() => setMobileOpen(false)} mobile />
@@ -134,7 +133,7 @@ export function AdminShell({
         <div className="min-w-0 flex-1">
           <header className="sticky top-0 z-30 flex h-[4.5rem] items-center gap-3 border-b border-encre/10 bg-surface/90 px-4 shadow-[0_4px_20px_rgba(16,42,67,0.04)] backdrop-blur-xl sm:px-6 lg:px-8">
             <button type="button" onClick={() => setMobileOpen(true)} className="rounded-xl p-2 text-encre/60 hover:bg-sable-100 lg:hidden" aria-label="Ouvrir le menu"><Icon path="M4 6h16M4 12h16M4 18h16" size={20} /></button>
-            <div className="min-w-0 flex-1"><p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ocre">CasaTour / Administration</p><p className="mt-0.5 truncate text-[0.95rem] font-bold text-encre">Vue d’ensemble</p></div>
+            <div className="min-w-0 flex-1"><p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ocre">KasaConnect / Administration</p><p className="mt-0.5 truncate text-[0.95rem] font-bold text-encre">Vue d’ensemble</p></div>
             <div className="hidden md:block"><div className="relative"><Icon path="M11 4a7 7 0 107 7 7 7 0 00-7-7zM16 16l4 4" size={16} /><input type="search" placeholder="Rechercher dans la console" className="w-60 rounded-xl border border-encre/10 bg-sable-50 py-2.5 pl-10 pr-4 text-[0.75rem] text-encre outline-none transition focus:w-72 focus:border-cuivre/40 focus:bg-surface focus:ring-4 focus:ring-cuivre/10" /></div></div>
             <div className="flex shrink-0 items-center gap-1.5">
               <button type="button" className="relative rounded-xl p-2.5 text-encre/50 transition hover:bg-sable-100 hover:text-encre" aria-label="Notifications"><Icon path="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" /><span className="absolute right-2 top-2 h-2 w-2 rounded-full border-2 border-surface bg-cuivre" /></button>

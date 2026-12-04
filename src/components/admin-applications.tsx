@@ -67,8 +67,8 @@ export function AdminApplications() {
     // Envoi de l'e-mail de notification (fire-and-forget)
     if (candidature && (statut === "acceptee" || statut === "refusee")) {
       const sujet = statut === "acceptee"
-        ? "Candidature acceptée — CasaTour"
-        : "Candidature refusée — CasaTour";
+        ? "Candidature acceptée — KasaConnect"
+        : "Candidature refusée — KasaConnect";
       const messageEmail = statut === "acceptee"
         ? `Votre candidature pour le statut ${candidature.metier} à ${candidature.ville} a été acceptée. Vous pouvez maintenant accéder à votre espace professionnel.`
         : `Votre candidature pour le statut ${candidature.metier} à ${candidature.ville} a été refusée. N'hésitez pas à nous contacter pour plus d'informations.`;

@@ -15,7 +15,7 @@ export function AssistantChat({ hauteur = "h-[30rem]" }: { hauteur?: string }) {
   const { t } = useLangue();
   const { messages, reflechit, envoyer } = useAssistant(
     t(
-      "Bonjour ! Je suis l'assistant CasaTour. Je peux vous aider à préparer un séjour en Casamance : destinations, guides, hébergements, artisanat, réservation. Que cherchez-vous ?",
+      "Bonjour ! Je suis l'assistant KasaConnect. Je peux vous aider à préparer un séjour en Casamance : destinations, guides, hébergements, artisanat, réservation. Que cherchez-vous ?",
     ),
   );
   const [saisie, setSaisie] = useState("");
@@ -45,7 +45,7 @@ export function AssistantChat({ hauteur = "h-[30rem]" }: { hauteur?: string }) {
             </svg>
           </span>
           <div>
-            <p className="font-display text-base leading-none">{t("Assistant CasaTour")}</p>
+            <p className="font-display text-base leading-none">{t("Assistant KasaConnect")}</p>
             <p className="mt-1 text-[0.625rem] text-sable/60">
               {t("Réponses générées par intelligence artificielle")}
             </p>

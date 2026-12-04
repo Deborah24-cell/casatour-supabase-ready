@@ -21,7 +21,7 @@ import {
 export const metadata: Metadata = {
   title: "Espace modérateur",
   description:
-    "Espace modérateur CasaTour : consultation des candidatures professionnelles et suivi de la modération.",
+    "Espace modérateur KasaConnect : consultation des candidatures professionnelles et suivi de la modération.",
 };
 
 type Statut = "en_attente" | "acceptee" | "refusee" | "complement";
@@ -296,7 +296,7 @@ export default async function EspaceModerateurPage() {
         </p>
       </EspacePanel>
 
-      <EspacePanel id="compte" titre="Mon compte" sousTitre="Informations rattachées à votre session CasaTour.">
+      <EspacePanel id="compte" titre="Mon compte" sousTitre="Informations rattachées à votre session KasaConnect.">
         <dl className="grid grid-cols-1 gap-px bg-encre/8 sm:grid-cols-2">
           {[
             ["Nom", nomComplet],

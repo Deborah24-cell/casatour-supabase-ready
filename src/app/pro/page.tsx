@@ -47,7 +47,7 @@ export default function ProPage() {
               Votre activité mérite d&apos;être trouvée
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-sable/70 sm:text-[0.9375rem]">
-              CasaTour réunit les voyageurs qui cherchent une Casamance authentique et les
+              KasaConnect réunit les voyageurs qui cherchent une Casamance authentique et les
               professionnels qui la font vivre. Un statut vérifié, des demandes qualifiées et des
               outils simples pour gérer vos réservations et vos ventes.
             </p>
@@ -96,7 +96,7 @@ export default function ProPage() {
                 {
                   titre: "Vous êtes payé",
                   texte:
-                    "Le client paie après votre acceptation, dans les 24 h. Le récapitulatif distingue la prestation, les frais du prestataire, les taxes et la commission CasaTour.",
+                    "Le client paie après votre acceptation, dans les 24 h. Le récapitulatif distingue la prestation, les frais du prestataire, les taxes et la commission KasaConnect.",
                 },
               ].map((etape, index) => (
                 <li key={etape.titre} className="flex gap-4">
@@ -132,7 +132,7 @@ export default function ProPage() {
         <aside className="rounded-3xl border border-encre/10 bg-surface p-5 shadow-sm sm:p-7 lg:sticky lg:top-24">
           <p className="eyebrow">Demande de statut</p>
           <h2 className="mt-2 font-display text-2xl leading-tight text-vert">
-            Rejoindre CasaTour
+            Rejoindre KasaConnect
           </h2>
           <p className="mt-2 text-[0.75rem] leading-relaxed text-encre/55">
             Quelques informations suffisent pour ouvrir le dossier. Les justificatifs seront ajoutés

@@ -110,7 +110,7 @@ export default function GastronomiePage() {
               Les prix sont donnés sur place
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-sable/65">
-              CasaTour n&apos;affiche aucun tarif inventé : le prix d&apos;un plat dépend du
+              KasaConnect n&apos;affiche aucun tarif inventé : le prix d&apos;un plat dépend du
               restaurant, du marché du jour et de la saison. Demandez la carte sur place, ou
               contactez l&apos;établissement depuis sa fiche.
             </p>

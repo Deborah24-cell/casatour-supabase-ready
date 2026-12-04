@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/contact-form";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contacter CasaTour : réservation, compte, statut professionnel, partenariat ou signalement de contenu.",
+    "Contacter KasaConnect : réservation, compte, statut professionnel, partenariat ou signalement de contenu.",
 };
 
 const motifs = [
@@ -50,7 +50,7 @@ export default function ContactPage() {
           <div className="mt-5 max-w-2xl">
             <p className="eyebrow">Contact</p>
             <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-vert sm:text-5xl">
-              Écrire à CasaTour
+              Écrire à KasaConnect
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-encre/60 sm:text-[0.9375rem]">
               Une question sur une réservation, un compte professionnel ou un contenu publié ?

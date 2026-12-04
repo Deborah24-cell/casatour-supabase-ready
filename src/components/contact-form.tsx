@@ -37,7 +37,7 @@ export function ContactForm({ sujetDefaut = "" }: { sujetDefaut?: string }) {
       <div className="rounded-xl bg-sauge p-4 text-[0.8125rem] leading-relaxed text-vert-600">
         <p className="font-bold text-vert">Message envoyé</p>
         <p className="mt-1.5">
-          Votre demande est enregistrée. L’équipe CasaTour pourra la traiter et vous répondre à
+          Votre demande est enregistrée. L’équipe KasaConnect pourra la traiter et vous répondre à
           l’adresse indiquée, généralement sous cinq jours ouvrables.
         </p>
         <button

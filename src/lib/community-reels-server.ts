@@ -32,7 +32,7 @@ export async function chargerReels(): Promise<Reel[]> {
       id: ligne.id,
       userId: ligne.user_id,
       auteur: ligne.auteur,
-      role: ligne.role ?? "Membre CasaTour",
+      role: ligne.role ?? "Membre KasaConnect",
       initiales: ligne.initiales ?? ligne.auteur.slice(0, 2).toUpperCase(),
       texte: ligne.texte ?? "",
       lieu: ligne.lieu ?? "Casamance",

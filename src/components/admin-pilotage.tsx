@@ -108,7 +108,7 @@ export function AdminPilotage({
           <thead>
             <tr className="border-b border-encre/10 text-[0.5625rem] uppercase tracking-[0.1em] text-encre/40">
               <th className="px-4 py-2.5 font-semibold">Catégorie</th>
-              <th className="px-4 py-2.5 text-right font-semibold">Taux CasaTour</th>
+              <th className="px-4 py-2.5 text-right font-semibold">Taux KasaConnect</th>
             </tr>
           </thead>
           <tbody>
