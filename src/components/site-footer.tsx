@@ -41,6 +41,9 @@ const colonnes = [
   },
 ];
 
+// Réactiver la Newsletter en passant cette valeur à true.
+const showNewsletter = false;
+
 export function SiteFooter() {
   const { t } = useLangue();
 
@@ -72,12 +75,14 @@ export function SiteFooter() {
             {t("Casamance, Sénégal · Version de démonstration")}
           </p>
 
-          <div className="mt-7 max-w-sm">
-            <p className="text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-ocre-400">
-              {t("Newsletter")}
-            </p>
-            <NewsletterForm />
-          </div>
+          {showNewsletter && (
+            <div className="mt-7 max-w-sm">
+              <p className="text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-ocre-400">
+                {t("Newsletter")}
+              </p>
+              <NewsletterForm />
+            </div>
+          )}
 
           <div className="mt-8 flex items-center gap-4 rounded-2xl border border-sable/15 bg-white/5 p-4 sm:max-w-sm">
             <Image
