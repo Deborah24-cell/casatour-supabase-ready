@@ -88,6 +88,23 @@ Les paliers gratuits ont des limites de débit et peuvent utiliser les données 
 
 Sans clé, la page et le widget affichent « Configuration requise » et un bandeau explicatif ; toute question reçoit une réponse d’erreur (HTTP 503). Ajoutez la clé dans `.env.local`, puis redémarrez. Ne versionnez jamais `.env.local`.
 
+## Mise à jour (pour les membres de l'équipe)
+
+Pour récupérer la dernière version du site après une modification poussée par un autre membre :
+
+```bash
+git fetch origin
+git checkout main
+git pull origin main
+rm -rf .next
+npm ci
+npm run dev
+```
+
+Puis dans le navigateur : `Ctrl+F5` (ou vider le cache) pour forcer le rechargement du bundle.
+
+> ⚠️ Ne travaillez pas sur la branche `milestone/supabase` (supprimée) : elle contenait un jalon Supabase obsolète. La branche de référence est `main`.
+
 ## Commandes
 
 ```bash
