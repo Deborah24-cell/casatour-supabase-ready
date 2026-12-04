@@ -150,19 +150,19 @@ export function SiteHeader() {
                   href="/tableau-de-bord"
                   aria-label={t("Mon espace")}
                   title={t("Mon espace")}
-                  className="hidden h-9 w-9 items-center justify-center rounded-full border border-sable/25 text-sable transition-colors hover:bg-ivoire/10 hover:text-white xl:flex"
+                  className="hidden h-9 w-9 items-center justify-center rounded-full border border-sable/25 text-sable transition-colors hover:bg-ivoire/10 hover:text-white lg:flex"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.7" />
                     <path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
                   </svg>
                 </Link>
-                <LogoutButton className="hidden whitespace-nowrap text-[0.8125rem] font-semibold text-sable/60 transition-colors hover:text-white xl:block" />
+                <LogoutButton className="hidden whitespace-nowrap text-[0.8125rem] font-semibold text-sable/60 transition-colors hover:text-white lg:block" />
               </>
             ) : (
               <Link
                 href="/connexion"
-                className="hidden whitespace-nowrap text-[0.8125rem] font-semibold text-sable/75 transition-colors hover:text-white xl:block"
+                className="hidden whitespace-nowrap text-[0.8125rem] font-semibold text-sable/75 transition-colors hover:text-white lg:block"
               >
                 {t("Se connecter")}
               </Link>
@@ -181,6 +181,26 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
+            {connecte ? (
+              <Link
+                href="/tableau-de-bord"
+                aria-label={t("Mon espace")}
+                title={t("Mon espace")}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-sable/25 text-sable transition-colors hover:bg-ivoire/10 hover:text-white"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.7" />
+                  <path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                </svg>
+              </Link>
+            ) : (
+              <Link
+                href="/connexion"
+                className="flex h-11 items-center justify-center rounded-full border border-sable/25 px-3 text-sm font-semibold text-sable transition-colors hover:bg-ivoire/10 hover:text-white"
+              >
+                {t("Se connecter")}
+              </Link>
+            )}
             <button
               type="button"
               onClick={() => setOuvert((v) => !v)}
