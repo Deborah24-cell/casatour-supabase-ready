@@ -739,6 +739,17 @@ export function Feed({ publications }: { publications: Publication[] }) {
         onSubmit={publier}
         className="scroll-mt-24 rounded-xl border border-encre/10 bg-surface p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
       >
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-vert px-2.5 py-1 text-[0.625rem] font-semibold text-white">
+            Publication · permanente
+          </span>
+          <Link
+            href="/reels"
+            className="rounded-full border border-encre/12 px-2.5 py-1 text-[0.625rem] font-semibold text-encre/55 transition hover:border-ocre/40 hover:text-ocre"
+          >
+            Créer un Reel · 24 h
+          </Link>
+        </div>
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ocre-100 text-[0.75rem] font-semibold text-ocre">
             VS

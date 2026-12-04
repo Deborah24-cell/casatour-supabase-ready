@@ -51,6 +51,11 @@ const liens: Lien[] = [
     label: "Carte",
     icone: "M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5zM9 4v13M15 6.5v13",
   },
+  {
+    href: "/reels",
+    label: "Reels",
+    icone: "M8 5v14l11-7z",
+  },
 ];
 
 const secondaires = [
@@ -148,7 +153,8 @@ export function SiteHeader() {
                       : "text-sable/70 hover:bg-ivoire/10 hover:text-sable"
                   }`}
                 >
-                  {t(lien.label)}
+                  <span className="hidden xl:inline">{t(lien.label)}</span>
+                  <span className="xl:hidden">{t(lien.court ?? lien.label)}</span>
                 </Link>
               );
             })}
@@ -189,7 +195,6 @@ export function SiteHeader() {
                     <path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
                   </svg>
                 </Link>
-                <LogoutButton className="hidden whitespace-nowrap text-[0.8125rem] font-semibold text-sable/60 transition-colors hover:text-white lg:block" />
               </>
             ) : (
               <Link

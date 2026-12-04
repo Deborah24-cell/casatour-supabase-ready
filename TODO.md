@@ -53,3 +53,22 @@ Les cases non cochées indiquent le travail restant. Les vérifications en condi
 - [x] Configuration par défaut de l’assistant alignée sur Groq et documentée.
 - [ ] Vérifier en conditions réelles les sept scripts SQL sur un projet Supabase de test.
 - [ ] Vérifier `npm audit` après mise à jour non majeure des dépendances.
+
+## Navigation, compte et redirections
+- [x] Le premier élément du menu est « Accueil » pour un visiteur et « Communauté » pour un compte connecté (desktop, barre mobile basse, tiroir mobile).
+- [x] « Se connecter » reste juste avant « Devenir pro » ; « Devenir pro » est conservé.
+- [x] Icône de profil (desktop et mobile) vers `/tableau-de-bord`, qui redirige selon le rôle serveur (`espacePourProfil`).
+- [x] Reels ajouté à la navigation principale desktop (libellés courts sous `xl` pour ne pas comprimer la barre).
+- [x] Déconnexion : la session Supabase est invalidée avant toute redirection ; en cas d'échec, aucune redirection n'est faite et un message d'erreur s'affiche.
+- [x] Redirection `?redirect=` validée (chemin interne uniquement) et message dynamique sur `/connexion`.
+- [ ] Vérifier en conditions réelles le cycle complet : connexion → Communauté → navigation → espace personnel → déconnexion.
+
+## Publications et Reels
+- [x] Publications photo/vidéo persistées, sans expiration, suppressibles par l'auteur (confirmation + Storage) ou par l'administration.
+- [x] Modération des publications dans `/admin#communaute` (liste des 30 dernières, suppression avec nettoyage des fichiers).
+- [x] Reels : `expires_at` calculé en base (+24 h), non modifiable côté client, exclus du fil dès expiration.
+- [x] Choix explicite « Publication · permanente » / « Reel · 24 h » dans le fil et sur `/reels`.
+- [x] Bucket Reels privé : URL signées d'une heure, délivrées seulement pour un Reel actif (migration `0013`).
+- [x] Nettoyage physique planifié (`vercel.json`, `CRON_SECRET`) et déclenchable par un administrateur.
+- [ ] Exécuter la migration `0013` sur le projet Supabase et vérifier qu'un Reel expiré renvoie bien une erreur sur son ancienne URL.
+- [ ] Vérifier en conditions réelles : publication > 24 h toujours visible, suppression croisée refusée, Reel expiré inaccessible, suppression d'un Reel sans impact sur une publication.

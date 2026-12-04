@@ -9,6 +9,7 @@ import { AdminShell } from "@/components/admin-shell";
 import { AdminEquipe } from "@/components/admin-equipe";
 import { AdminRealtimeRefresher } from "@/components/admin-realtime-refresher";
 import { AdminPilotage, type Commission, type EntreeJournal } from "@/components/admin-pilotage";
+import { AdminModerationPublications } from "@/components/admin-moderation-publications";
 import {
   MAX_SOUS_ADMIN,
   espaceProDisponible,
@@ -355,8 +356,12 @@ export default async function AdminPage() {
       <section id="communaute" className="scroll-mt-24 rounded-2xl border border-encre/8 bg-surface p-5 shadow-[0_2px_8px_rgba(16,42,67,0.04)]">
         <h2 className="text-[0.9375rem] font-semibold text-encre">Communauté</h2>
         <p className="mt-1 text-[0.75rem] text-encre/45">
-          {totalPublications.count ?? 0} publication(s) dans le fil. La modération se fait depuis la section Signalements.
+          {totalPublications.count ?? 0} publication(s) dans le fil. Supprimer une publication retire
+          aussi ses photos et sa vidéo du stockage.
         </p>
+        <div className="mt-4">
+          <AdminModerationPublications />
+        </div>
       </section>
 
       <section id="reels" className="scroll-mt-24 rounded-2xl border border-encre/8 bg-surface p-5 shadow-[0_2px_8px_rgba(16,42,67,0.04)]">

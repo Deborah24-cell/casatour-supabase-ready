@@ -8,7 +8,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-type ReelRow = { id: string; media_url: string };
+type ReelRow = { id: string; media_url: string; media_path: string | null };
 
 function cheminStorage(url: string) {
   try {
@@ -26,7 +26,7 @@ async function nettoyer(supabase: SupabaseClient) {
   const maintenant = new Date().toISOString();
   const { data: expires, error } = await supabase
     .from("community_reels")
-    .select("id, media_url")
+    .select("id, media_url, media_path")
     .lt("expires_at", maintenant);
   if (error) return { erreur: error.message, supprimes: 0 };
 
@@ -35,7 +35,7 @@ async function nettoyer(supabase: SupabaseClient) {
   if (ids.length === 0) return { supprimes: 0 };
 
   const chemins = lignes
-    .map((r) => cheminStorage(r.media_url))
+    .map((r) => r.media_path ?? cheminStorage(r.media_url))
     .filter((c): c is string => Boolean(c));
 
   if (chemins.length > 0) {
@@ -48,14 +48,25 @@ async function nettoyer(supabase: SupabaseClient) {
   return { supprimes: ids.length };
 }
 
-export async function POST(request: Request) {
+/** Secret fourni soit par l'en-tête dédié, soit par « Authorization: Bearer » (Vercel Cron). */
+function secretFourni(request: Request) {
+  const dedie = request.headers.get("x-cron-secret")?.trim();
+  if (dedie) return dedie;
+  const autorisation = request.headers.get("authorization")?.trim() ?? "";
+  const prefixe = "bearer ";
+  return autorisation.toLowerCase().startsWith(prefixe)
+    ? autorisation.slice(prefixe.length).trim()
+    : null;
+}
+
+async function traiter(request: Request) {
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ erreur: "supabase non configure" }, { status: 503 });
   }
 
   const { url } = getSupabaseConfig();
   const cronSecret = process.env.CRON_SECRET?.trim() || process.env.REELS_CLEANUP_SECRET?.trim();
-  const fourni = request.headers.get("x-cron-secret")?.trim();
+  const fourni = secretFourni(request);
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
   const modeCron = Boolean(cronSecret && fourni === cronSecret && serviceRoleKey);
@@ -90,4 +101,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ erreur: "Erreur interne" }, { status: 500 });
   }
   return NextResponse.json({ supprimes: resultat.supprimes, mode: "admin" });
+}
+
+/** Tâche planifiée (Vercel Cron) : Authorization: Bearer $CRON_SECRET. */
+export async function GET(request: Request) {
+  return traiter(request);
+}
+
+export async function POST(request: Request) {
+  return traiter(request);
 }

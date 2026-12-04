@@ -27,6 +27,7 @@ Exécutez ensuite les scripts SQL dans cet ordre, depuis **Supabase > SQL Editor
 11. `supabase/migrations/0011_categories_et_pieces_professionnels.sql` — catégories professionnelles, statut des pièces et suivi administratif ;
 12. `supabase/migrations/0012_durcissement_fiche_prestataire.sql` — restriction de la création de fiche prestataire aux candidatures acceptées.
 13. `supabase/migrations/0012_messagerie_notifications_culture.sql` — conversations privées, pièces jointes, blocage, préférences de notification et tables Culture.
+14. `supabase/migrations/0013_reels_prives_et_moderation_medias.sql` — bucket Reels privé (URL signées), nettoyage et modération des médias.
 
 Chaque script est idempotent et peut être relancé. Pour un nouveau projet, il faut donc exécuter tous ces fichiers, pas seulement `schema.sql`.
 
@@ -127,6 +128,19 @@ Les publications du fil sont persistées dans `public.community_posts` et leurs 
 - Avec `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`, un utilisateur connecté peut publier du texte, jusqu’à quatre photos et une vidéo : les fichiers sont envoyés dans `communaute/<user_id>/…`, la ligne est insérée dans la table, puis le fil recharge les publications au chargement de la page.
 - Sans ces variables, le fil reste en mode démonstration et les publications ne survivent pas au rechargement.
 - Les stories du fil ouvrent directement le média partagé (image, vidéo ou audio) en plein écran, avec progression et navigation, au lieu de renvoyer vers la publication.
+
+### Publications permanentes et Reels éphémères
+
+Les deux contenus sont **indépendants** et n’apparaissent jamais l’un dans l’autre :
+
+- **Publication** (`community_posts`, bucket `communaute`) : photos et vidéos sans limite de durée, supprimables par l’auteur (avec confirmation et nettoyage Storage) ou par l’administration depuis `/admin#communaute`.
+- **Reel** (`community_reels`, bucket `reels`) : `expires_at` est calculé en base à la publication (+ 24 h) et ne peut pas être modifié par le client (`revoke update` + trigger de verrouillage). Le fil n’affiche que les Reels dont `expires_at > now()` ; le compte à rebours est calculé à partir de cette date.
+
+Depuis la migration `0013`, le bucket `reels` est **privé** : les médias sont servis par des URL signées d’une heure, délivrées uniquement tant que le Reel est actif (ou à son auteur et à l’administration). Un Reel expiré n’est donc plus accessible par son URL directe.
+
+Le fil et `/reels` proposent chacun un choix explicite entre « Publication · permanente » et « Reel · 24 h ».
+
+Nettoyage physique : `POST` ou `GET /api/reels/cleanup` supprime les fichiers et les lignes expirés. La tâche est planifiée par `vercel.json` (tous les jours à 03:00) et authentifiée par `Authorization: Bearer $CRON_SECRET`, ce qui exige `SUPABASE_SERVICE_ROLE_KEY` côté serveur. Un administrateur peut aussi la déclencher manuellement depuis sa session.
 
 ## Messagerie, notifications et Culture
 

@@ -8,6 +8,7 @@ export type Reel = {
   lieu: string;
   visibilite: string;
   mediaUrl: string;
+  mediaPath?: string;
   mediaType: "image" | "video";
   createdAt: string;
   expiresAt: string;

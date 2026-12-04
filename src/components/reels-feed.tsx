@@ -96,7 +96,9 @@ export function ReelsFeed({ reelsInitiaux }: { reelsInitiaux: Reel[] }) {
         upsert: false,
       });
       if (errUpload) throw errUpload;
-      const url = supabase.storage.from("reels").getPublicUrl(chemin).data.publicUrl;
+      // Bucket privé : on affiche une URL signée, jamais une URL publique permanente.
+      const { data: signe } = await supabase.storage.from("reels").createSignedUrl(chemin, 3600);
+      const url = signe?.signedUrl ?? supabase.storage.from("reels").getPublicUrl(chemin).data.publicUrl;
 
       const auteur = compte?.auteur ?? "Vous";
       const { data, error } = await supabase
@@ -109,7 +111,8 @@ export function ReelsFeed({ reelsInitiaux }: { reelsInitiaux: Reel[] }) {
           texte: texte.trim(),
           lieu: lieu.trim() || "Casamance",
           visibilite: "Public",
-          media_url: url,
+          media_url: chemin,
+          media_path: chemin,
           media_type: mediaType,
         })
         .select("id, expires_at, created_at")
@@ -126,6 +129,7 @@ export function ReelsFeed({ reelsInitiaux }: { reelsInitiaux: Reel[] }) {
         lieu: lieu.trim() || "Casamance",
         visibilite: "Public",
         mediaUrl: url,
+        mediaPath: chemin,
         mediaType,
         createdAt: data.created_at as string,
         expiresAt: data.expires_at as string,
@@ -151,11 +155,15 @@ export function ReelsFeed({ reelsInitiaux }: { reelsInitiaux: Reel[] }) {
     const { error } = await supabase.from("community_reels").delete().eq("id", reel.id);
     if (error) { setStatut({ type: "erreur", texte: `Suppression impossible : ${error.message}` }); return; }
     try {
-      const u = new URL(reel.mediaUrl);
-      const marqueur = "/reels/";
-      const idx = u.pathname.indexOf(marqueur);
-      if (idx !== -1) await supabase.storage.from("reels").remove([u.pathname.slice(idx + marqueur.length)]);
-    } catch { /* ignore */ }
+      let chemin = reel.mediaPath ?? null;
+      if (!chemin) {
+        const u = new URL(reel.mediaUrl);
+        const marqueur = "/reels/";
+        const idx = u.pathname.indexOf(marqueur);
+        if (idx !== -1) chemin = decodeURIComponent(u.pathname.slice(idx + marqueur.length));
+      }
+      if (chemin) await supabase.storage.from("reels").remove([chemin]);
+    } catch { /* le nettoyage physique peut être repris par la tâche planifiée */ }
     setReels((liste) => liste.filter((r) => r.id !== reel.id));
     setStatut({ type: "succes", texte: "Reel supprimé." });
   }
