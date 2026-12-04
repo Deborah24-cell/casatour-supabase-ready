@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { categories } from "@/lib/data";
 import { useLangue } from "@/lib/i18n";
 
@@ -10,6 +10,28 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
   const { t } = useLangue();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
+  const [ouvert, setOuvert] = useState(false);
+  const conteneurRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!ouvert) return;
+    const fermer = (e: MouseEvent) => {
+      if (conteneurRef.current && !conteneurRef.current.contains(e.target as Node)) {
+        setOuvert(false);
+      }
+    };
+    const echap = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOuvert(false);
+    };
+    document.addEventListener("mousedown", fermer);
+    document.addEventListener("keydown", echap);
+    return () => {
+      document.removeEventListener("mousedown", fermer);
+      document.removeEventListener("keydown", echap);
+    };
+  }, [ouvert]);
+
+  const libelleCat = cat ? t(cat) : t("Toutes les catégories");
 
   return (
     <form
@@ -53,7 +75,10 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
         </span>
       </label>
 
-      <label className="flex min-w-0 items-center gap-3 rounded-xl bg-surface/95 px-3 py-2.5 transition-colors focus-within:bg-surface sm:px-4">
+      <div
+        ref={conteneurRef}
+        className="relative flex min-w-0 items-center gap-3 rounded-xl bg-surface/95 px-3 py-2.5 transition-colors sm:px-4"
+      >
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ocre-100 text-ocre">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
@@ -68,33 +93,68 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
           <span className="mb-1 block text-[0.625rem] font-bold uppercase tracking-[0.12em] text-vert/65">
             {t("Type de découverte")}
           </span>
-          <div className="relative flex min-w-0 items-center">
-            <select
-              name="cat"
-              value={cat}
-              onChange={(e) => setCat(e.target.value)}
-              className="w-full min-w-0 cursor-pointer appearance-none bg-transparent pr-6 text-sm text-encre outline-none"
-            >
-              <option value="">{t("Toutes les catégories")}</option>
-              {categories.map((categorie) => (
-                <option key={categorie} value={categorie}>
-                  {t(categorie)}
-                </option>
-              ))}
-            </select>
+          <button
+            type="button"
+            onClick={() => setOuvert((v) => !v)}
+            aria-haspopup="listbox"
+            aria-expanded={ouvert}
+            className="flex w-full min-w-0 items-center justify-between gap-2 bg-transparent text-left text-sm text-encre outline-none"
+          >
+            <span className="truncate">{libelleCat}</span>
             <svg
               width="12"
               height="12"
               viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 text-vert/70"
+              className={`shrink-0 text-vert/70 transition-transform ${ouvert ? "rotate-180" : ""}`}
             >
               <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          </div>
+          </button>
         </span>
-      </label>
+
+        {ouvert && (
+          <ul
+            role="listbox"
+            className="absolute left-0 right-0 top-full z-50 mt-2 max-h-64 overflow-y-auto rounded-2xl border border-encre/10 bg-surface py-1.5 shadow-[0_20px_60px_-24px_rgba(10,44,33,0.45)] ring-1 ring-encre/8"
+          >
+            <li
+              role="option"
+              aria-selected={cat === ""}
+              onClick={() => {
+                setCat("");
+                setOuvert(false);
+              }}
+              className={`cursor-pointer px-4 py-2.5 text-sm transition-colors ${
+                cat === ""
+                  ? "bg-vert text-sable font-semibold"
+                  : "text-encre hover:bg-sauge/60"
+              }`}
+            >
+              {t("Toutes les catégories")}
+            </li>
+            {categories.map((categorie) => (
+              <li
+                key={categorie}
+                role="option"
+                aria-selected={cat === categorie}
+                onClick={() => {
+                  setCat(categorie);
+                  setOuvert(false);
+                }}
+                className={`cursor-pointer px-4 py-2.5 text-sm transition-colors ${
+                  cat === categorie
+                    ? "bg-vert text-sable font-semibold"
+                    : "text-encre hover:bg-sauge/60"
+                }`}
+              >
+                {t(categorie)}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
       {!compact && (
         <label className="flex min-w-0 items-center gap-3 rounded-xl bg-surface/95 px-3 py-2.5 transition-colors focus-within:bg-surface sm:px-4">
@@ -106,7 +166,7 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
           </span>
           <span className="min-w-0 flex-1">
             <span className="mb-1 block text-[0.625rem] font-bold uppercase tracking-[0.12em] text-vert/65">
-              Période
+              {t("Période")}
             </span>
             <input
               type="text"
@@ -126,4 +186,4 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
       </button>
     </form>
   );
-}
+}
