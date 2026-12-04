@@ -23,6 +23,44 @@ alter table public.profiles
 
 -- 3. Fonctions d'autorisation ------------------------------------------------
 
+-- Mise à jour de is_moderator() pour tenir compte de est_actif (suspension).
+create or replace function public.is_moderator()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid()
+      and role in ('moderateur', 'administrateur')
+      and est_actif
+  );
+$$;
+revoke all on function public.is_moderator() from public;
+grant execute on function public.is_moderator() to authenticated;
+
+-- Mise à jour de is_admin() pour tenir compte de est_actif (suspension).
+-- Les policies existantes qui référencent is_admin() bénéficient automatiquement
+-- de cette vérification, car elles appellent la fonction à l'exécution.
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid()
+      and role = 'administrateur'
+      and est_actif
+  );
+$$;
+revoke all on function public.is_admin() from public;
+grant execute on function public.is_admin() to authenticated;
+
 create or replace function public.is_admin_principal()
 returns boolean
 language sql

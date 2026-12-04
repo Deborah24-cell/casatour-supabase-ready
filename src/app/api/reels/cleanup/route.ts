@@ -63,7 +63,10 @@ export async function POST(request: Request) {
   if (modeCron && serviceRoleKey) {
     const supabase = createClient(url, serviceRoleKey, { auth: { persistSession: false } });
     const resultat = await nettoyer(supabase);
-    if (resultat.erreur) return NextResponse.json({ erreur: resultat.erreur }, { status: 500 });
+    if (resultat.erreur) {
+      console.error("[Reels cleanup] Erreur:", resultat.erreur);
+      return NextResponse.json({ erreur: "Erreur interne" }, { status: 500 });
+    }
     return NextResponse.json({ supprimes: resultat.supprimes, mode: "cron" });
   }
 
@@ -74,14 +77,17 @@ export async function POST(request: Request) {
 
   const { data: profil } = await client
     .from("profiles")
-    .select("role")
+    .select("role, est_actif")
     .eq("id", user.id)
     .maybeSingle();
-  if (profil?.role !== "administrateur") {
+  if (profil?.role !== "administrateur" || profil?.est_actif === false) {
     return NextResponse.json({ erreur: "acces refuse" }, { status: 403 });
   }
 
   const resultat = await nettoyer(client);
-  if (resultat.erreur) return NextResponse.json({ erreur: resultat.erreur }, { status: 500 });
+  if (resultat.erreur) {
+    console.error("[Reels cleanup] Erreur:", resultat.erreur);
+    return NextResponse.json({ erreur: "Erreur interne" }, { status: 500 });
+  }
   return NextResponse.json({ supprimes: resultat.supprimes, mode: "admin" });
 }

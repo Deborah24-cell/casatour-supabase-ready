@@ -34,14 +34,14 @@ export function ReelsFeed({ reelsInitiaux }: { reelsInitiaux: Reel[] }) {
       setUtilisateurId(u.id);
       const { data: profil } = await supabase
         .from("profiles")
-        .select("prenom, nom, role")
+        .select("prenom, nom, role, est_actif")
         .eq("id", u.id)
         .maybeSingle();
       const nomComplet = [profil?.prenom, profil?.nom].filter(Boolean).join(" ").trim();
       const auteur = nomComplet || u.email?.split("@")[0] || "Vous";
       if (!annule) {
         setCompte({ auteur, initiales: auteur.split(" ").slice(0, 2).map((m) => m[0]).join("").toUpperCase() });
-        if (profil?.role === "administrateur") setEstAdmin(true);
+        if (profil?.role === "administrateur" && profil?.est_actif !== false) setEstAdmin(true);
       }
     });
     return () => { annule = true; };
@@ -67,7 +67,7 @@ export function ReelsFeed({ reelsInitiaux }: { reelsInitiaux: Reel[] }) {
     const fichier = e.target.files?.[0];
     e.target.value = "";
     if (!fichier) return;
-    if (fichier.size > 60 * 1024 * 1024) { setMediaErreur("Fichier trop volumineux (60 Mo max)."); return; }
+    if (fichier.size > 50 * 1024 * 1024) { setMediaErreur("Fichier trop volumineux (50 Mo max)."); return; }
     if (media) URL.revokeObjectURL(media);
     setMedia(URL.createObjectURL(fichier));
     setMediaFichier(fichier);

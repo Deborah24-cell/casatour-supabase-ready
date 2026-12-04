@@ -10,6 +10,7 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
   const { t } = useLangue();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
+  const [periode, setPeriode] = useState("");
   const [ouvert, setOuvert] = useState(false);
   const conteneurRef = useRef<HTMLDivElement>(null);
 
@@ -40,6 +41,7 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
         const params = new URLSearchParams();
         if (q.trim()) params.set("q", q.trim());
         if (cat) params.set("cat", cat);
+        if (periode.trim()) params.set("periode", periode.trim());
         router.push(`/destinations${params.size ? `?${params.toString()}` : ""}`);
       }}
       className={`grid gap-2 rounded-2xl border border-encre/10 bg-surface p-2.5 shadow-[0_20px_60px_-32px_rgba(10,44,33,0.55)] ring-1 ring-encre/8 sm:rounded-3xl sm:p-3 ${
@@ -169,7 +171,10 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
               {t("Période")}
             </span>
             <input
+              name="periode"
               type="text"
+              value={periode}
+              onChange={(e) => setPeriode(e.target.value)}
               placeholder="Novembre → mai"
               className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-encre/45"
             />

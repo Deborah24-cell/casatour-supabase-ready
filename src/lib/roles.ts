@@ -189,16 +189,16 @@ function estPermission(valeur: string): valeur is Permission {
 }
 
 export function estAdministrateur(profil: ProfilAcces): boolean {
-  return normaliserRole(profil?.role) === "administrateur";
+  return normaliserRole(profil?.role) === "administrateur" && profil?.est_actif !== false;
 }
 
 export function estModerateur(profil: ProfilAcces): boolean {
-  return normaliserRole(profil?.role) === "moderateur";
+  return normaliserRole(profil?.role) === "moderateur" && profil?.est_actif !== false;
 }
 
 /** Seul l'administrateur principal (et non un modérateur) a les droits globaux. */
 export function estAdminPrincipal(profil: ProfilAcces): boolean {
-  return estAdministrateur(profil);
+  return estAdministrateur(profil) && profil?.est_actif !== false;
 }
 
 /**

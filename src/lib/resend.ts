@@ -6,6 +6,16 @@ const resend = process.env.RESEND_API_KEY
 
 const EXPEDITEUR = process.env.RESEND_FROM_EMAIL || "KasaConnect <onboarding@resend.dev>";
 
+/** Échappe les caractères HTML dangereux pour prévenir l'injection. */
+function echapperHtml(valeur: string): string {
+  return valeur
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export interface EmailReservation {
   clientEmail: string;
   clientNom: string;
@@ -45,7 +55,7 @@ export async function envoyerEmailBienvenue(email: string, prenom: string) {
       subject: "Bienvenue sur KasaConnect !",
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-          <h1 style="color: #102a43;">Bienvenue sur KasaConnect, ${prenom} !</h1>
+          <h1 style="color: #102a43;">Bienvenue sur CasaTour, ${echapperHtml(prenom)} !</h1>
           <p>Merci de vous être inscrit(e). Votre compte est maintenant actif.</p>
           <p>Explorez les destinations de la Casamance, réservez vos séjours et découvrez les artisans locaux.</p>
           <p style="margin-top: 24px;">
@@ -78,17 +88,17 @@ export async function envoyerEmailConfirmationReservation(params: EmailReservati
     const { data, error } = await resend.emails.send({
       from: EXPEDITEUR,
       to: params.clientEmail,
-      subject: `Confirmation de votre réservation — ${params.offre}`,
+      subject: `Confirmation de votre réservation — ${echapperHtml(params.offre)}`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
           <h1 style="color: #102a43;">Réservation confirmée</h1>
-          <p>Bonjour ${params.clientNom},</p>
+          <p>Bonjour ${echapperHtml(params.clientNom)},</p>
           <p>Votre demande de réservation a bien été enregistrée :</p>
           <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
-            <tr><td style="padding: 8px; font-weight: bold;">Offre</td><td style="padding: 8px;">${params.offre}</td></tr>
-            <tr><td style="padding: 8px; font-weight: bold;">Destination</td><td style="padding: 8px;">${params.destination}</td></tr>
-            <tr><td style="padding: 8px; font-weight: bold;">Arrivée</td><td style="padding: 8px;">${params.dateArrivee}</td></tr>
-            <tr><td style="padding: 8px; font-weight: bold;">Départ</td><td style="padding: 8px;">${params.dateDepart}</td></tr>
+            <tr><td style="padding: 8px; font-weight: bold;">Offre</td><td style="padding: 8px;">${echapperHtml(params.offre)}</td></tr>
+            <tr><td style="padding: 8px; font-weight: bold;">Destination</td><td style="padding: 8px;">${echapperHtml(params.destination)}</td></tr>
+            <tr><td style="padding: 8px; font-weight: bold;">Arrivée</td><td style="padding: 8px;">${echapperHtml(params.dateArrivee)}</td></tr>
+            <tr><td style="padding: 8px; font-weight: bold;">Départ</td><td style="padding: 8px;">${echapperHtml(params.dateDepart)}</td></tr>
             <tr><td style="padding: 8px; font-weight: bold;">Voyageurs</td><td style="padding: 8px;">${params.voyageurs}</td></tr>
           </table>
           <p>Vous recevrez une notification dès qu'un professionnel répond à votre demande.</p>
@@ -123,8 +133,8 @@ export async function envoyerEmailCandidaturePro(params: EmailCandidaturePro) {
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
           <h1 style="color: #102a43;">Candidature reçue</h1>
-          <p>Bonjour ${params.clientNom},</p>
-          <p>Votre candidature pour le statut <strong>${params.metier}</strong> à ${params.ville} a bien été enregistrée.</p>
+          <p>Bonjour ${echapperHtml(params.clientNom)},</p>
+          <p>Votre candidature pour le statut <strong>${echapperHtml(params.metier)}</strong> à ${echapperHtml(params.ville)} a bien été enregistrée.</p>
           <p>Notre équipe l'examinera dans les plus brefs délais. Vous serez notifié(e) par e-mail de la décision.</p>
           <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe KasaConnect</p>
         </div>
@@ -156,10 +166,10 @@ export async function envoyerEmailStatutDemande(params: EmailStatut) {
       subject: params.sujet,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-          <h1 style="color: #102a43;">${params.sujet}</h1>
-          <p>Bonjour ${params.clientNom},</p>
-          <p>${params.message}</p>
-          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe KasaConnect</p>
+          <h1 style="color: #102a43;">${echapperHtml(params.sujet)}</h1>
+          <p>Bonjour ${echapperHtml(params.clientNom)},</p>
+          <p>${echapperHtml(params.message)}</p>
+          <p style="margin-top: 32px; font-size: 12px; color: #888;">L'équipe CasaTour</p>
         </div>
       `,
     });

@@ -50,6 +50,7 @@ const liens: Lien[] = [
 const secondaires = [
   { href: "/communaute", label: "Communauté" },
   { href: "/reels", label: "Reels" },
+  { href: "/carte", label: "Carte interactive" },
   { href: "/comptes", label: "Comptes et interfaces" },
   { href: "/assistant", label: "Assistant touristique" },
   { href: "/tableau-de-bord", label: "Tableau de bord pro" },

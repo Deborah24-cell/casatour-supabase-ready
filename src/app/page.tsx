@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import type { FormEvent, MouseEvent } from "react";
+
 import { SearchBar } from "@/components/search-bar";
 import { DestinationCard } from "@/components/destination-card";
 import { ProductCard, ProfessionalCard } from "@/components/cards";
@@ -17,7 +16,6 @@ import {
 } from "@/lib/data";
 import { activites, plats, temoignages, videos } from "@/lib/content";
 import { useLangue } from "@/lib/i18n";
-import { useEstConnecte } from "@/lib/use-session";
 
 const envies = [
   {
@@ -89,32 +87,9 @@ const chiffres = [
   { value: 4, label: "langues disponibles", icon: "language" as const },
 ];
 
-/** Le cookie de session existe déjà : on laisse la navigation se faire. */
-function sessionPresente() {
-  return typeof document !== "undefined" && document.cookie.includes("-auth-token");
-}
 
 export default function Home() {
   const { t } = useLangue();
-  const router = useRouter();
-  const connecte = useEstConnecte();
-
-  // Un visiteur non connecté est envoyé vers la connexion. Un membre connecté
-  // navigue normalement, sinon chaque clic le ramenait sur /connexion.
-  // Gère aussi les clics du milieu et Ctrl/⌘/Maj/Alt + clic, qui ouvrent sinon un onglet.
-  const versConnexion = (event: MouseEvent<HTMLElement>) => {
-    if (connecte || sessionPresente()) return;
-    if (!(event.target as HTMLElement).closest("a, button")) return;
-    event.preventDefault();
-    event.stopPropagation();
-    router.push("/connexion");
-  };
-  const soumissionVersConnexion = (event: FormEvent<HTMLElement>) => {
-    if (connecte || sessionPresente()) return;
-    event.preventDefault();
-    event.stopPropagation();
-    router.push("/connexion");
-  };
   const compteZone = (zone: "basse" | "moyenne" | "haute") =>
     destinations.filter((destination) => destination.zone === zone).length;
   const prosVedettes = [
@@ -126,11 +101,7 @@ export default function Home() {
   const produitsVedettes = produits.slice(0, 3);
 
   return (
-    <div
-      onClickCapture={versConnexion}
-      onAuxClickCapture={versConnexion}
-      onSubmitCapture={soumissionVersConnexion}
-    >
+    <div>
       <section className="home-hero-section pt-4 sm:pt-6">
         <div className="container-x">
           <div className="home-hero group relative isolate min-h-[600px] overflow-hidden rounded-[1.5rem] bg-marine shadow-[0_30px_90px_-42px_rgba(10,44,33,0.75)] sm:rounded-[2rem] lg:min-h-[700px]">

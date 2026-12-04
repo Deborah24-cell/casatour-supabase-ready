@@ -454,10 +454,10 @@ export function Feed({ publications }: { publications: Publication[] }) {
       setUtilisateurId(utilisateur.id);
       const { data: profil } = await supabase
         .from("profiles")
-        .select("prenom, nom, role")
+        .select("prenom, nom, role, est_actif")
         .eq("id", utilisateur.id)
         .maybeSingle();
-      if (profil?.role === "administrateur" && !annule) setEstAdmin(true);
+      if (profil?.role === "administrateur" && profil?.est_actif !== false && !annule) setEstAdmin(true);
       const nomComplet = [profil?.prenom, profil?.nom].filter(Boolean).join(" ").trim();
       const auteur = nomComplet || utilisateur.email?.split("@")[0] || "Vous";
       if (!annule) {
@@ -594,8 +594,8 @@ export function Feed({ publications }: { publications: Publication[] }) {
     const fichier = e.target.files?.[0];
     e.target.value = "";
     if (!fichier) return;
-    if (fichier.size > 60 * 1024 * 1024) {
-      setMediaErreur("La vidéo doit faire moins de 60 Mo.");
+    if (fichier.size > 50 * 1024 * 1024) {
+      setMediaErreur("La vidéo doit faire moins de 50 Mo.");
       return;
     }
     if (video) URL.revokeObjectURL(video);
