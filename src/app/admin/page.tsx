@@ -10,6 +10,7 @@ import { AdminEquipe } from "@/components/admin-equipe";
 import { AdminRealtimeRefresher } from "@/components/admin-realtime-refresher";
 import { AdminPilotage, type Commission, type EntreeJournal } from "@/components/admin-pilotage";
 import { AdminModerationPublications } from "@/components/admin-moderation-publications";
+import { AdminCatalogue } from "@/components/admin-catalogue";
 import {
   MAX_SOUS_ADMIN,
   espaceProDisponible,
@@ -349,8 +350,11 @@ export default async function AdminPage() {
       <section id="destinations" className="scroll-mt-24 rounded-2xl border border-encre/8 bg-surface p-5 shadow-[0_2px_8px_rgba(16,42,67,0.04)]">
         <h2 className="text-[0.9375rem] font-semibold text-encre">Destinations</h2>
         <p className="mt-1 text-[0.75rem] text-encre/45">
-          {destinations.length} destination(s) référencée(s) dans le catalogue. La gestion du contenu se fait via les fichiers de données.
+          {destinations.length} destination(s) référencée(s) dans les données éditoriales. Le catalogue des offres réservables est géré ci-dessous.
         </p>
+        <div className="mt-4">
+          <AdminCatalogue />
+        </div>
       </section>
 
       <section id="communaute" className="scroll-mt-24 rounded-2xl border border-encre/8 bg-surface p-5 shadow-[0_2px_8px_rgba(16,42,67,0.04)]">

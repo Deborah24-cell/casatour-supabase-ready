@@ -3,6 +3,8 @@ import Link from "next/link";
 import { BookingForm } from "@/components/booking-form";
 import { activites } from "@/lib/content";
 import { destinations, professionnels } from "@/lib/data";
+import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export const metadata: Metadata = {
   title: "Demande de réservation",
@@ -16,13 +18,35 @@ export default async function ReservationPage({
   searchParams: Promise<{ offre?: string }>;
 }) {
   const { offre = "" } = await searchParams;
+  let offresConnectees: Array<{
+    slug: string;
+    nom: string;
+    prix: number;
+    unite: string;
+    lieu: string;
+    prestataire_slug: string | null;
+  }> = [];
+  if (isSupabaseConfigured()) {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from("catalogue_offres")
+      .select("slug, nom, prix, unite, lieu, prestataire_slug")
+      .eq("actif", true)
+      .in("kind", ["activite", "destination"])
+      .order("nom");
+    offresConnectees = (data ?? []) as typeof offresConnectees;
+  }
+
+  const offreConnectee = offresConnectees.find((item) => item.slug === offre);
   const activite = activites.find((a) => a.slug === offre);
   const destination = destinations.find((d) => d.slug === offre);
   const guidePrincipal = activite
     ? professionnels.find((professionnel) => professionnel.nom === activite.guide.split(" & ")[0])
     : null;
 
-  const cible = activite
+  const cible = offreConnectee
+    ? { nom: offreConnectee.nom, prix: offreConnectee.prix, unite: offreConnectee.unite, lieu: offreConnectee.lieu }
+    : activite
     ? { nom: activite.nom, prix: activite.prix, unite: activite.unite, lieu: activite.lieu }
     : destination
       ? { nom: destination.nom, prix: destination.aPartirDe, unite: "personne", lieu: destination.nom }
@@ -64,7 +88,22 @@ export default async function ReservationPage({
               Choisir une offre
             </p>
             <ul className="mt-3 divide-y divide-encre/8">
-              {activites.slice(0, 4).map((a) => (
+              {(offresConnectees.length > 0
+                ? offresConnectees.slice(0, 7).map((offreItem) => ({
+                  slug: offreItem.slug,
+                  nom: offreItem.nom,
+                  lieu: offreItem.lieu,
+                  duree: "",
+                  prix: offreItem.prix,
+                }))
+                : activites.slice(0, 4).map((a) => ({
+                  slug: a.slug,
+                  nom: a.nom,
+                  lieu: a.lieu,
+                  duree: a.duree,
+                  prix: a.prix,
+                }))
+              ).map((a) => (
                 <li key={a.slug}>
                   <Link
                     href={`/reservation?offre=${a.slug}`}
@@ -77,7 +116,7 @@ export default async function ReservationPage({
                     <span>
                       {a.nom}
                       <span className="mt-0.5 block text-[0.625rem] font-normal text-encre/40">
-                        {a.lieu} · {a.duree}
+                        {a.lieu}{a.duree ? ` · ${a.duree}` : ""}
                       </span>
                     </span>
                     <span className="text-[0.625rem] text-encre/35">{a.prix / 1000}k</span>
@@ -139,8 +178,8 @@ export default async function ReservationPage({
               offre={cible.nom}
               prix={cible.prix}
               unite={cible.unite}
-              offreSlug={activite?.slug ?? destination?.slug}
-              prestataireSlug={guidePrincipal?.slug ?? destination?.prestataireSlug}
+              offreSlug={offreConnectee?.slug ?? activite?.slug ?? destination?.slug}
+              prestataireSlug={offreConnectee?.prestataire_slug ?? guidePrincipal?.slug ?? destination?.prestataireSlug}
             />
           </div>
         </div>

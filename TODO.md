@@ -40,7 +40,7 @@ Les cases non cochées indiquent le travail restant. Les vérifications en condi
 - [x] Lire les commissions depuis `commission_settings` dans l’administration.
 - [x] Calculer la valeur confirmée à partir des réservations et commandes réelles.
 - [x] Enregistrer les modifications de réservations, candidatures et commandes dans `admin_activity`.
-- [ ] Connecter les offres à un catalogue Supabase administrable.
+- [x] Connecter les offres à un catalogue Supabase administrable.
 - [ ] Ajouter un prestataire de paiement réel après choix du fournisseur et configuration de ses clés côté serveur.
 - [ ] Remplacer les derniers blocs de démonstration : commissions, journal admin et certains indicateurs de revenus.
 

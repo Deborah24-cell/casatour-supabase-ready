@@ -12,6 +12,8 @@ npm run dev
 
 Renseignez `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` dans `.env.local` avec les valeurs de **Project Settings > API** dans Supabase. Ces deux variables sont publiques par conception (clé publishable), mais aucun fichier d’environnement ne doit être versionné.
 
+Pour activer la carte interactive, renseignez aussi `NEXT_PUBLIC_MAPBOX_TOKEN` dans `.env.local` avec un jeton public Mapbox autorisant la lecture des styles et des polices. Sans ce jeton, la page `/carte` affiche un message de configuration. Après toute modification de `.env.local`, redémarrez `npm run dev`.
+
 Exécutez ensuite les scripts SQL dans cet ordre, depuis **Supabase > SQL Editor** :
 
 1. `supabase/schema.sql` — tables de base, profils, réservations, candidatures, rôles et stockage ;
@@ -28,6 +30,7 @@ Exécutez ensuite les scripts SQL dans cet ordre, depuis **Supabase > SQL Editor
 12. `supabase/migrations/0012_durcissement_fiche_prestataire.sql` — restriction de la création de fiche prestataire aux candidatures acceptées.
 13. `supabase/migrations/0013_reels_prives_et_moderation_medias.sql` — bucket Reels privé (URL signées), nettoyage et modération des médias.
 14. `supabase/migrations/0014_messagerie_notifications_culture.sql` — conversations privées, pièces jointes, blocage, préférences de notification et tables Culture.
+15. `supabase/migrations/0015_catalogue_offres.sql` — catalogue d’offres administrable pour les réservations.
 
 Chaque script est idempotent et peut être relancé. Pour un nouveau projet, il faut donc exécuter tous ces fichiers, pas seulement `schema.sql`.
 
@@ -126,6 +129,7 @@ npm run start
 Les publications du fil sont persistées dans `public.community_posts` et leurs photos/vidéos dans le bucket Storage public `communaute` ; les deux sont créés par `supabase/schema.sql` (réexécutez le fichier, il est idempotent).
 
 - Avec `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`, un utilisateur connecté peut publier du texte, jusqu’à quatre photos et une vidéo : les fichiers sont envoyés dans `communaute/<user_id>/…`, la ligne est insérée dans la table, puis le fil recharge les publications au chargement de la page.
+- Le fil `/communaute` et les profils publics sont consultables sans connexion ; publier du contenu persistant nécessite un compte connecté.
 - Sans ces variables, le fil reste en mode démonstration et les publications ne survivent pas au rechargement.
 - Les stories du fil ouvrent directement le média partagé (image, vidéo ou audio) en plein écran, avec progression et navigation, au lieu de renvoyer vers la publication.
 

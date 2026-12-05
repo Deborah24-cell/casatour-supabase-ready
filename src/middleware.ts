@@ -5,7 +5,7 @@ import { getSupabaseConfig } from "@/lib/supabase/config";
 /**
  * Pages consultables sans compte : l'accueil (vitrine), la connexion,
  * l'inscription, le mot de passe oublié, ainsi que les pages légales,
- * d'aide et de contact. Tout le reste demande une session.
+ * d'aide, de contact, Culture et Communauté. Tout le reste demande une session.
  */
 const routesPubliques = [
   "/",
@@ -16,6 +16,7 @@ const routesPubliques = [
   "/aide",
   "/contact",
   "/culture",
+  "/communaute",
 ];
 
 function estRoutePublique(pathname: string) {

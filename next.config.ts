@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   // Masque le badge « N » de Next.js en mode développement :
   // il n'apparaît de toute façon jamais en production.
   devIndicators: false,
